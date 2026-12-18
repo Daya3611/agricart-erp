@@ -58,6 +58,14 @@ export async function POST(req: Request) {
       reminderSettings: {
         ...existingSettings.reminderSettings,
         ...(body.reminderSettings || {}),
+        scheduleTimes: {
+          ...(existingSettings.reminderSettings?.scheduleTimes || {
+            first: '18:00',
+            second: '18:45',
+            final: '19:00',
+          }),
+          ...(body.reminderSettings?.scheduleTimes || {}),
+        },
       },
       emailSettings: {
         ...existingSettings.emailSettings,

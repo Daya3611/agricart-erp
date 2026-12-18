@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
 import { requireAuthenticatedUser } from '@/lib/auth/permissions';
 import { createOrUpdateReport } from '@/lib/services/report-service';
+import { cancelPendingRemindersForUserDate } from '@/lib/services/reminder-service';
 import { fetchCollection } from '@/lib/firebase/firestore';
 import { ERP_COLLECTIONS } from '@/lib/firebase/collections';
 import { sendEmail } from '@/lib/email/resend';
-import { formatTime24IST, formatTimeIST } from '@/lib/utils/date-utils';
+import { formatTime24IST, formatTimeIST, normalizeReportDate } from '@/lib/utils/date-utils';
 import { mergeEvidenceUrls } from '@/lib/utils/field-activity-calculations';
 import { ACTIVITY_CHOICES, DailyReport, ReportAttachment, SUPPORT_PROVIDED_OPTIONS } from '@/types';
 
@@ -360,6 +361,13 @@ export async function POST(req: Request) {
     if (!result.success) {
       const isDuplicate = result.error?.includes('already been submitted');
       return NextResponse.json({ success: false, error: result.error }, { status: isDuplicate ? 409 : 400 });
+    }
+
+    if (body.submitNow) {
+      await cancelPendingRemindersForUserDate(
+        sessionUser.uid,
+        normalizeReportDate(body.reportDate)
+      );
     }
 
     if (body.submitNow && sessionUser.email) {

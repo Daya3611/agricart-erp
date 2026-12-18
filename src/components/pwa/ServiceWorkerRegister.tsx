@@ -23,12 +23,15 @@ export function ServiceWorkerRegister() {
         return;
       }
 
-      const registerSW = () => {
-        navigator.serviceWorker
-          .register('/sw.js')
-          .catch((err) => {
-            console.warn('Agricart SW registration failed:', err);
-          });
+      const registerSW = async () => {
+        try {
+          const existing = await navigator.serviceWorker.getRegistration('/');
+          if (!existing) {
+            await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+          }
+        } catch (err) {
+          console.warn('Agricart SW registration failed:', err);
+        }
       };
 
       if (document.readyState === 'complete') {

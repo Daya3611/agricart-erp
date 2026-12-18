@@ -28,6 +28,7 @@ import { UserProfile, SystemSettings, GlobalReportingConfig } from '@/types';
 import { DEFAULT_GLOBAL_REPORTING_CONFIG } from '@/lib/constants/reporting-defaults';
 import { MediaUpload } from '@/components/media/media-upload';
 import { MediaPreview } from '@/components/media/media-preview';
+import { AdminPushReminderSection } from '@/components/notifications/AdminPushReminderSection';
 
 export default function AdminSettingsPage() {
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
@@ -49,6 +50,15 @@ export default function AdminSettingsPage() {
   // Email settings
   const [fromEmail, setFromEmail] = useState('erp@agricartfpc.in');
   const [fromName, setFromName] = useState('Agricart FPC ERP');
+
+  // Push reminder schedule settings
+  const [remindersEnabled, setRemindersEnabled] = useState(true);
+  const [pushEnabled, setPushEnabled] = useState(true);
+  const [scheduleTimes, setScheduleTimes] = useState({
+    first: '18:00',
+    second: '18:45',
+    final: '19:00',
+  });
 
   // New holiday input state
   const [newHolidayDate, setNewHolidayDate] = useState('');
@@ -82,6 +92,18 @@ export default function AdminSettingsPage() {
           }
           if (s.emailSettings?.fromEmail) setFromEmail(s.emailSettings.fromEmail);
           if (s.emailSettings?.fromName) setFromName(s.emailSettings.fromName);
+          if (s.reminderSettings) {
+            setRemindersEnabled(s.reminderSettings.enabled !== false);
+            setPushEnabled(s.reminderSettings.pushEnabled !== false);
+            setScheduleTimes({
+              first: s.reminderSettings.scheduleTimes?.first || '18:00',
+              second: s.reminderSettings.scheduleTimes?.second || '18:45',
+              final:
+                s.reminderSettings.scheduleTimes?.final ||
+                s.reportingSettings?.defaultDeadline ||
+                '19:00',
+            });
+          }
 
           if (s.reportingConfig) {
             setConfig((prev) => ({
@@ -164,9 +186,12 @@ export default function AdminSettingsPage() {
           maxVideoSizeBytes: 100 * 1024 * 1024,
         },
         reminderSettings: {
-          enabled: true,
+          enabled: remindersEnabled,
+          pushEnabled,
           cronSchedule: '0 19 * * *',
           defaultTimezone: config.timezone || 'Asia/Kolkata',
+          scheduleTimes,
+          useNormalPriority: true,
           initialReminderDelayMinutes: 0,
           maxAttempts: 3,
           escalateToManager: true,
@@ -475,7 +500,11 @@ export default function AdminSettingsPage() {
                     <Input
                       type="time"
                       value={config.submissionDeadline}
-                      onChange={(e) => setConfig((p) => ({ ...p, submissionDeadline: e.target.value }))}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setConfig((p) => ({ ...p, submissionDeadline: val }));
+                        setScheduleTimes((prev) => ({ ...prev, final: val }));
+                      }}
                       disabled={!isSuperAdmin}
                     />
                   </div>
@@ -574,6 +603,21 @@ export default function AdminSettingsPage() {
                 </div>
               </CardContent>
             </Card>
+
+            <AdminPushReminderSection
+              remindersEnabled={remindersEnabled}
+              pushEnabled={pushEnabled}
+              scheduleTimes={scheduleTimes}
+              isSuperAdmin={isSuperAdmin}
+              onChange={(next) => {
+                setRemindersEnabled(next.remindersEnabled);
+                setPushEnabled(next.pushEnabled);
+                setScheduleTimes(next.scheduleTimes);
+                if (next.scheduleTimes.final && next.scheduleTimes.final !== config.submissionDeadline) {
+                  setConfig((p) => ({ ...p, submissionDeadline: next.scheduleTimes.final }));
+                }
+              }}
+            />
           </div>
         )}
 
@@ -825,6 +869,21 @@ export default function AdminSettingsPage() {
                 </div>
               </CardContent>
             </Card>
+
+            <AdminPushReminderSection
+              remindersEnabled={remindersEnabled}
+              pushEnabled={pushEnabled}
+              scheduleTimes={scheduleTimes}
+              isSuperAdmin={isSuperAdmin}
+              onChange={(next) => {
+                setRemindersEnabled(next.remindersEnabled);
+                setPushEnabled(next.pushEnabled);
+                setScheduleTimes(next.scheduleTimes);
+                if (next.scheduleTimes.final && next.scheduleTimes.final !== config.submissionDeadline) {
+                  setConfig((p) => ({ ...p, submissionDeadline: next.scheduleTimes.final }));
+                }
+              }}
+            />
           </div>
         )}
 
@@ -953,6 +1012,21 @@ export default function AdminSettingsPage() {
                 </div>
               </CardContent>
             </Card>
+
+            <AdminPushReminderSection
+              remindersEnabled={remindersEnabled}
+              pushEnabled={pushEnabled}
+              scheduleTimes={scheduleTimes}
+              isSuperAdmin={isSuperAdmin}
+              onChange={(next) => {
+                setRemindersEnabled(next.remindersEnabled);
+                setPushEnabled(next.pushEnabled);
+                setScheduleTimes(next.scheduleTimes);
+                if (next.scheduleTimes.final && next.scheduleTimes.final !== config.submissionDeadline) {
+                  setConfig((p) => ({ ...p, submissionDeadline: next.scheduleTimes.final }));
+                }
+              }}
+            />
           </div>
         )}
 

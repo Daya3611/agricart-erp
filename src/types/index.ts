@@ -31,6 +31,10 @@ export interface UserProfile {
   workScheduleId?: string;
   accountStatus: AccountStatus;
   invitationStatus?: InvitationStatus;
+  notificationPreferences?: {
+    dailyReportRemindersEnabled: boolean;
+    updatedAt?: string;
+  };
   createdByUid?: string;
   createdAt: string; // ISO string
   updatedAt: string; // ISO string
@@ -391,7 +395,7 @@ export interface AuditLog {
   actorName: string;
   actorRole: UserRole;
   action: string;
-  resourceType: 'user' | 'report' | 'department' | 'center' | 'settings' | 'schedule' | 'holiday' | 'leave' | 'auth' | 'system' | 'system_settings' | 'media';
+  resourceType: 'user' | 'report' | 'department' | 'center' | 'settings' | 'schedule' | 'holiday' | 'leave' | 'auth' | 'system' | 'system_settings' | 'media' | 'push_notification' | 'push_subscription';
   resourceId: string;
   details?: string;
   previousValues?: Record<string, any>;
@@ -484,8 +488,15 @@ export interface SystemSettings {
   };
   reminderSettings: {
     enabled: boolean;
+    pushEnabled?: boolean;
     cronSchedule: string; // "0 19 * * *"
     defaultTimezone: string; // "Asia/Kolkata"
+    scheduleTimes?: {
+      first: string; // "18:00"
+      second: string; // "18:45"
+      final: string; // "19:00"
+    };
+    useNormalPriority?: boolean;
     initialReminderDelayMinutes: number;
     maxAttempts: number;
     escalateToManager: boolean;
@@ -536,4 +547,51 @@ export interface FilterParams {
   staffUid?: string;
   status?: ReportStatus | 'all' | 'missing' | 'overdue';
   searchQuery?: string;
+}
+
+export type PushReminderStage = 'first_reminder' | 'second_reminder' | 'final_deadline';
+
+export interface PushSubscriptionRecord {
+  id: string;
+  staffUid: string;
+  employeeId: string;
+  staffName: string;
+  centerId?: string;
+  departmentId?: string;
+  endpoint: string;
+  keys: {
+    p256dh: string;
+    auth: string;
+  };
+  userAgent?: string;
+  platform?: string;
+  isTwa?: boolean;
+  deviceLabel?: string;
+  active: boolean;
+  failureCount: number;
+  lastError?: string;
+  lastSuccessfulDeliveryAt?: string;
+  lastFailureAt?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PushDeliveryLog {
+  id: string;
+  idempotencyKey: string;
+  staffUid: string;
+  employeeId: string;
+  staffName: string;
+  centerId?: string;
+  reportDate: string;
+  stage: PushReminderStage;
+  title: string;
+  body: string;
+  subscriptionId?: string;
+  status: 'sent' | 'failed' | 'skipped' | 'cancelled';
+  reason?: string;
+  httpStatus?: number;
+  sentAt?: string;
+  createdAt: string;
+  updatedAt: string;
 }

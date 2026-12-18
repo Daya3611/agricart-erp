@@ -12,6 +12,7 @@ import {
 } from '@/types';
 import { checkIfLateSubmission, normalizeReportDate } from '@/lib/utils/date-utils';
 import { logAuditAction } from '@/lib/services/audit-service';
+import { cancelPendingRemindersForUserDate } from '@/lib/services/reminder-service';
 
 import {
   calculateActivitiesSummary,
@@ -479,6 +480,10 @@ export async function createOrUpdateFieldReport(
       resourceId: docId,
       details: `${data.finalizeNow ? 'Finalized field report' : 'Saved draft field report'} for ${reportDate} with ${validatedActivities.length} activities (Revision #${revisionNumber})`,
     });
+
+    if (data.finalizeNow) {
+      await cancelPendingRemindersForUserDate(staffUser.uid, reportDate);
+    }
 
     return { success: true, reportId: docId };
   } catch (err: any) {

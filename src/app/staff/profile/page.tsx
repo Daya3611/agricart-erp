@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { MediaPreview } from '@/components/media/media-preview';
 import { MediaUpload } from '@/components/media/media-upload';
+import { StaffNotificationSettingsCard } from '@/components/notifications/StaffNotificationSettingsCard';
 
 export default function StaffProfilePage() {
   const [user, setUser] = useState<UserProfile | null>(null);
@@ -213,6 +214,9 @@ export default function StaffProfilePage() {
           </form>
         </CardContent>
       </Card>
+
+      {/* Daily Report Push Notification Preferences */}
+      <StaffNotificationSettingsCard />
 
       {/* Protected Administrative Profile Fields */}
       <Card className="bg-muted/30">

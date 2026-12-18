@@ -14,6 +14,8 @@ export const ERP_COLLECTIONS = {
   holidays: 'erp_holidays',
   leaveRecords: 'erp_leave_records',
   reminderLogs: 'erp_reminder_logs',
+  pushSubscriptions: 'erp_push_subscriptions',
+  pushDeliveryLogs: 'erp_push_delivery_logs',
   emailLogs: 'erp_email_logs',
   auditLogs: 'erp_audit_logs',
   systemSettings: 'erp_system_settings',

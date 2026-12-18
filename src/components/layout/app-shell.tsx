@@ -5,6 +5,7 @@ import { UserProfile } from '@/types';
 import { AppSidebar } from './app-sidebar';
 import { AppHeader } from './app-header';
 import { MobileBottomNav } from './mobile-bottom-nav';
+import { PushReminderPrompt } from '@/components/pwa/PushReminderPrompt';
 import { cn } from '@/lib/utils/cn';
 
 interface AppShellProps {
@@ -78,6 +79,7 @@ export function AppShell({
           style={{ paddingBottom: 'calc(5.25rem + env(safe-area-inset-bottom, 0px))' }}
         >
           <div className={cn('mx-auto w-full space-y-5 sm:space-y-6', maxWidth)}>
+            <PushReminderPrompt user={user} />
             {children}
           </div>
         </main>

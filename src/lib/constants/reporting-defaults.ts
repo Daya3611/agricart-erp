@@ -165,8 +165,15 @@ export const DEFAULT_SYSTEM_SETTINGS: SystemSettings = {
   },
   reminderSettings: {
     enabled: true,
+    pushEnabled: true,
     cronSchedule: '0 19 * * *',
     defaultTimezone: 'Asia/Kolkata',
+    scheduleTimes: {
+      first: '18:00',
+      second: '18:45',
+      final: '19:00',
+    },
+    useNormalPriority: true,
     initialReminderDelayMinutes: 0,
     maxAttempts: 3,
     escalateToManager: true,
