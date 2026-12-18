@@ -188,36 +188,36 @@ export default function AdminDepartmentsPage() {
   return (
     <div className="space-y-6">
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <Building2 className="h-6 w-6 text-emerald-600" /> Departments
+          <h1 className="text-xl font-bold text-foreground flex items-center gap-2">
+            <Building2 className="h-5 w-5 text-primary shrink-0" /> Departments
           </h1>
-          <p className="text-xs text-slate-500 font-medium">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Manage organizational divisions across Field Operations, Quality Assurance, Supply Chain, and Extension Services.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <Button
             onClick={() => fetchDepartments()}
             variant="outline"
             size="sm"
-            className="text-xs font-semibold"
+            disabled={loading}
           >
-            <RefreshCw className="h-3.5 w-3.5 mr-1" /> Refresh
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
           </Button>
-          <Button onClick={openCreateModal} className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold">
-            <Plus className="h-4 w-4 mr-1.5" /> Add New Department
+          <Button onClick={openCreateModal} size="sm">
+            <Plus className="h-4 w-4" /> Add Department
           </Button>
         </div>
       </div>
 
       {notification && (
         <div
-          className={`p-3.5 rounded-xl text-xs font-bold border transition-all ${notification.type === 'success'
-            ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-            : 'bg-rose-50 border-rose-200 text-rose-900'
+          className={`p-3.5 rounded-lg text-xs font-semibold border ${notification.type === 'success'
+            ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900/60 text-emerald-900 dark:text-emerald-200'
+            : 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/60 text-rose-900 dark:text-rose-200'
             }`}
         >
           {notification.message}
@@ -226,13 +226,12 @@ export default function AdminDepartmentsPage() {
 
       {/* Filter and Search Bar */}
       <Card>
-        <CardContent className="p-4 flex flex-wrap items-center justify-between gap-3">
+        <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="relative w-full sm:w-80">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
               type="text"
-              pill
-              placeholder="Search by name, code, or description..."
+              placeholder="Search by name, code, or description"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-9 text-xs"
@@ -240,11 +239,12 @@ export default function AdminDepartmentsPage() {
           </div>
 
           <div className="flex items-center gap-2 text-xs">
-            <span className="font-bold text-slate-500 uppercase tracking-wider text-[11px]">Status:</span>
+            <span className="font-semibold text-muted-foreground">Status:</span>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as any)}
-              className="h-9 rounded-full border border-slate-200/90 bg-white px-3.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              aria-label="Filter departments by status"
+              className="h-9 rounded-lg border border-border bg-card px-3 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="all">All ({departments.length})</option>
               <option value="active">Active Only ({departments.filter((d) => d.active).length})</option>
@@ -256,55 +256,53 @@ export default function AdminDepartmentsPage() {
 
       {/* Department Cards Grid */}
       {loading ? (
-        <div className="p-8 text-center text-xs text-slate-500">Loading departments...</div>
+        <div className="p-8 text-center text-xs text-muted-foreground">Loading departments...</div>
       ) : filteredDepartments.length === 0 ? (
-        <div className="p-8 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-slate-200">
-          No departments found matching your search. Click "Add New Department" to create one.
+        <div className="p-8 text-center text-xs text-muted-foreground bg-muted/40 rounded-xl border border-border">
+          No departments found matching your search. Click &quot;Add Department&quot; to create one.
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           {filteredDepartments.map((dept) => (
             <Card
               key={dept.id}
-              className={`hover:border-emerald-300 transition-all ${!dept.active ? 'bg-slate-50/70 border-slate-200 opacity-80' : ''}`}
+              className={`hover:border-primary/40 transition-colors ${!dept.active ? 'bg-muted/40 opacity-80' : ''}`}
             >
               <CardHeader className="flex flex-row items-start justify-between pb-2">
-                <div className="space-y-1">
-                  <CardTitle className="text-base font-bold text-slate-900 flex items-center gap-2">
+                <div className="space-y-1 min-w-0">
+                  <CardTitle className="text-base font-bold text-foreground truncate">
                     {dept.name}
                   </CardTitle>
-                  <CardDescription className="text-xs text-emerald-700 font-bold font-mono">
+                  <CardDescription className="text-xs text-primary font-semibold font-mono">
                     {dept.code}
                   </CardDescription>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <Badge variant={dept.active ? 'default' : 'secondary'} className="text-[10px]">
                     {dept.active ? 'ACTIVE' : 'INACTIVE'}
                   </Badge>
 
                   {/* Actions Toolbar */}
-                  <div className="flex items-center gap-1 border-l border-slate-200 pl-2">
-                    {/* Edit Button */}
+                  <div className="flex items-center gap-1 border-l border-border pl-2">
                     <Button
                       size="sm"
                       variant="outline"
                       title="Edit Department"
                       onClick={() => openEditModal(dept)}
-                      className="h-8 w-8 p-0 text-slate-600 hover:text-emerald-600 hover:bg-emerald-50"
+                      className="h-8 w-8 p-0 text-muted-foreground hover:text-primary"
                     >
                       <Edit className="h-3.5 w-3.5" />
                     </Button>
 
-                    {/* Quick Active Toggle Button */}
                     <Button
                       size="sm"
                       variant="outline"
                       title={dept.active ? 'Deactivate Department' : 'Activate Department'}
                       onClick={() => handleToggleActive(dept)}
                       className={`h-8 w-8 p-0 ${dept.active
-                        ? 'text-slate-400 hover:text-amber-600 hover:bg-amber-50'
-                        : 'text-emerald-600 hover:bg-emerald-50'
+                        ? 'text-muted-foreground hover:text-amber-600'
+                        : 'text-primary'
                         }`}
                     >
                       <Power className="h-3.5 w-3.5" />
@@ -319,7 +317,7 @@ export default function AdminDepartmentsPage() {
                         setDeptToDelete(dept);
                         setDeleteConfirmOpen(true);
                       }}
-                      className="h-8 w-8 p-0 text-rose-500 hover:text-rose-700 hover:bg-rose-50"
+                      className="h-8 w-8 p-0 text-destructive hover:bg-destructive/10"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
@@ -328,15 +326,15 @@ export default function AdminDepartmentsPage() {
               </CardHeader>
 
               <CardContent className="space-y-3 pt-1">
-                <p className="text-xs text-slate-600 min-h-[36px] line-clamp-2">
+                <p className="text-xs text-muted-foreground min-h-[36px] line-clamp-2">
                   {dept.description || 'No description provided.'}
                 </p>
-                <div className="flex items-center justify-between pt-3 border-t border-slate-100 text-xs font-semibold text-slate-500">
+                <div className="flex items-center justify-between pt-3 border-t border-border text-xs font-semibold text-muted-foreground">
                   <div className="flex items-center gap-1.5">
-                    <Users className="h-4 w-4 text-emerald-600" />
+                    <Users className="h-4 w-4 text-primary" />
                     <span>Organizational Division</span>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-400">ID: {dept.id}</span>
+                  <span className="text-[11px] font-mono text-muted-foreground/80">ID: {dept.id}</span>
                 </div>
               </CardContent>
             </Card>
@@ -357,14 +355,14 @@ export default function AdminDepartmentsPage() {
       >
         <form onSubmit={handleSave} className="space-y-4 text-xs">
           {formError && (
-            <div className="p-3 bg-rose-50 border border-rose-200 text-rose-900 rounded-xl font-bold flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0" />
+            <div className="p-3 bg-destructive/10 border border-destructive/20 text-destructive rounded-lg font-semibold flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>{formError}</span>
             </div>
           )}
 
           <div>
-            <label className="font-bold text-slate-700 block mb-1">Department Name *</label>
+            <label className="font-semibold text-foreground block mb-1">Department Name *</label>
             <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -374,7 +372,7 @@ export default function AdminDepartmentsPage() {
           </div>
 
           <div>
-            <label className="font-bold text-slate-700 block mb-1">Department Code *</label>
+            <label className="font-semibold text-foreground block mb-1">Department Code *</label>
             <Input
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
@@ -385,23 +383,23 @@ export default function AdminDepartmentsPage() {
           </div>
 
           <div>
-            <label className="font-bold text-slate-700 block mb-1">Description</label>
+            <label className="font-semibold text-foreground block mb-1">Description</label>
             <textarea
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Operational responsibilities, cluster coverage, activities..."
-              className="w-full rounded-xl border border-slate-200 p-3 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+              className="w-full rounded-lg border border-input bg-background text-foreground p-3 text-xs focus:ring-2 focus:ring-ring focus:outline-none"
             />
           </div>
 
           {editingDept && (
             <div>
-              <label className="font-bold text-slate-700 block mb-1">Operational Status</label>
+              <label className="font-semibold text-foreground block mb-1">Operational Status</label>
               <select
                 value={active ? 'active' : 'inactive'}
                 onChange={(e) => setActive(e.target.value === 'active')}
-                className="w-full h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-800"
+                className="w-full h-9 rounded-lg border border-input bg-background px-3 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
               >
                 <option value="active">Active (Available for employee assignment & reporting)</option>
                 <option value="inactive">Inactive (Hidden from active forms)</option>
@@ -409,14 +407,14 @@ export default function AdminDepartmentsPage() {
             </div>
           )}
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <div className="flex justify-end gap-2 pt-3 border-t border-border">
             <Button type="button" variant="outline" onClick={() => setOpenModal(false)}>
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={submitting}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
             >
               {submitting ? 'Saving...' : editingDept ? 'Save Changes' : 'Create Department'}
             </Button>
@@ -433,20 +431,20 @@ export default function AdminDepartmentsPage() {
       >
         <div className="space-y-4 text-xs">
           {deptToDelete && (
-            <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl space-y-2">
-              <div className="font-bold text-amber-900 flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 text-amber-700" /> Confirm Deletion: {deptToDelete.name} ({deptToDelete.code})
+            <div className="p-4 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 rounded-xl space-y-2">
+              <div className="font-bold text-amber-900 dark:text-amber-300 flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 text-amber-700 dark:text-amber-400" /> Confirm Deletion: {deptToDelete.name} ({deptToDelete.code})
               </div>
-              <p className="text-amber-800">
+              <p className="text-amber-800 dark:text-amber-200/90">
                 Removing this department will delete its configuration record from Firestore collection.
               </p>
-              <p className="text-amber-700 text-[11px]">
+              <p className="text-amber-700 dark:text-amber-300/80 text-[11px]">
                 Tip: If Staffs are still assigned to this department, you can deactivate it instead to keep past records intact.
               </p>
             </div>
           )}
 
-          <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-border">
             <Button
               type="button"
               variant="outline"

@@ -75,10 +75,10 @@ export default function ManagerReportsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <FileText className="h-6 w-6 text-purple-600" /> Department Activity Reports
+          <h1 className="text-xl font-bold text-foreground flex items-center gap-2 tracking-tight">
+            <FileText className="h-5 w-5 text-primary shrink-0" /> Department Activity Reports
           </h1>
-          <p className="text-xs text-slate-500 font-medium">
+          <p className="text-xs text-muted-foreground font-medium mt-0.5">
             Review and evaluate daily activity submissions from field staff in your assigned department.
           </p>
         </div>
@@ -95,11 +95,10 @@ export default function ManagerReportsPage() {
 
       {/* Filter Bar */}
       <Card>
-        <CardContent className="p-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+        <CardContent className="p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
             <Input
               type="text"
-              pill
               placeholder="Search staff, ID, activities..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -109,7 +108,7 @@ export default function ManagerReportsPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-10 rounded-full border border-slate-200/90 bg-white px-4 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 w-full sm:w-auto"
+              className="h-9 rounded-lg border border-input bg-background px-3 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring w-full sm:w-auto"
             >
               <option value="all">All Statuses</option>
               <option value="submitted">Submitted (Awaiting Review)</option>
@@ -131,19 +130,19 @@ export default function ManagerReportsPage() {
       {/* Reports Table */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base font-bold text-slate-900">Submitted Reports</CardTitle>
+          <CardTitle className="text-base font-bold text-foreground">Submitted Reports</CardTitle>
           <CardDescription>Click Review to evaluate activities and attachments</CardDescription>
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="p-8 text-center text-xs text-slate-500">Loading department reports...</div>
+            <div className="p-8 text-center text-xs text-muted-foreground">Loading department reports...</div>
           ) : filteredReports.length === 0 ? (
-            <div className="p-8 text-center text-xs text-slate-500">No reports found matching criteria.</div>
+            <div className="p-8 text-center text-xs text-muted-foreground">No reports found matching criteria.</div>
           ) : (
             <>
               {/* Desktop Table View */}
               <div className="hidden md:block">
-                <Table>
+                <Table className="tabular-nums">
                   <TableHeader>
                     <TableRow>
                       <TableHead>Date</TableHead>
@@ -158,19 +157,19 @@ export default function ManagerReportsPage() {
                   <TableBody>
                     {filteredReports.map((r) => (
                       <TableRow key={r.id}>
-                        <TableCell className="font-bold text-slate-900 whitespace-nowrap">
+                        <TableCell className="font-bold text-foreground whitespace-nowrap">
                           {formatReadableDate(r.reportDate)}
                           {r.isLate && <Badge variant="warning" className="ml-1 text-[10px]">Late</Badge>}
                         </TableCell>
                         <TableCell>
-                          <p className="font-bold text-slate-900">{r.staffName}</p>
-                          <p className="text-[11px] text-slate-500">{r.employeeId}</p>
+                          <p className="font-bold text-foreground">{r.staffName}</p>
+                          <p className="text-[11px] text-muted-foreground">{r.employeeId}</p>
                         </TableCell>
-                        <TableCell className="text-xs font-medium text-slate-700">{r.workLocation}</TableCell>
-                        <TableCell className="text-xs font-bold text-emerald-800">
+                        <TableCell className="text-xs font-medium text-muted-foreground">{r.workLocation}</TableCell>
+                        <TableCell className="text-xs font-bold text-primary">
                           {r.farmersVisited || 0} farmers | {r.meetingsConducted || 0} meetings
                         </TableCell>
-                        <TableCell className="text-xs font-bold text-slate-700">
+                        <TableCell className="text-xs font-semibold text-foreground">
                           {r.attachments?.length || 0} Files
                         </TableCell>
                         <TableCell>
@@ -183,23 +182,23 @@ export default function ManagerReportsPage() {
                             size="sm"
                             variant="outline"
                             onClick={() => setSelectedReport(r)}
-                            className="rounded-lg px-3.5 text-xs font-bold"
+                            className="rounded-lg px-3.5 text-xs font-semibold"
                           >
                             {r.status === 'approved' ? (
                               <>
-                                <Eye className="h-3.5 w-3.5 mr-1 text-emerald-600" /> View Report
+                                <Eye className="h-3.5 w-3.5 mr-1 text-primary" /> View Report
                               </>
                             ) : r.status === 'edit_requested' || r.status === 'correction_requested' ? (
                               <>
-                                <FileEdit className="h-3.5 w-3.5 mr-1 text-amber-600" /> View Request
+                                <FileEdit className="h-3.5 w-3.5 mr-1 text-amber-600 dark:text-amber-400" /> View Request
                               </>
                             ) : r.status === 'resubmitted' ? (
                               <>
-                                <RotateCcw className="h-3.5 w-3.5 mr-1 text-purple-600" /> Review Revision
+                                <RotateCcw className="h-3.5 w-3.5 mr-1 text-primary" /> Review Revision
                               </>
                             ) : (
                               <>
-                                <Eye className="h-3.5 w-3.5 mr-1 text-slate-700" /> Review
+                                <Eye className="h-3.5 w-3.5 mr-1 text-muted-foreground" /> Review
                               </>
                             )}
                           </Button>
@@ -211,7 +210,7 @@ export default function ManagerReportsPage() {
               </div>
 
               {/* Mobile Record Cards (< 768px) */}
-              <div className="md:hidden space-y-3">
+              <div className="md:hidden space-y-3 tabular-nums">
                 {filteredReports.map((r) => (
                   <RecordCard key={r.id}>
                     <RecordCardHeader>
@@ -237,7 +236,7 @@ export default function ManagerReportsPage() {
                       <RecordCardRow
                         label="Outreach"
                         value={
-                          <span className="text-emerald-800 font-semibold text-xs">
+                          <span className="text-primary font-semibold text-xs">
                             {r.farmersVisited || 0} farmers • {r.meetingsConducted || 0} meetings
                           </span>
                         }
@@ -245,13 +244,13 @@ export default function ManagerReportsPage() {
                       <RecordCardRow
                         label="Attachments"
                         value={
-                          <span className="text-slate-700 text-xs font-medium">
+                          <span className="text-foreground text-xs font-medium">
                             {r.attachments?.length || 0} files
                           </span>
                         }
                       />
                       {r.activities && (
-                        <p className="text-xs text-slate-600 line-clamp-2 mt-1 bg-slate-50 p-2 rounded border border-slate-100">
+                        <p className="text-xs text-muted-foreground line-clamp-2 mt-1 bg-muted/40 p-2 rounded border border-border">
                           {r.activities}
                         </p>
                       )}
@@ -262,19 +261,19 @@ export default function ManagerReportsPage() {
                         size="sm"
                         variant="outline"
                         onClick={() => setSelectedReport(r)}
-                        className="w-full text-xs font-bold h-10 rounded-lg"
+                        className="w-full text-xs font-semibold h-10 rounded-lg"
                       >
                         {r.status === 'approved' ? (
                           <>
-                            <Eye className="h-3.5 w-3.5 mr-1.5 text-emerald-600" /> View Report
+                            <Eye className="h-3.5 w-3.5 mr-1.5 text-primary" /> View Report
                           </>
                         ) : r.status === 'edit_requested' || r.status === 'correction_requested' ? (
                           <>
-                            <FileEdit className="h-3.5 w-3.5 mr-1.5 text-amber-600" /> View Edit Request
+                            <FileEdit className="h-3.5 w-3.5 mr-1.5 text-amber-600 dark:text-amber-400" /> View Edit Request
                           </>
                         ) : r.status === 'resubmitted' ? (
                           <>
-                            <RotateCcw className="h-3.5 w-3.5 mr-1.5 text-purple-600" /> Review Revision
+                            <RotateCcw className="h-3.5 w-3.5 mr-1.5 text-primary" /> Review Revision
                           </>
                         ) : (
                           <>

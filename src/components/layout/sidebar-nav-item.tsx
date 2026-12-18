@@ -31,18 +31,19 @@ export function SidebarNavItem({ item, collapsed, onNavigate }: SidebarNavItemPr
           aria-label={item.label}
           aria-current={isActive ? 'page' : undefined}
           className={cn(
-            'group relative flex h-10 w-10 mx-auto items-center justify-center rounded-xl transition-all duration-200 outline-none select-none',
-            'focus-visible:ring-2 focus-visible:ring-[#228B4E]',
+            'group relative flex h-9 w-9 mx-auto items-center justify-center rounded-lg transition-colors outline-none select-none',
+            'focus-visible:ring-2 focus-visible:ring-ring',
             isActive
-              ? 'bg-[#252923] text-white shadow-xs'
-              : 'text-[#858B83] hover:bg-[#F4F5F2] hover:text-[#252923] active:scale-95'
+              ? 'bg-primary text-primary-foreground shadow-2xs'
+              : 'text-muted-foreground hover:bg-muted hover:text-foreground'
           )}
         >
           <Icon
             className={cn(
-              'h-[19px] w-[19px] shrink-0 transition-colors duration-150',
-              isActive ? 'text-white' : 'text-[#858B83] group-hover:text-[#252923]'
+              'h-[18px] w-[18px] shrink-0 transition-colors',
+              isActive ? 'text-primary-foreground' : 'text-muted-foreground group-hover:text-foreground'
             )}
+            strokeWidth={1.75}
           />
         </Link>
       </Tooltip>
@@ -56,28 +57,29 @@ export function SidebarNavItem({ item, collapsed, onNavigate }: SidebarNavItemPr
       aria-label={item.label}
       aria-current={isActive ? 'page' : undefined}
       className={cn(
-        'group relative flex h-10 w-full items-center gap-3 rounded-full px-4 text-xs font-semibold transition-colors duration-200 outline-none select-none',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#228B4E]',
+        'group relative flex h-9 w-full items-center gap-2.5 rounded-lg px-3 text-xs font-medium transition-colors outline-none select-none',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         isActive
-          ? 'bg-[#252923] text-white shadow-xs'
-          : 'text-[#858B83] hover:bg-[#F4F5F2] hover:text-[#252923] active:scale-[0.99]'
+          ? 'bg-primary-light text-primary-dark dark:bg-primary/20 dark:text-[#4ade80] font-semibold border border-primary/20'
+          : 'text-muted-foreground hover:bg-muted hover:text-foreground'
       )}
     >
       <Icon
         className={cn(
-          'h-[18px] w-[18px] shrink-0 transition-colors duration-150',
-          isActive ? 'text-white' : 'text-[#858B83] group-hover:text-[#252923]'
+          'h-[17px] w-[17px] shrink-0 transition-colors',
+          isActive ? 'text-primary dark:text-[#4ade80]' : 'text-muted-foreground group-hover:text-foreground'
         )}
+        strokeWidth={1.75}
       />
       <span className="truncate">{item.label}</span>
 
       {item.badge && (
         <span
           className={cn(
-            'ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0',
+            'ml-auto text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0',
             isActive
-              ? 'bg-white/20 text-white'
-              : 'bg-[#E8F5EC] text-[#176638]'
+              ? 'bg-primary text-primary-foreground'
+              : 'bg-primary-light text-primary-dark dark:bg-primary/20 dark:text-[#4ade80]'
           )}
         >
           {item.badge}

@@ -32,13 +32,13 @@ export function AnalyticsCharts({ stats }: AnalyticsChartsProps) {
   ].filter((d) => d.value > 0);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
       {/* Weekly Submission Trend Area Chart */}
-      <Card className="lg:col-span-2 rounded-[22px] border border-[#E7EAE5]">
+      <Card className="lg:col-span-2 rounded-xl border-border">
         <CardHeader>
-          <CardTitle className="text-base font-bold text-[#252923] flex items-center justify-between">
+          <CardTitle className="text-sm sm:text-base font-bold text-foreground flex items-center justify-between gap-2 flex-wrap">
             <span>Weekly Reporting Submission Trend</span>
-            <span className="text-xs font-semibold text-[#228B4E] bg-[#E8F5EC] px-2.5 py-1 rounded-full border border-[#CDE7D4]">
+            <span className="text-[11px] font-semibold text-primary bg-primary-light px-2 py-0.5 rounded-md border border-[#CDE7D4] dark:border-[#1F3D2A]">
               Live Analytics
             </span>
           </CardTitle>
@@ -47,17 +47,17 @@ export function AnalyticsCharts({ stats }: AnalyticsChartsProps) {
         <CardContent>
           <div className="h-56 sm:h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={stats.weeklyTrends} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#F4F5F2" />
-                <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#858B83' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 11, fill: '#858B83' }} axisLine={false} tickLine={false} />
+              <AreaChart data={stats.weeklyTrends} margin={{ top: 10, right: 10, left: -18, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="currentColor" className="text-border opacity-60" />
+                <XAxis dataKey="date" tick={{ fontSize: 11, fill: 'currentColor' }} className="text-muted-foreground" axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 11, fill: 'currentColor' }} className="text-muted-foreground" axisLine={false} tickLine={false} allowDecimals={false} />
                 <Tooltip
-                  contentStyle={{ backgroundColor: '#ffffff', borderRadius: '14px', borderColor: '#E7EAE5', boxShadow: '0 4px 12px rgba(0,0,0,0.06)' }}
-                  itemStyle={{ fontSize: '12px', fontWeight: 'bold' }}
+                  contentStyle={{ backgroundColor: 'var(--popover)', color: 'var(--popover-foreground)', borderRadius: '10px', borderColor: 'var(--border)', fontSize: '12px' }}
+                  itemStyle={{ fontSize: '12px', fontWeight: 600 }}
                 />
                 <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
-                <Area type="monotone" dataKey="submitted" name="Submitted Reports" stroke="#228B4E" strokeWidth={2.5} fill="#228B4E" fillOpacity={0.12} />
-                <Area type="monotone" dataKey="missing" name="Missing Reports" stroke="#D99A28" strokeWidth={2} strokeDasharray="4 4" fill="#D99A28" fillOpacity={0.1} />
+                <Area type="monotone" dataKey="submitted" name="Submitted Reports" stroke="#228B4E" strokeWidth={2} fill="#228B4E" fillOpacity={0.12} />
+                <Area type="monotone" dataKey="missing" name="Missing Reports" stroke="#D99A28" strokeWidth={2} strokeDasharray="4 4" fill="#D99A28" fillOpacity={0.08} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -65,32 +65,32 @@ export function AnalyticsCharts({ stats }: AnalyticsChartsProps) {
       </Card>
 
       {/* Status Breakdown Pie Chart */}
-      <Card>
+      <Card className="rounded-xl border-border">
         <CardHeader>
-          <CardTitle className="text-base font-bold text-slate-900">Today's Report Status Breakdown</CardTitle>
+          <CardTitle className="text-sm sm:text-base font-bold text-foreground">Today&apos;s Report Status Breakdown</CardTitle>
           <CardDescription>Real-time submission state distribution</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col items-center justify-center">
           <div className="h-52 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
-                <Pie data={pieData} cx="50%" cy="50%" innerRadius={50} outerRadius={75} paddingAngle={4} dataKey="value">
+                <Pie data={pieData} cx="50%" cy="50%" innerRadius={48} outerRadius={72} paddingAngle={3} dataKey="value">
                   {pieData.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={entry.color} />
                   ))}
                 </Pie>
-                <Tooltip contentStyle={{ backgroundColor: '#ffffff', borderRadius: '10px', fontSize: '12px' }} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--popover)', color: 'var(--popover-foreground)', borderRadius: '10px', borderColor: 'var(--border)', fontSize: '12px' }} />
               </PieChart>
             </ResponsiveContainer>
           </div>
-          <div className="w-full space-y-1.5 mt-2">
+          <div className="w-full space-y-1.5 mt-2 tabular-nums">
             {pieData.map((item, idx) => (
-              <div key={idx} className="flex items-center justify-between text-xs font-semibold text-slate-600">
+              <div key={idx} className="flex items-center justify-between text-xs font-medium text-muted-foreground">
                 <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full" style={{ backgroundColor: item.color }} />
+                  <span className="h-2.5 w-2.5 rounded-xs shrink-0" style={{ backgroundColor: item.color }} />
                   <span>{item.name}</span>
                 </div>
-                <span className="font-bold text-slate-900">{item.value}</span>
+                <span className="font-bold text-foreground">{item.value}</span>
               </div>
             ))}
           </div>
@@ -98,23 +98,23 @@ export function AnalyticsCharts({ stats }: AnalyticsChartsProps) {
       </Card>
 
       {/* Department Completion Bar Chart */}
-      <Card className="lg:col-span-3">
+      <Card className="lg:col-span-3 rounded-xl border-border">
         <CardHeader>
-          <CardTitle className="text-base font-bold text-slate-900">Department-wise Submission Completion Rates (%)</CardTitle>
+          <CardTitle className="text-sm sm:text-base font-bold text-foreground">Department-wise Submission Completion Rates (%)</CardTitle>
           <CardDescription>Track reporting performance across organizational departments</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={stats.deptCompletionRates} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
-                <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#475569' }} axisLine={false} tickLine={false} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: '#475569' }} axisLine={false} tickLine={false} unit="%" />
+              <BarChart data={stats.deptCompletionRates} margin={{ top: 10, right: 10, left: -18, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="currentColor" className="text-border opacity-60" vertical={false} />
+                <XAxis dataKey="name" tick={{ fontSize: 11, fill: 'currentColor' }} className="text-muted-foreground" axisLine={false} tickLine={false} />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: 'currentColor' }} className="text-muted-foreground" axisLine={false} tickLine={false} unit="%" />
                 <Tooltip
                   formatter={(value: any) => [`${value}%`, 'Completion Rate']}
-                  contentStyle={{ backgroundColor: '#ffffff', borderRadius: '10px', borderColor: '#e2e8f0' }}
+                  contentStyle={{ backgroundColor: 'var(--popover)', color: 'var(--popover-foreground)', borderRadius: '10px', borderColor: 'var(--border)', fontSize: '12px' }}
                 />
-                <Bar dataKey="rate" name="Completion Rate (%)" fill="#228B4E" radius={[8, 8, 0, 0]} barSize={36} />
+                <Bar dataKey="rate" name="Completion Rate (%)" fill="#228B4E" radius={[6, 6, 0, 0]} barSize={32} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -123,23 +123,23 @@ export function AnalyticsCharts({ stats }: AnalyticsChartsProps) {
 
       {/* Center Completion Bar Chart */}
       {stats.centerCompletionRates && stats.centerCompletionRates.length > 0 && (
-        <Card className="lg:col-span-3 rounded-[22px] border border-[#E7EAE5]">
+        <Card className="lg:col-span-3 rounded-xl border-border">
           <CardHeader>
-            <CardTitle className="text-base font-bold text-[#252923]">Procurement & Storage Center Completion Rates (%)</CardTitle>
+            <CardTitle className="text-sm sm:text-base font-bold text-foreground">Procurement &amp; Storage Center Completion Rates (%)</CardTitle>
             <CardDescription>Track submission rates across physical packhouses and distribution hubs</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={stats.centerCompletionRates} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#F4F5F2" vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#858B83' }} axisLine={false} tickLine={false} />
-                  <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: '#858B83' }} axisLine={false} tickLine={false} unit="%" />
+                <BarChart data={stats.centerCompletionRates} margin={{ top: 10, right: 10, left: -18, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="currentColor" className="text-border opacity-60" vertical={false} />
+                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: 'currentColor' }} className="text-muted-foreground" axisLine={false} tickLine={false} />
+                  <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: 'currentColor' }} className="text-muted-foreground" axisLine={false} tickLine={false} unit="%" />
                   <Tooltip
                     formatter={(value: any) => [`${value}%`, 'Completion Rate']}
-                    contentStyle={{ backgroundColor: '#ffffff', borderRadius: '14px', borderColor: '#E7EAE5' }}
+                    contentStyle={{ backgroundColor: 'var(--popover)', color: 'var(--popover-foreground)', borderRadius: '10px', borderColor: 'var(--border)', fontSize: '12px' }}
                   />
-                  <Bar dataKey="rate" name="Center Completion Rate (%)" fill="#252923" radius={[8, 8, 0, 0]} barSize={36} />
+                  <Bar dataKey="rate" name="Center Completion Rate (%)" fill="var(--chart-2)" radius={[6, 6, 0, 0]} barSize={32} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -147,24 +147,24 @@ export function AnalyticsCharts({ stats }: AnalyticsChartsProps) {
         </Card>
       )}
 
-      {/* Monthly Reporting Trends Area/Bar Chart */}
+      {/* Monthly Reporting Trends Bar Chart */}
       {stats.monthlyTrends && stats.monthlyTrends.length > 0 && (
-        <Card className="lg:col-span-3 rounded-[22px] border border-[#E7EAE5]">
+        <Card className="lg:col-span-3 rounded-xl border-border">
           <CardHeader>
-            <CardTitle className="text-base font-bold text-[#252923]">Monthly Reporting Submission Trends</CardTitle>
+            <CardTitle className="text-sm sm:text-base font-bold text-foreground">Monthly Reporting Submission Trends</CardTitle>
             <CardDescription>Historic 6-month submission performance and volume</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={stats.monthlyTrends} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#F4F5F2" vertical={false} />
-                  <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#858B83' }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fontSize: 11, fill: '#858B83' }} axisLine={false} tickLine={false} />
-                  <Tooltip contentStyle={{ backgroundColor: '#ffffff', borderRadius: '14px', borderColor: '#E7EAE5' }} />
+                <BarChart data={stats.monthlyTrends} margin={{ top: 10, right: 10, left: -18, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="currentColor" className="text-border opacity-60" vertical={false} />
+                  <XAxis dataKey="month" tick={{ fontSize: 11, fill: 'currentColor' }} className="text-muted-foreground" axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fontSize: 11, fill: 'currentColor' }} className="text-muted-foreground" axisLine={false} tickLine={false} />
+                  <Tooltip contentStyle={{ backgroundColor: 'var(--popover)', color: 'var(--popover-foreground)', borderRadius: '10px', borderColor: 'var(--border)', fontSize: '12px' }} />
                   <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
-                  <Bar dataKey="submitted" name="Submitted Reports" fill="#228B4E" radius={[6, 6, 0, 0]} barSize={32} />
-                  <Bar dataKey="missing" name="Missing Reports" fill="#252923" radius={[6, 6, 0, 0]} barSize={32} />
+                  <Bar dataKey="submitted" name="Submitted Reports" fill="#228B4E" radius={[6, 6, 0, 0]} barSize={28} />
+                  <Bar dataKey="missing" name="Missing Reports" fill="var(--chart-2)" radius={[6, 6, 0, 0]} barSize={28} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

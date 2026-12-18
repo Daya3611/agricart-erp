@@ -1,15 +1,15 @@
 import { NextResponse } from 'next/server';
 import { requireAdmin, requireAuthenticatedUser } from '@/lib/auth/permissions';
-import { fetchCollection, saveDocument } from '@/lib/firebase/firestore';
+import { saveDocument } from '@/lib/firebase/firestore';
 import { ERP_COLLECTIONS } from '@/lib/firebase/collections';
 import { logAuditAction } from '@/lib/services/audit-service';
+import { getCachedDepartments, invalidateMasterCache } from '@/lib/services/master-cache-service';
 
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
     const includeAll = searchParams.get('all') === 'true';
-    const filters = includeAll ? [] : [{ field: 'active', op: '==', value: true }];
-    const departments = await fetchCollection(ERP_COLLECTIONS.departments, filters);
+    const departments = await getCachedDepartments(includeAll);
     return NextResponse.json({ success: true, departments });
   } catch (err: any) {
     return NextResponse.json({ success: false, error: err.message, departments: [] }, { status: 500 });
@@ -40,6 +40,7 @@ export async function POST(req: Request) {
     };
 
     await saveDocument(ERP_COLLECTIONS.departments, id, dept);
+    invalidateMasterCache('departments');
 
     await logAuditAction({
       actorUid: sessionUser.uid,

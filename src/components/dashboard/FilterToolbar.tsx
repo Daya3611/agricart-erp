@@ -52,42 +52,42 @@ export function FilterToolbar({
   ].filter(Boolean).length;
 
   return (
-    <div className="bg-card p-4 sm:p-5 rounded-[22px] border border-border shadow-2xs space-y-4">
+    <div className="bg-card p-4 sm:p-5 rounded-xl border border-border shadow-2xs space-y-4">
       {/* Mobile Top Controls: Search + Filter Toggle Button */}
       <div className="lg:hidden flex items-center gap-2">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
             type="search"
-            placeholder="Search staff, ID, task..."
+            placeholder="Search staff, ID, task"
             value={filters.searchQuery || ''}
             onChange={(e) => handleChange('searchQuery', e.target.value)}
-            className="pl-9 h-10 text-xs rounded-full border-border focus:border-primary/40 focus:ring-primary"
+            className="pl-9 h-9 text-xs"
           />
         </div>
         <button
           type="button"
           onClick={() => setMobileExpanded((prev) => !prev)}
           className={cn(
-            'flex items-center gap-1.5 px-3.5 h-10 rounded-full text-xs font-semibold border transition-colors shrink-0 touch-manipulation',
+            'flex items-center gap-1.5 px-3 h-9 rounded-lg text-xs font-semibold border transition-colors shrink-0 touch-manipulation cursor-pointer',
             activeFiltersCount > 0 || mobileExpanded
-              ? 'bg-[#E8F5EC] dark:bg-[#173822] border-[#CDE7D4] dark:border-[#1E4A2E] text-[#176638] dark:text-[#34D399] font-bold'
+              ? 'bg-[#E8F5EC] dark:bg-[#173822] border-[#CDE7D4] dark:border-[#1E4A2E] text-[#176638] dark:text-[#34D399]'
               : 'bg-card border-border text-foreground hover:bg-muted'
           )}
           aria-expanded={mobileExpanded}
           aria-label="Toggle filters"
         >
-          <Filter className="h-4 w-4 text-primary" />
+          <Filter className="h-3.5 w-3.5 text-primary" />
           <span>Filters</span>
           {activeFiltersCount > 0 && (
-            <Badge variant="default" className="text-[10px] px-1.5 py-0 h-4 min-w-[16px] justify-center">
+            <Badge variant="default" className="text-[10px] px-1.5 py-0 h-4 min-w-[16px] justify-center tabular-nums">
               {activeFiltersCount}
             </Badge>
           )}
           {mobileExpanded ? (
-            <ChevronUp className="h-3.5 w-3.5 ml-0.5 text-muted-foreground" />
+            <ChevronUp className="h-3.5 w-3.5 text-muted-foreground" />
           ) : (
-            <ChevronDown className="h-3.5 w-3.5 ml-0.5 text-muted-foreground" />
+            <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
           )}
         </button>
       </div>
@@ -101,13 +101,13 @@ export function FilterToolbar({
       >
         {/* Date Preset Selector */}
         <div>
-          <label className="text-[10px] sm:text-[11px] font-bold text-muted-foreground uppercase tracking-wider block mb-1">
+          <label className="text-xs font-semibold text-muted-foreground block mb-1">
             Date Range
           </label>
           <Select
             value={filters.datePreset || 'today'}
             onChange={(e) => handleChange('datePreset', e.target.value)}
-            className="rounded-xl text-xs"
+            className="text-xs"
           >
             <option value="today">Today</option>
             <option value="yesterday">Yesterday</option>

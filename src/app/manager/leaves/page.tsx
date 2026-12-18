@@ -85,50 +85,50 @@ export default function ManagerLeavesPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <Users className="h-6 w-6 text-purple-600" /> Team Leave & Absence Requests
+          <h1 className="text-xl font-bold text-foreground flex items-center gap-2 tracking-tight">
+            <Users className="h-5 w-5 text-primary shrink-0" /> Team Leave & Absence Requests
           </h1>
-          <p className="text-xs text-slate-500 font-medium">
+          <p className="text-xs text-muted-foreground font-medium mt-0.5">
             Review and approve leave applications for staff in your assigned department and centers.
           </p>
         </div>
 
         <Button
           onClick={() => setIsAddModalOpen(true)}
-          className="bg-purple-700 hover:bg-purple-800 text-white font-bold"
+          className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
         >
           <Plus className="h-4 w-4 mr-1.5" /> Apply Leave for Team Member
         </Button>
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-        <Card className="border-slate-200">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 tabular-nums">
+        <Card>
           <CardContent className="p-4">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Total Team Leaves</span>
+            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider block">Total Team Leaves</span>
             <div className="mt-2 flex items-baseline justify-between">
-              <span className="text-2xl font-black text-slate-900">{leaves.length}</span>
-              <span className="text-xs text-slate-500 font-medium">Logged</span>
+              <span className="text-2xl font-bold text-foreground">{leaves.length}</span>
+              <span className="text-xs text-muted-foreground font-medium">Logged</span>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-amber-200 bg-amber-50/50">
+        <Card className="border-amber-200 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/25">
           <CardContent className="p-4">
-            <span className="text-[11px] font-bold text-amber-800 uppercase tracking-wider block">Pending Reviews</span>
+            <span className="text-[11px] font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider block">Pending Reviews</span>
             <div className="mt-2 flex items-baseline justify-between">
-              <span className="text-2xl font-black text-amber-800">{pendingCount}</span>
-              <span className="text-xs text-amber-700 font-bold">Action Required</span>
+              <span className="text-2xl font-bold text-amber-800 dark:text-amber-200">{pendingCount}</span>
+              <span className="text-xs text-amber-700 dark:text-amber-300 font-semibold">Action Required</span>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-emerald-200 bg-emerald-50/50">
+        <Card className="border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/25">
           <CardContent className="p-4">
-            <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider block">Approved Leaves</span>
+            <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider block">Approved Leaves</span>
             <div className="mt-2 flex items-baseline justify-between">
-              <span className="text-2xl font-black text-emerald-800">{approvedCount}</span>
-              <span className="text-xs text-emerald-700 font-bold">Active</span>
+              <span className="text-2xl font-bold text-emerald-800 dark:text-emerald-200">{approvedCount}</span>
+              <span className="text-xs text-emerald-700 dark:text-emerald-300 font-semibold">Active</span>
             </div>
           </CardContent>
         </Card>
@@ -136,7 +136,7 @@ export default function ManagerLeavesPage() {
 
       {/* Filter Toolbar */}
       <Card>
-        <CardContent className="p-4 flex flex-wrap items-center justify-between gap-4">
+        <CardContent className="p-4 flex flex-wrap items-center justify-between gap-3">
           <Tabs value={statusTab} onValueChange={setStatusTab}>
             <TabsList>
               <TabsTrigger value="all">All ({leaves.length})</TabsTrigger>
@@ -148,7 +148,6 @@ export default function ManagerLeavesPage() {
           <div className="w-full sm:w-64">
             <Input
               type="search"
-              pill
               placeholder="Search team member..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -161,7 +160,7 @@ export default function ManagerLeavesPage() {
       {/* Team Leaves Table */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base font-bold text-slate-900">
+          <CardTitle className="text-base font-bold text-foreground tabular-nums">
             Team Leaves Directory ({filteredLeaves.length})
           </CardTitle>
           <CardDescription>
@@ -170,16 +169,16 @@ export default function ManagerLeavesPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="p-8 text-center text-xs text-slate-500">Loading team leave records...</div>
+            <div className="p-8 text-center text-xs text-muted-foreground">Loading team leave records...</div>
           ) : filteredLeaves.length === 0 ? (
-            <div className="p-8 text-center bg-slate-50/60 rounded-2xl border border-slate-100 text-xs text-slate-500">
+            <div className="p-8 text-center bg-muted/40 rounded-xl border border-border text-xs text-muted-foreground">
               No leave records found.
             </div>
           ) : (
             <>
               {/* Desktop Table View */}
               <div className="hidden md:block">
-                <Table>
+                <Table className="tabular-nums">
                   <TableHeader>
                     <TableRow>
                       <TableHead>Staff</TableHead>
@@ -194,18 +193,18 @@ export default function ManagerLeavesPage() {
                     {filteredLeaves.map((l) => (
                       <TableRow key={l.id}>
                         <TableCell>
-                          <p className="font-bold text-slate-900">{l.staffName}</p>
-                          <p className="text-[11px] text-slate-500">{l.employeeId}</p>
+                          <p className="font-bold text-foreground">{l.staffName}</p>
+                          <p className="text-[11px] text-muted-foreground">{l.employeeId}</p>
                         </TableCell>
                         <TableCell>
-                          <Badge variant="purple" className="capitalize text-[10px]">
+                          <Badge variant="secondary" className="capitalize text-[10px]">
                             {l.leaveType.replace('_', ' ')}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-xs font-semibold text-slate-800 whitespace-nowrap">
+                        <TableCell className="text-xs font-semibold text-foreground whitespace-nowrap">
                           {l.startDate} {l.startDate !== l.endDate ? `to ${l.endDate}` : ''}
                         </TableCell>
-                        <TableCell className="text-xs font-bold text-emerald-800">
+                        <TableCell className="text-xs font-bold text-primary">
                           {l.daysCount} {l.daysCount === 1 ? 'day' : 'days'}
                           {l.isHalfDay && ' (Half)'}
                         </TableCell>
@@ -219,7 +218,7 @@ export default function ManagerLeavesPage() {
                             <Button
                               size="sm"
                               onClick={() => setReviewingLeave(l)}
-                              className="bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs"
+                              className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs"
                             >
                               <UserCheck className="h-3.5 w-3.5 mr-1" /> Review
                             </Button>
@@ -228,7 +227,7 @@ export default function ManagerLeavesPage() {
                             size="sm"
                             variant="outline"
                             onClick={() => setViewingLeave(l)}
-                            className="text-xs font-bold"
+                            className="text-xs font-semibold"
                           >
                             <Eye className="h-3.5 w-3.5 mr-1" /> Details
                           </Button>
@@ -240,7 +239,7 @@ export default function ManagerLeavesPage() {
               </div>
 
               {/* Mobile Record Cards (< 768px) */}
-              <div className="md:hidden space-y-3">
+              <div className="md:hidden space-y-3 tabular-nums">
                 {filteredLeaves.map((l) => (
                   <RecordCard key={l.id}>
                     <RecordCardHeader>
@@ -262,7 +261,7 @@ export default function ManagerLeavesPage() {
                       <RecordCardRow
                         label="Leave Type"
                         value={
-                          <Badge variant="purple" className="capitalize text-[10px]">
+                          <Badge variant="secondary" className="capitalize text-[10px]">
                             {l.leaveType.replace('_', ' ')}
                           </Badge>
                         }
@@ -270,14 +269,14 @@ export default function ManagerLeavesPage() {
                       <RecordCardRow
                         label="Duration"
                         value={
-                          <span className="text-emerald-800 font-bold">
+                          <span className="text-primary font-bold">
                             {l.daysCount} {l.daysCount === 1 ? 'day' : 'days'}
                             {l.isHalfDay ? ' (Half Day)' : ''}
                           </span>
                         }
                       />
                       {l.reason && (
-                        <div className="p-2.5 bg-slate-50 rounded-lg text-slate-600 italic text-[11px] mt-1 border border-slate-100">
+                        <div className="p-2.5 bg-muted/40 rounded-lg text-muted-foreground italic text-[11px] mt-1 border border-border">
                           &ldquo;{l.reason}&rdquo;
                         </div>
                       )}
@@ -288,7 +287,7 @@ export default function ManagerLeavesPage() {
                         <Button
                           size="sm"
                           onClick={() => setReviewingLeave(l)}
-                          className="flex-1 bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs h-10"
+                          className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs h-10"
                         >
                           <UserCheck className="h-3.5 w-3.5 mr-1.5" /> Review
                         </Button>

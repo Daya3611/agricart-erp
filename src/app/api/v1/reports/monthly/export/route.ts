@@ -5,6 +5,9 @@ import { generateMonthlyReportPDF } from '@/lib/services/monthly-report-pdf-gene
 import { buildMonthlyReportsDataset } from '@/lib/services/monthly-reports-aggregator';
 import { generateMonthlyReportsWorkbook } from '@/lib/services/monthly-excel-generator';
 import { getOperationalYearMonth } from '@/lib/utils/date-utils';
+import { fetchDocument } from '@/lib/firebase/firestore';
+import { ERP_COLLECTIONS } from '@/lib/firebase/collections';
+import { UserProfile } from '@/types';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,6 +23,18 @@ export async function GET(req: Request) {
 
     if (user.role === 'staff' && targetUid !== user.uid) {
       return apiError('FORBIDDEN: You can only export your own reports.', 403);
+    }
+
+    if (user.role === 'manager' && targetUid !== user.uid) {
+      const targetEmp = (await fetchDocument(ERP_COLLECTIONS.employees, targetUid)) as UserProfile | null;
+      if (!targetEmp) {
+        return apiError('Employee not found.', 404);
+      }
+      const deptMatch = user.departmentId && targetEmp.departmentId === user.departmentId;
+      const centerMatch = targetEmp.assignedCenterIds?.some((c) => user.assignedCenterIds?.includes(c));
+      if (!deptMatch && !centerMatch) {
+        return apiError('FORBIDDEN: Employee outside your managed scope.', 403);
+      }
     }
 
     const { year: defaultYear, month: defaultMonth } = getOperationalYearMonth();

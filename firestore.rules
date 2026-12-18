@@ -281,7 +281,20 @@ service cloud.firestore {
 
     match /auditLogs/{logId} {
       allow read: if isAdmin();
-      allow create: if isAuthenticated();
+      allow write: if false; // Immutable audit log written only via Admin SDK
+    }
+
+    // ==========================================
+    // Media Records: erp_media
+    // ==========================================
+    match /erp_media/{mediaId} {
+      allow read: if isAuthenticated() && (
+        resource.data.isPublic == true ||
+        isOwner(resource.data.uploadedByUid) ||
+        isManager() ||
+        isAdmin()
+      );
+      allow write: if false; // Server Admin SDK only
     }
 
     match /erp_system_settings/{settingId} {

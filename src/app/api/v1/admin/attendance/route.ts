@@ -29,6 +29,16 @@ export async function GET(req: Request) {
     let queryFilters: { field: string; op: any; value: any }[] = [];
     if (dateParam) {
       queryFilters.push({ field: 'date', op: '==', value: dateParam });
+    } else {
+      if (startDateParam) {
+        queryFilters.push({ field: 'date', op: '>=', value: startDateParam });
+      }
+      if (endDateParam) {
+        queryFilters.push({ field: 'date', op: '<=', value: endDateParam });
+      }
+    }
+    if (departmentId && departmentId !== 'all' && user.role !== 'manager') {
+      queryFilters.push({ field: 'departmentId', op: '==', value: departmentId });
     }
 
     let sessions = (await fetchCollection(ERP_COLLECTIONS.attendanceSessions, queryFilters)) as AttendanceSession[];

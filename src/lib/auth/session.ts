@@ -36,6 +36,7 @@ export async function getServerSession(): Promise<UserProfile | null> {
     let uid: string | null = null;
     let decodedEmail: string | null = null;
 
+    const isProd = process.env.NODE_ENV === 'production';
     const isJwt = activeToken.includes('.') && activeToken.split('.').length === 3;
 
     // 1. Verify token with Firebase Admin Auth if admin credentials exist and it is a JWT
@@ -47,9 +48,13 @@ export async function getServerSession(): Promise<UserProfile | null> {
           decodedEmail = decoded.email || null;
         } catch {
           // Token verification failed or expired with Admin SDK
+          if (isProd) {
+            return null;
+          }
         }
       }
-      if (!uid) {
+      if (!uid && !isProd) {
+        // Fallback for local development / testing without live GCP keys
         const payload = decodeJwtPayload(activeToken);
         if (payload) {
           uid = payload.user_id || payload.sub || null;
@@ -57,11 +62,15 @@ export async function getServerSession(): Promise<UserProfile | null> {
         }
       }
     } else {
-      // Not a JWT: activeToken can be a UID or email
-      if (activeToken.includes('@')) {
-        decodedEmail = activeToken;
+      // Not a JWT: in production, strictly reject unverified arbitrary raw strings to prevent identity spoofing
+      if (!isProd) {
+        if (activeToken.includes('@')) {
+          decodedEmail = activeToken;
+        } else {
+          uid = activeToken;
+        }
       } else {
-        uid = activeToken;
+        return null;
       }
     }
 

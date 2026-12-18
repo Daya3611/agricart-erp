@@ -46,43 +46,41 @@ export default function AdminDashboardPage() {
 
   const [selectedReport, setSelectedReport] = useState<DailyReport | null>(null);
 
+  const [error, setError] = useState<string | null>(null);
+
   const loadData = async () => {
     setLoading(true);
+    setError(null);
     try {
-      // 1. Session User
-      const sessRes = await fetch('/api/auth/session');
-      const sessData = await sessRes.json();
-      if (sessData.authenticated) {
-        setUser(sessData.user);
-      }
-
-      // 2. Departments & Centers
-      const deptsRes = await fetch('/api/departments');
-      const deptsData = await deptsRes.json();
-      if (deptsData.departments) setDepartments(deptsData.departments);
-
-      const centersRes = await fetch('/api/centers');
-      const centersData = await centersRes.json();
-      if (centersData.centers) setCenters(centersData.centers);
-
-      // 3. Reports
       const queryParams = new URLSearchParams();
       if (filters.departmentId) queryParams.append('departmentId', filters.departmentId);
       if (filters.centerId) queryParams.append('centerId', filters.centerId);
       if (filters.status && filters.status !== 'all') queryParams.append('status', filters.status);
 
-      const repRes = await fetch(`/api/reports?${queryParams.toString()}`);
-      const repData = await repRes.json();
-      if (repData.reports) setReports(repData.reports);
+      const [sessRes, deptsRes, centersRes, repRes, statsRes] = await Promise.all([
+        fetch('/api/auth/session'),
+        fetch('/api/departments'),
+        fetch('/api/centers'),
+        fetch(`/api/reports?${queryParams.toString()}`),
+        fetch('/api/analytics'),
+      ]);
 
-      // 4. Dashboard Stats (Real database calculated metrics)
-      const statsRes = await fetch('/api/analytics');
-      const statsData = await statsRes.json();
-      if (statsData.stats) {
-        setStats(statsData.stats);
-      }
+      const [sessData, deptsData, centersData, repData, statsData] = await Promise.all([
+        sessRes.json(),
+        deptsRes.json(),
+        centersRes.json(),
+        repRes.json(),
+        statsRes.json(),
+      ]);
+
+      if (sessData.authenticated) setUser(sessData.user);
+      if (deptsData.departments) setDepartments(deptsData.departments);
+      if (centersData.centers) setCenters(centersData.centers);
+      if (repData.reports) setReports(repData.reports);
+      if (statsData.stats) setStats(statsData.stats);
     } catch (err) {
       console.error('Error loading admin dashboard data:', err);
+      setError('Unable to load some dashboard metrics. Please try refreshing.');
     } finally {
       setLoading(false);
     }
@@ -100,8 +98,8 @@ export default function AdminDashboardPage() {
   }));
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-300">
-      {/* 1. Vertix-Style Welcome Header */}
+    <div className="space-y-5 sm:space-y-6">
+      {/* 1. Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <VertixWelcomeHeader
           user={user}
@@ -109,26 +107,29 @@ export default function AdminDashboardPage() {
         />
 
         {/* Action Buttons: Add Staff & Refresh */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <Link href="/admin/staff">
-            <Button
-              size="sm"
-              className="bg-[#228B4E] hover:bg-[#176638] text-white font-semibold text-xs h-9 px-4 rounded-full shadow-xs"
-            >
-              <Plus className="h-3.5 w-3.5 mr-1" /> Add Staff
+            <Button size="sm">
+              <Plus className="h-3.5 w-3.5" /> Add Staff
             </Button>
           </Link>
           <Button
             onClick={loadData}
             variant="outline"
             size="sm"
-            className="bg-white hover:bg-[#F4F5F2] border-[#E7EAE5] text-[#252923] font-semibold text-xs h-9 px-3.5 rounded-full shadow-2xs"
+            disabled={loading}
           >
-            <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
           </Button>
         </div>
       </div>
+
+      {error && (
+        <div className="p-3 rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/30 text-xs font-medium text-rose-800 dark:text-rose-200">
+          {error}
+        </div>
+      )}
 
       {/* 2. Vertix 3-Column / Asymmetric Dashboard Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -170,111 +171,105 @@ export default function AdminDashboardPage() {
         onSelectReport={(report) => setSelectedReport(report)}
       />
 
-      {/* 4. Relevant Admin Operations: 6 Action Shortcuts */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-        {/* Action 1: Manage Employees */}
-        <Link href="/admin/staff">
-          <div className="p-4 bg-card rounded-full border border-border hover:border-primary/40 transition-all flex items-center justify-between shadow-2xs group card-saas-hover">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-full bg-primary-light text-primary flex items-center justify-center group-hover:bg-[#d2ecd9] dark:group-hover:bg-[#1f3d2a] transition-colors">
+      {/* 4. Admin Operations Shortcuts */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
+        <Link href="/admin/staff" className="block">
+          <div className="p-3.5 bg-card rounded-xl border border-border hover:border-primary/40 transition-colors flex items-center justify-between gap-2 shadow-2xs group">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="h-8 w-8 rounded-lg bg-primary-light text-primary flex items-center justify-center shrink-0">
                 <Users className="h-4 w-4" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-card-foreground block leading-tight">Manage Employees</span>
-                <span className="text-[11px] text-muted-foreground font-medium">{stats?.totalActiveStaff ?? 0} active</span>
+              <div className="min-w-0">
+                <span className="text-xs font-semibold text-card-foreground block truncate">Manage Employees</span>
+                <span className="text-[11px] text-muted-foreground tabular-nums">{stats?.totalActiveStaff ?? 0} active</span>
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+            <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary shrink-0" />
           </div>
         </Link>
 
-        {/* Action 2: Review Reports */}
-        <Link href="/admin/pending-reviews">
-          <div className="p-4 bg-card rounded-full border border-border hover:border-primary/40 transition-all flex items-center justify-between shadow-2xs group card-saas-hover">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-full bg-[#EEF4FF] dark:bg-[#172554]/40 text-[#1D60C9] dark:text-[#60a5fa] flex items-center justify-center group-hover:bg-[#dce9fc] dark:group-hover:bg-[#1e3a8a]/50 transition-colors">
+        <Link href="/admin/pending-reviews" className="block">
+          <div className="p-3.5 bg-card rounded-xl border border-border hover:border-primary/40 transition-colors flex items-center justify-between gap-2 shadow-2xs group">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="h-8 w-8 rounded-lg bg-[#EEF4FF] dark:bg-[#172554]/40 text-[#1D60C9] dark:text-[#60a5fa] flex items-center justify-center shrink-0">
                 <Clock className="h-4 w-4" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-card-foreground block leading-tight">Review Reports</span>
-                <span className="text-[11px] text-muted-foreground font-medium">{stats?.awaitingApprovalCount ?? 0} to review</span>
+              <div className="min-w-0">
+                <span className="text-xs font-semibold text-card-foreground block truncate">Review Reports</span>
+                <span className="text-[11px] text-muted-foreground tabular-nums">{stats?.awaitingApprovalCount ?? 0} to review</span>
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+            <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary shrink-0" />
           </div>
         </Link>
 
-        {/* Action 3: Manage Departments and Centers */}
-        <Link href="/admin/departments">
-          <div className="p-4 bg-card rounded-full border border-border hover:border-primary/40 transition-all flex items-center justify-between shadow-2xs group card-saas-hover">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-full bg-[#F5F0FF] dark:bg-[#3b0764]/40 text-[#6B21A8] dark:text-[#c084fc] flex items-center justify-center group-hover:bg-[#ece2fc] dark:group-hover:bg-[#581c87]/50 transition-colors">
+        <Link href="/admin/departments" className="block">
+          <div className="p-3.5 bg-card rounded-xl border border-border hover:border-primary/40 transition-colors flex items-center justify-between gap-2 shadow-2xs group">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="h-8 w-8 rounded-lg bg-muted text-foreground flex items-center justify-center shrink-0">
                 <Building2 className="h-4 w-4" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-card-foreground block leading-tight">Departments &amp; Centers</span>
-                <span className="text-[11px] text-muted-foreground font-medium">{departments.length} Depts • {centers.length} Hubs</span>
+              <div className="min-w-0">
+                <span className="text-xs font-semibold text-card-foreground block truncate">Depts &amp; Centers</span>
+                <span className="text-[11px] text-muted-foreground tabular-nums">{departments.length} Depts • {centers.length} Hubs</span>
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+            <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary shrink-0" />
           </div>
         </Link>
 
-        {/* Action 4: Manage Leaves */}
-        <Link href="/admin/leaves">
-          <div className="p-4 bg-card rounded-full border border-border hover:border-primary/40 transition-all flex items-center justify-between shadow-2xs group card-saas-hover">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-full bg-[#FEF7E8] dark:bg-[#451a03]/40 text-[#D99A28] dark:text-[#fbbf24] flex items-center justify-center group-hover:bg-[#faeccb] dark:group-hover:bg-[#78350f]/50 transition-colors">
+        <Link href="/admin/leaves" className="block">
+          <div className="p-3.5 bg-card rounded-xl border border-border hover:border-primary/40 transition-colors flex items-center justify-between gap-2 shadow-2xs group">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="h-8 w-8 rounded-lg bg-[#FEF7E8] dark:bg-[#451a03]/40 text-[#D99A28] dark:text-[#fbbf24] flex items-center justify-center shrink-0">
                 <CalendarOff className="h-4 w-4" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-card-foreground block leading-tight">Manage Leaves</span>
-                <span className="text-[11px] text-muted-foreground font-medium">{stats?.onLeaveToday ?? 0} on leave</span>
+              <div className="min-w-0">
+                <span className="text-xs font-semibold text-card-foreground block truncate">Manage Leaves</span>
+                <span className="text-[11px] text-muted-foreground tabular-nums">{stats?.onLeaveToday ?? 0} on leave</span>
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+            <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary shrink-0" />
           </div>
         </Link>
 
-        {/* Action 5: Monthly Reports */}
-        <Link href="/admin/reports/monthly">
-          <div className="p-4 bg-card rounded-full border border-border hover:border-primary/40 transition-all flex items-center justify-between shadow-2xs group card-saas-hover">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-full bg-primary-light text-primary flex items-center justify-center group-hover:bg-[#d2ecd9] dark:group-hover:bg-[#1f3d2a] transition-colors">
+        <Link href="/admin/reports/monthly" className="block">
+          <div className="p-3.5 bg-card rounded-xl border border-border hover:border-primary/40 transition-colors flex items-center justify-between gap-2 shadow-2xs group">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="h-8 w-8 rounded-lg bg-primary-light text-primary flex items-center justify-center shrink-0">
                 <FileText className="h-4 w-4" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-card-foreground block leading-tight">Monthly Reports</span>
-                <span className="text-[11px] text-muted-foreground font-medium">Audit &amp; Archive</span>
+              <div className="min-w-0">
+                <span className="text-xs font-semibold text-card-foreground block truncate">Monthly Reports</span>
+                <span className="text-[11px] text-muted-foreground">Audit &amp; Archive</span>
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+            <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary shrink-0" />
           </div>
         </Link>
 
-        {/* Action 6: Analytics */}
-        <Link href="/admin/analytics">
-          <div className="p-4 bg-card rounded-full border border-border hover:border-primary/40 transition-all flex items-center justify-between shadow-2xs group card-saas-hover">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-full bg-muted text-foreground flex items-center justify-center group-hover:bg-primary-light transition-colors">
+        <Link href="/admin/analytics" className="block">
+          <div className="p-3.5 bg-card rounded-xl border border-border hover:border-primary/40 transition-colors flex items-center justify-between gap-2 shadow-2xs group">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="h-8 w-8 rounded-lg bg-muted text-foreground flex items-center justify-center shrink-0">
                 <BarChart3 className="h-4 w-4" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-card-foreground block leading-tight">Analytics</span>
-                <span className="text-[11px] text-muted-foreground font-medium">Full Insights</span>
+              <div className="min-w-0">
+                <span className="text-xs font-semibold text-card-foreground block truncate">Analytics</span>
+                <span className="text-[11px] text-muted-foreground">Full Insights</span>
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+            <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary shrink-0" />
           </div>
         </Link>
       </div>
 
-      {/* 5. Deep Breakdown & Department Compliance Analytics (Collapsible Drawer) */}
-      <div className="pt-2">
+      {/* 5. Deep Breakdown & Department Compliance Analytics */}
+      <div className="pt-1">
         <button
           type="button"
           onClick={() => setShowDeepAnalytics(!showDeepAnalytics)}
-          className="flex items-center gap-2 text-xs font-bold text-muted-foreground hover:text-foreground px-3 py-1.5 rounded-full hover:bg-card border border-transparent hover:border-border transition-all"
+          className="flex items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-foreground px-3 py-1.5 rounded-lg hover:bg-card border border-transparent hover:border-border transition-colors cursor-pointer"
         >
           <BarChart3 className="h-4 w-4 text-primary" />
           <span>{showDeepAnalytics ? 'Hide Detailed Department Analytics' : 'Show Detailed Department & Center Completion Rates'}</span>

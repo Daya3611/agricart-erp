@@ -53,28 +53,30 @@ export default function AdminPendingReviewsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-          <Clock className="h-6 w-6 text-sky-600" /> Pending Reviews Queue
-        </h1>
-        <p className="text-xs text-slate-500 font-medium">
-          Daily activity reports and revisions submitted by field staff waiting for administrator verification and approval.
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-bold text-foreground flex items-center gap-2">
+            <Clock className="h-5 w-5 text-sky-600 shrink-0" /> Pending Reviews Queue
+          </h1>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Daily activity reports and revisions submitted by field staff waiting for administrator verification and approval.
+          </p>
+        </div>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base font-bold text-slate-900">
+          <CardTitle className="text-base font-bold text-foreground">
             Reports Awaiting Review ({reports.length})
           </CardTitle>
-          <CardDescription>Click Review to open evidence modal, verify activities, and approve or request corrections</CardDescription>
+          <CardDescription>Click Review to inspect evidence, verify activities, and approve or request corrections</CardDescription>
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="p-8 text-center text-xs text-slate-500">Loading pending reviews...</div>
+            <div className="p-8 text-center text-xs text-muted-foreground">Loading pending reviews...</div>
           ) : reports.length === 0 ? (
-            <div className="p-8 text-center text-xs text-emerald-800 font-bold bg-emerald-50 rounded-2xl border border-emerald-100 flex items-center justify-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" /> All clear! There are no pending report reviews in the queue.
+            <div className="p-8 text-center text-xs text-emerald-800 dark:text-emerald-300 font-semibold bg-emerald-50/70 dark:bg-emerald-950/30 rounded-xl border border-emerald-200 dark:border-emerald-900/60 flex items-center justify-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" /> All clear. There are no pending report reviews in the queue.
             </div>
           ) : (
             <>
@@ -95,22 +97,22 @@ export default function AdminPendingReviewsPage() {
                   <TableBody>
                     {reports.map((r) => (
                       <TableRow key={r.id}>
-                        <TableCell className="font-bold text-slate-900">{r.reportDate}</TableCell>
+                        <TableCell className="font-semibold text-foreground">{r.reportDate}</TableCell>
                         <TableCell>
-                          <p className="font-bold text-slate-900">{r.staffName}</p>
-                          <p className="text-[11px] text-slate-500">{r.employeeId}</p>
+                          <p className="font-semibold text-foreground">{r.staffName}</p>
+                          <p className="text-[11px] text-muted-foreground font-mono">{r.employeeId}</p>
                         </TableCell>
-                        <TableCell className="text-xs font-medium text-slate-700">{r.departmentName}</TableCell>
-                        <TableCell className="text-xs font-medium text-slate-700">
+                        <TableCell className="text-xs text-muted-foreground">{r.departmentName}</TableCell>
+                        <TableCell className="text-xs text-muted-foreground">
                           {r.submittedAt ? new Date(r.submittedAt).toLocaleTimeString('en-IN') : 'Just now'}
                         </TableCell>
-                        <TableCell className="text-xs font-bold text-emerald-700">
+                        <TableCell className="text-xs font-semibold text-primary">
                           <span className="inline-flex items-center gap-1">
                             <Paperclip className="h-3.5 w-3.5" /> {r.attachments?.length || 0} Attachments
                           </span>
                         </TableCell>
                         <TableCell>
-                          <Badge variant={r.status === 'resubmitted' ? 'purple' : 'info'}>
+                          <Badge variant={r.status === 'resubmitted' ? 'warning' : 'info'}>
                             {r.status === 'resubmitted' ? 'Resubmitted' : 'Submitted'}
                           </Badge>
                         </TableCell>
@@ -118,19 +120,14 @@ export default function AdminPendingReviewsPage() {
                           <Button
                             size="sm"
                             onClick={() => setSelectedReport(r)}
-                            className={`rounded-lg px-4 text-xs font-bold text-white h-9 ${
-                              r.status === 'resubmitted'
-                                ? 'bg-purple-700 hover:bg-purple-800'
-                                : 'bg-emerald-700 hover:bg-emerald-800'
-                            }`}
                           >
                             {r.status === 'resubmitted' ? (
                               <>
-                                <RotateCcw className="h-3.5 w-3.5 mr-1" /> Review Revision
+                                <RotateCcw className="h-3.5 w-3.5" /> Review Revision
                               </>
                             ) : (
                               <>
-                                <Eye className="h-3.5 w-3.5 mr-1" /> Review Now
+                                <Eye className="h-3.5 w-3.5" /> Review Now
                               </>
                             )}
                           </Button>
@@ -177,10 +174,10 @@ export default function AdminPendingReviewsPage() {
                       <Button
                         size="sm"
                         onClick={() => setSelectedReport(r)}
-                        className={`w-full text-xs font-bold text-white h-10 rounded-lg ${
+                        className={`w-full text-xs font-bold h-10 rounded-lg ${
                           r.status === 'resubmitted'
-                            ? 'bg-purple-700 hover:bg-purple-800'
-                            : 'bg-emerald-700 hover:bg-emerald-800'
+                            ? 'bg-primary/90 hover:bg-primary text-primary-foreground'
+                            : 'bg-primary hover:bg-primary/90 text-primary-foreground'
                         }`}
                       >
                         {r.status === 'resubmitted' ? (

@@ -277,17 +277,17 @@ export interface MonthlyReportDay {
   dayOfWeek: string; // e.g. "Monday"
   dailyActivity: string;
   reportStatus:
-    | 'Submitted'
-    | 'Approved'
-    | 'Under Review'
-    | 'Correction Requested'
-    | 'On Leave'
-    | 'Holiday'
-    | 'Weekly Off'
-    | 'In Progress'
-    | 'Present'
-    | 'Upcoming'
-    | 'Missing';
+  | 'Submitted'
+  | 'Approved'
+  | 'Under Review'
+  | 'Correction Requested'
+  | 'On Leave'
+  | 'Holiday'
+  | 'Weekly Off'
+  | 'In Progress'
+  | 'Present'
+  | 'Upcoming'
+  | 'Missing';
   submissionTime: string;
   reviewStatus: string;
   remarks: string;
@@ -497,6 +497,15 @@ export interface SystemSettings {
   reportingConfig?: GlobalReportingConfig;
   updatedByUid?: string;
   updatedAt: string;
+}
+
+export interface StaffWorkStats {
+  todayActivitiesCount: number;
+  todayActivitiesFormatted: string; // e.g. "08"
+  workingDaysAttended: number; // e.g. 18
+  workingDaysScheduled: number; // e.g. 26
+  workingDaysFormatted: string; // e.g. "18 / 26"
+  monthlyActivitiesCount: number; // e.g. 42
 }
 
 export interface DashboardStats {

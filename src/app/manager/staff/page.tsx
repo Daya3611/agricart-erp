@@ -35,21 +35,20 @@ export default function ManagerStaffPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-          <Users className="h-6 w-6 text-purple-600" /> Assigned Department Staff
+        <h1 className="text-xl font-bold text-foreground flex items-center gap-2 tracking-tight">
+          <Users className="h-5 w-5 text-primary shrink-0" /> Assigned Department Staff
         </h1>
-        <p className="text-xs text-slate-500 font-medium">
+        <p className="text-xs text-muted-foreground font-medium mt-0.5">
           View active field Staffs and officers assigned to your department and procurement centers.
         </p>
       </div>
 
       <Card>
-        <CardContent className="p-4 flex items-center justify-between gap-4">
-          <div className="relative w-72">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+        <CardContent className="p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="relative w-full sm:w-72">
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground pointer-events-none" />
             <Input
               type="text"
-              pill
               placeholder="Search staff by name or ID..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -57,7 +56,7 @@ export default function ManagerStaffPage() {
             />
           </div>
 
-          <Badge variant="outline" className="text-xs font-bold">
+          <Badge variant="outline" className="text-xs font-bold tabular-nums">
             {filteredStaff.length} Members in Department
           </Badge>
         </CardContent>
@@ -65,50 +64,78 @@ export default function ManagerStaffPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base font-bold text-slate-900">Department Roster</CardTitle>
+          <CardTitle className="text-base font-bold text-foreground">Department Roster</CardTitle>
           <CardDescription>Field officers expected to log daily activity reports</CardDescription>
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="p-8 text-center text-xs text-slate-500">Loading department staff...</div>
+            <div className="p-8 text-center text-xs text-muted-foreground">Loading department staff...</div>
           ) : filteredStaff.length === 0 ? (
-            <div className="p-8 text-center text-xs text-slate-500">No Staffs found matching criteria.</div>
+            <div className="p-8 text-center text-xs text-muted-foreground">No Staffs found matching criteria.</div>
           ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Employee</TableHead>
-                  <TableHead>Designation</TableHead>
-                  <TableHead>Center / Hub</TableHead>
-                  <TableHead>Contact Phone</TableHead>
-                  <TableHead>Status</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
+            <>
+              <div className="hidden md:block">
+                <Table className="tabular-nums">
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Employee</TableHead>
+                      <TableHead>Designation</TableHead>
+                      <TableHead>Center / Hub</TableHead>
+                      <TableHead>Contact Phone</TableHead>
+                      <TableHead>Status</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {filteredStaff.map((staff) => (
+                      <TableRow key={staff.uid}>
+                        <TableCell>
+                          <div>
+                            <p className="font-bold text-foreground">{staff.fullName}</p>
+                            <p className="text-[11px] text-muted-foreground font-medium font-mono">{staff.employeeId} • {staff.email}</p>
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-xs font-medium text-muted-foreground">{staff.designation || 'Field Staff'}</TableCell>
+                        <TableCell className="text-xs font-medium text-muted-foreground">
+                          {staff.assignedCenterNames?.[0] || 'Nashik Center'}
+                        </TableCell>
+                        <TableCell className="text-xs font-medium text-muted-foreground">
+                          {staff.phone || '—'}
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant={staff.accountStatus === 'active' ? 'default' : 'secondary'}>
+                            {staff.accountStatus.toUpperCase()}
+                          </Badge>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+
+              {/* Mobile Staff Cards (< 768px) */}
+              <div className="md:hidden space-y-3 tabular-nums">
                 {filteredStaff.map((staff) => (
-                  <TableRow key={staff.uid}>
-                    <TableCell>
-                      <div>
-                        <p className="font-bold text-slate-900">{staff.fullName}</p>
-                        <p className="text-[11px] text-slate-500 font-medium">{staff.employeeId} • {staff.email}</p>
+                  <div key={staff.uid} className="rounded-xl border border-border bg-card p-3.5 space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-bold text-sm text-foreground truncate">{staff.fullName}</p>
+                        <p className="text-[11px] text-muted-foreground font-mono truncate">{staff.employeeId} • {staff.email}</p>
                       </div>
-                    </TableCell>
-                    <TableCell className="text-xs font-medium text-slate-700">{staff.designation || 'Field Staff'}</TableCell>
-                    <TableCell className="text-xs font-medium text-slate-700">
-                      {staff.assignedCenterNames?.[0] || 'Nashik Center'}
-                    </TableCell>
-                    <TableCell className="text-xs font-medium text-slate-600">
-                      {staff.phone || '—'}
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={staff.accountStatus === 'active' ? 'default' : 'secondary'}>
+                      <Badge variant={staff.accountStatus === 'active' ? 'default' : 'secondary'} className="text-[10px] shrink-0">
                         {staff.accountStatus.toUpperCase()}
                       </Badge>
-                    </TableCell>
-                  </TableRow>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-[11px] text-muted-foreground pt-1 border-t border-border/60">
+                      <div><span className="block text-[10px] uppercase">Designation</span><span className="font-semibold text-foreground">{staff.designation || 'Field Staff'}</span></div>
+                      <div><span className="block text-[10px] uppercase">Center</span><span className="font-semibold text-foreground">{staff.assignedCenterNames?.[0] || 'Nashik Center'}</span></div>
+                    </div>
+                    {staff.phone && (
+                      <p className="text-[11px] text-muted-foreground">Phone: <span className="font-semibold text-foreground">{staff.phone}</span></p>
+                    )}
+                  </div>
                 ))}
-              </TableBody>
-            </Table>
+              </div>
+            </>
           )}
         </CardContent>
       </Card>

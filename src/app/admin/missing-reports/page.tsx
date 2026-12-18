@@ -23,19 +23,22 @@ export default function AdminMissingReportsPage() {
   const [onLeaveStaff, setOnLeaveStaff] = useState<{ user: UserProfile; leaveDetails: string }[]>([]);
   const [loading, setLoading] = useState(true);
   const [triggeringCron, setTriggeringCron] = useState(false);
-  const [cronFeedback, setCronFeedback] = useState<string | null>(null);
+  const [cronFeedback, setCronFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
   const fetchMissingData = async () => {
     setLoading(true);
     try {
-      const staffRes = await fetch('/api/staff');
-      const staffData = await staffRes.json();
+      const [staffRes, repRes, leavesRes] = await Promise.all([
+        fetch('/api/staff'),
+        fetch('/api/reports'),
+        fetch('/api/leaves?status=approved'),
+      ]);
 
-      const repRes = await fetch('/api/reports');
-      const repData = await repRes.json();
-
-      const leavesRes = await fetch('/api/leaves?status=approved');
-      const leavesData = await leavesRes.json();
+      const [staffData, repData, leavesData] = await Promise.all([
+        staffRes.json(),
+        repRes.json(),
+        leavesRes.json(),
+      ]);
 
       if (staffData.users && repData.reports) {
         const todayStr = getTodayDateString();
@@ -86,16 +89,25 @@ export default function AdminMissingReportsPage() {
     setTriggeringCron(true);
     setCronFeedback(null);
     try {
-      const res = await fetch('/api/cron/reminders?secret=agricart_cron_secret_key_8492049182390123');
+      const res = await fetch('/api/cron/reminders', { method: 'POST' });
       const data = await res.json();
       if (data.success) {
-        setCronFeedback(`✅ Reminder job completed! Sent ${data.remindersSent} reminders, ${data.escalationsSent} escalations.`);
+        setCronFeedback({
+          type: 'success',
+          message: `Reminder job completed. Sent ${data.remindersSent} reminders and ${data.escalationsSent} escalations.`,
+        });
         fetchMissingData();
       } else {
-        setCronFeedback(`❌ Reminder job error: ${data.error}`);
+        setCronFeedback({
+          type: 'error',
+          message: `Reminder job error: ${data.error || 'Request failed'}`,
+        });
       }
     } catch (err: any) {
-      setCronFeedback(`❌ Failed to trigger scheduled reminders: ${err.message}`);
+      setCronFeedback({
+        type: 'error',
+        message: `Failed to trigger scheduled reminders: ${err.message}`,
+      });
     } finally {
       setTriggeringCron(false);
     }
@@ -103,48 +115,60 @@ export default function AdminMissingReportsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <AlertTriangle className="h-6 w-6 text-amber-600" /> Missing & Overdue Daily Reports
+          <h1 className="text-xl font-bold text-foreground flex items-center gap-2">
+            <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0" /> Missing &amp; Overdue Daily Reports
           </h1>
-          <p className="text-xs text-slate-500 font-medium">
-            Active Staffs expected to report today who have not submitted their daily activity report.
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Active staff expected to report today who have not submitted their daily activity report.
           </p>
         </div>
 
         <Button
           onClick={handleRunRemindersCron}
           disabled={triggeringCron}
-          className="bg-amber-600 hover:bg-amber-700 text-white font-bold"
+          className="bg-amber-600 hover:bg-amber-700 text-white font-semibold w-full sm:w-auto"
         >
-          <Send className={`h-4 w-4 mr-1.5 ${triggeringCron ? 'animate-bounce' : ''}`} />
-          {triggeringCron ? 'Processing Reminders...' : 'Send Resend Reminders Now'}
+          <Send className="h-4 w-4" />
+          {triggeringCron ? 'Processing Reminders...' : 'Send Reminders Now'}
         </Button>
       </div>
 
       {cronFeedback && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-xs font-bold text-emerald-900 flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600" /> {cronFeedback}
+        <div
+          role="status"
+          className={`p-3.5 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
+            cronFeedback.type === 'success'
+              ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900/60 text-emerald-900 dark:text-emerald-200'
+              : 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/60 text-rose-900 dark:text-rose-200'
+          }`}
+        >
+          {cronFeedback.type === 'success' ? (
+            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+          ) : (
+            <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0" />
+          )}
+          <span>{cronFeedback.message}</span>
         </div>
       )}
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base font-bold text-slate-900">
+          <CardTitle className="text-base font-bold text-foreground">
             Staff Pending Submissions ({missingStaff.length})
           </CardTitle>
           <CardDescription>
-            Automatic Resend email reminders are scheduled daily at deadline (07:00 PM Asia/Kolkata).
+            Automatic email reminders are scheduled daily at deadline (07:00 PM Asia/Kolkata).
           </CardDescription>
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="p-8 text-center text-xs text-slate-500">Checking missing reports...</div>
+            <div className="p-8 text-center text-xs text-muted-foreground">Checking missing reports...</div>
           ) : missingStaff.length === 0 ? (
-            <div className="p-8 text-center text-xs font-bold text-emerald-800 bg-emerald-50 rounded-2xl border border-emerald-100 flex items-center justify-center gap-2">
+            <div className="p-8 text-center text-xs font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-50/70 dark:bg-emerald-950/30 rounded-xl border border-emerald-200 dark:border-emerald-900/60 flex items-center justify-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-              <span>All active field staff have submitted their daily activity reports for today!</span>
+              <span>All active field staff have submitted their daily activity reports for today.</span>
             </div>
           ) : (
             <>
@@ -164,13 +188,13 @@ export default function AdminMissingReportsPage() {
                   <TableBody>
                     {missingStaff.map((staff) => (
                       <TableRow key={staff.uid}>
-                        <TableCell className="font-bold text-slate-900">{staff.employeeId}</TableCell>
+                        <TableCell className="font-bold text-foreground font-mono tabular-nums">{staff.employeeId}</TableCell>
                         <TableCell>
-                          <p className="font-bold text-slate-900">{staff.fullName}</p>
-                          <p className="text-[11px] text-slate-500">{staff.email}</p>
+                          <p className="font-bold text-foreground">{staff.fullName}</p>
+                          <p className="text-[11px] text-muted-foreground">{staff.email}</p>
                         </TableCell>
-                        <TableCell className="text-xs font-medium text-slate-700">{staff.departmentName || 'Field Operations'}</TableCell>
-                        <TableCell className="text-xs font-medium text-slate-700">{staff.assignedCenterNames?.[0] || 'Nashik Center'}</TableCell>
+                        <TableCell className="text-xs font-medium text-muted-foreground">{staff.departmentName || 'Field Operations'}</TableCell>
+                        <TableCell className="text-xs font-medium text-muted-foreground">{staff.assignedCenterNames?.[0] || 'Nashik Center'}</TableCell>
                         <TableCell>
                           <Badge variant="warning">OVERDUE (Missing)</Badge>
                         </TableCell>
@@ -179,7 +203,7 @@ export default function AdminMissingReportsPage() {
                             size="sm"
                             variant="outline"
                             onClick={handleRunRemindersCron}
-                            className="text-xs font-bold text-amber-700 border-amber-300 hover:bg-amber-50"
+                            className="text-xs font-bold text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-800 hover:bg-amber-50 dark:hover:bg-amber-950/40"
                           >
                             <Mail className="h-3.5 w-3.5 mr-1" /> Send Reminder Email
                           </Button>
@@ -230,13 +254,13 @@ export default function AdminMissingReportsPage() {
       </Card>
 
       {onLeaveStaff.length > 0 && (
-        <Card className="border-sky-200 bg-sky-50/30">
+        <Card className="border-sky-200 dark:border-sky-900/60 bg-sky-50/30 dark:bg-sky-950/20">
           <CardHeader>
-            <CardTitle className="text-base font-bold text-sky-950 flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block" />
+            <CardTitle className="text-base font-bold text-sky-950 dark:text-sky-200 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-sky-500 inline-block" />
               Staff on Approved Leave Today ({onLeaveStaff.length})
             </CardTitle>
-            <CardDescription className="text-sky-800">
+            <CardDescription className="text-sky-800 dark:text-sky-300/80">
               These Staffs have authorized approved leave for today and are exempt from daily report submission.
             </CardDescription>
           </CardHeader>
@@ -257,17 +281,17 @@ export default function AdminMissingReportsPage() {
                 <TableBody>
                   {onLeaveStaff.map(({ user: staff, leaveDetails }) => (
                     <TableRow key={staff.uid}>
-                      <TableCell className="font-bold text-slate-900">{staff.employeeId}</TableCell>
+                      <TableCell className="font-bold text-foreground font-mono tabular-nums">{staff.employeeId}</TableCell>
                       <TableCell>
-                        <p className="font-bold text-slate-900">{staff.fullName}</p>
-                        <p className="text-[11px] text-slate-500">{staff.email}</p>
+                        <p className="font-bold text-foreground">{staff.fullName}</p>
+                        <p className="text-[11px] text-muted-foreground">{staff.email}</p>
                       </TableCell>
-                      <TableCell className="text-xs font-medium text-slate-700">{staff.departmentName || 'Field Operations'}</TableCell>
-                      <TableCell className="text-xs font-medium text-slate-700">{staff.assignedCenterNames?.[0] || 'Nashik Center'}</TableCell>
+                      <TableCell className="text-xs font-medium text-muted-foreground">{staff.departmentName || 'Field Operations'}</TableCell>
+                      <TableCell className="text-xs font-medium text-muted-foreground">{staff.assignedCenterNames?.[0] || 'Nashik Center'}</TableCell>
                       <TableCell>
-                        <Badge className="bg-sky-100 text-sky-800 border-sky-300 font-bold">On Leave</Badge>
+                        <Badge variant="info" className="font-bold">On Leave</Badge>
                       </TableCell>
-                      <TableCell className="text-xs text-slate-600 font-medium">
+                      <TableCell className="text-xs text-muted-foreground font-medium">
                         {leaveDetails}
                       </TableCell>
                     </TableRow>
@@ -287,7 +311,7 @@ export default function AdminMissingReportsPage() {
                         {staff.employeeId} • {staff.email}
                       </RecordCardSubtitle>
                     </div>
-                    <Badge className="bg-sky-100 text-sky-800 border-sky-300 font-bold text-[10px] shrink-0">
+                    <Badge variant="info" className="font-bold text-[10px] shrink-0">
                       On Leave
                     </Badge>
                   </RecordCardHeader>

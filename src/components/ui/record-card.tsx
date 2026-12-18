@@ -17,7 +17,7 @@ export function RecordCard({
   return (
     <div
       className={cn(
-        'p-3.5 sm:p-4 rounded-xl border border-slate-200/90 bg-white shadow-2xs space-y-3 transition-all hover:border-emerald-300',
+        'p-3.5 sm:p-4 rounded-xl border border-border bg-card text-card-foreground shadow-2xs space-y-2.5 transition-colors hover:border-primary/40',
         className
       )}
       {...props}
@@ -34,7 +34,7 @@ export function RecordCardHeader({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('flex items-start justify-between gap-2.5 pb-2 border-b border-slate-100', className)}
+      className={cn('flex items-start justify-between gap-2.5 pb-2 border-b border-border', className)}
       {...props}
     >
       {children}
@@ -49,7 +49,7 @@ export function RecordCardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h4
-      className={cn('text-sm font-bold text-slate-900 leading-tight truncate', className)}
+      className={cn('text-sm font-semibold text-foreground leading-tight truncate', className)}
       {...props}
     >
       {children}
@@ -64,7 +64,7 @@ export function RecordCardSubtitle({
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className={cn('text-[11px] text-slate-500 font-medium leading-none mt-1', className)}
+      className={cn('text-[11px] text-muted-foreground font-medium leading-none mt-1', className)}
       {...props}
     >
       {children}
@@ -79,7 +79,7 @@ export function RecordCardContent({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('space-y-1.5 text-xs text-slate-700', className)}
+      className={cn('space-y-1.5 text-xs text-foreground', className)}
       {...props}
     >
       {children}
@@ -98,8 +98,8 @@ export function RecordCardRow({
 }) {
   return (
     <div className={cn('flex items-center justify-between gap-2 text-xs', className)}>
-      <span className="text-slate-500 font-medium text-[11px] shrink-0">{label}:</span>
-      <span className="text-slate-900 font-semibold text-right truncate">{value}</span>
+      <span className="text-muted-foreground font-medium text-[11px] shrink-0">{label}:</span>
+      <span className="text-foreground font-semibold text-right truncate">{value}</span>
     </div>
   );
 }
@@ -111,7 +111,7 @@ export function RecordCardActions({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('pt-2.5 border-t border-slate-100 flex items-center justify-end gap-2', className)}
+      className={cn('pt-2.5 border-t border-border flex items-center justify-end gap-2 flex-wrap', className)}
       {...props}
     >
       {children}

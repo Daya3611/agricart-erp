@@ -7,6 +7,7 @@ import { logAuditAction } from '@/lib/services/audit-service';
 import { bootstrapInitialSuperAdmin } from '@/lib/services/seed-service';
 import { UserProfile } from '@/types';
 import { handleCorsPreflight } from '@/lib/api/cors';
+import { checkRateLimit } from '@/lib/api/v1-helper';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +17,14 @@ export async function OPTIONS(req: Request) {
 
 export async function POST(req: Request) {
   try {
+    const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || req.headers.get('x-real-ip') || 'anon';
+    if (!checkRateLimit(`login_${ip}`, 12, 60)) {
+      return NextResponse.json(
+        { success: false, error: 'Too many login attempts. Please wait a minute before trying again.' },
+        { status: 429 }
+      );
+    }
+
     const body = await req.json().catch(() => ({}));
     let { idToken, email, password } = body;
 

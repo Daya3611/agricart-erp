@@ -44,7 +44,7 @@ export function Tooltip({
         <div
           role="tooltip"
           className={cn(
-            'pointer-events-none absolute z-50 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-semibold text-slate-50 shadow-md animate-in fade-in-0 zoom-in-95 duration-150',
+            'pointer-events-none absolute z-50 whitespace-nowrap rounded-md bg-[#252923] dark:bg-card dark:border dark:border-border px-2.5 py-1 text-xs font-medium text-white dark:text-foreground shadow-md animate-in fade-in-0 duration-100',
             sidePositions[side],
             className
           )}

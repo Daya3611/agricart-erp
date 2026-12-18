@@ -10,7 +10,7 @@ export function BreadcrumbList({ className, ...props }: React.ComponentProps<'ol
   return (
     <ol
       className={cn(
-        'flex flex-wrap items-center gap-1.5 break-words text-xs font-medium text-slate-500 sm:gap-2',
+        'flex flex-wrap items-center gap-1.5 break-words text-xs font-medium text-muted-foreground sm:gap-2',
         className
       )}
       {...props}
@@ -30,7 +30,7 @@ export function BreadcrumbLink({
 }: React.ComponentProps<'a'> & { asChild?: boolean }) {
   return (
     <a
-      className={cn('transition-colors hover:text-slate-900', className)}
+      className={cn('transition-colors hover:text-foreground', className)}
       {...props}
     >
       {children}
@@ -44,7 +44,7 @@ export function BreadcrumbPage({ className, ...props }: React.ComponentProps<'sp
       role="link"
       aria-disabled="true"
       aria-current="page"
-      className={cn('font-semibold text-slate-900', className)}
+      className={cn('font-semibold text-foreground', className)}
       {...props}
     />
   );
@@ -59,7 +59,7 @@ export function BreadcrumbSeparator({
     <li
       role="presentation"
       aria-hidden="true"
-      className={cn('text-slate-400 [&>svg]:size-3.5', className)}
+      className={cn('text-muted-foreground/70 [&>svg]:size-3.5', className)}
       {...props}
     >
       {children ?? <ChevronRight className="h-3.5 w-3.5" />}

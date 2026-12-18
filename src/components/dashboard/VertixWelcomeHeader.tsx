@@ -20,47 +20,40 @@ export function VertixWelcomeHeader({
   centerName,
   submissionDeadline,
 }: VertixWelcomeHeaderProps) {
-  const getGreeting = () => {
-    const hour = new Date().getHours();
-    if (hour < 12) return 'Good morning';
-    if (hour < 17) return 'Good afternoon';
-    return 'Good evening';
-  };
-
-  const displayName = user?.fullName || 'Colleague';
+  const displayName = user?.fullName || 'Team Member';
   const empId = employeeId || user?.employeeId;
   const dept = departmentName || user?.departmentName;
   const center = centerName || (user?.assignedCenterNames && user.assignedCenterNames[0]);
 
   return (
-    <div className="space-y-1.5 mb-2">
-      <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
-        {getGreeting()}, <span className="text-primary underline">{displayName}</span>
+    <div className="space-y-1.5 min-w-0">
+      <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground truncate">
+        {displayName}
       </h1>
-      <p className="text-xs sm:text-sm font-medium text-muted-foreground">
-        {subtitle || 'Stay on top of your tasks, monitor progress, and track status.'}
+      <p className="text-xs sm:text-sm text-muted-foreground">
+        {subtitle || 'Daily field operations, reporting progress, and compliance status'}
       </p>
 
       {(empId || dept || center || submissionDeadline) && (
-        <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs">
           {empId && (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-card border border-border text-foreground font-semibold text-[11px] shadow-2xs">
-              ID: {empId}
+            <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-card border border-border text-foreground font-mono font-medium text-[11px] tabular-nums">
+              {empId}
             </span>
           )}
           {dept && (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-card border border-border text-foreground font-medium text-[11px] shadow-2xs">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-card border border-border text-muted-foreground font-medium text-[11px]">
               {dept}
             </span>
           )}
           {center && (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-card border border-border text-foreground font-medium text-[11px] shadow-2xs">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-card border border-border text-muted-foreground font-medium text-[11px]">
               {center}
             </span>
           )}
           {submissionDeadline && (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-light border border-[#CDE7D4] dark:border-[#1F3D2A] text-primary font-bold text-[11px] shadow-2xs">
-              Due Today: {submissionDeadline}
+            <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-primary-light border border-[#CDE7D4] dark:border-[#1F3D2A] text-primary-dark dark:text-[#4ade80] font-semibold text-[11px] tabular-nums">
+              Deadline: {submissionDeadline}
             </span>
           )}
         </div>

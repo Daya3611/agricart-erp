@@ -177,8 +177,8 @@ export function AttendanceWidget({ user, className, onStatusChange }: Attendance
       )}
 
       {gpsStatusText && (
-        <div className="flex items-center gap-1.5 text-xs text-primary font-medium animate-pulse">
-          <Navigation className="h-3.5 w-3.5" />
+        <div className="flex items-center gap-1.5 text-xs text-primary font-medium">
+          <Navigation className="h-3.5 w-3.5 shrink-0" />
           <span>{gpsStatusText}</span>
         </div>
       )}

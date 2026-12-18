@@ -4,14 +4,20 @@ import { fetchCollection } from '@/lib/firebase/firestore';
 import { ERP_COLLECTIONS } from '@/lib/firebase/collections';
 import { EmailLog } from '@/types';
 
-export async function GET() {
+export async function GET(req: Request) {
   try {
     const sessionUser = await requireAdmin();
-    const logs = (await fetchCollection(ERP_COLLECTIONS.emailLogs)) as EmailLog[];
+    const { searchParams } = new URL(req.url);
+    const limitParam = parseInt(searchParams.get('limit') || '100', 10);
+    const limit = Math.min(300, Math.max(1, isNaN(limitParam) ? 100 : limitParam));
 
-    logs.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    const logs = (await fetchCollection(
+      ERP_COLLECTIONS.emailLogs,
+      [],
+      { orderBy: { field: 'createdAt', direction: 'desc' }, limit }
+    )) as EmailLog[];
 
-    return NextResponse.json({ success: true, logs });
+    return NextResponse.json({ success: true, logs, total: logs.length });
   } catch (err: any) {
     const status = err.message.startsWith('UNAUTHORIZED') ? 401 : err.message.startsWith('FORBIDDEN') ? 403 : 500;
     return NextResponse.json({ success: false, error: err.message, logs: [] }, { status });

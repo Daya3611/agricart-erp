@@ -147,67 +147,67 @@ export default function StaffReportHistoryPage() {
       {/* 1. Page Header */}
       <div>
         <div className="flex items-center gap-2">
-          <History className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-600 shrink-0" />
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+          <History className="h-5 w-5 sm:h-6 sm:w-6 text-primary shrink-0" />
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
             My Activity Report History
           </h1>
         </div>
-        <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1 leading-relaxed">
+        <p className="text-xs sm:text-sm text-muted-foreground font-medium mt-1 leading-relaxed">
           Review submitted activity logs, check approval status, and inspect field inspection evidence.
         </p>
       </div>
 
       {/* 2. Top Meta Stats Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <div className="bg-white rounded-xl p-3 border border-slate-200/90 shadow-2xs flex items-center justify-between">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 tabular-nums">
+        <div className="bg-card rounded-xl p-3 border border-border flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Total Reports</span>
-            <span className="text-xl sm:text-2xl font-black text-slate-900 leading-tight">{reports.length}</span>
+            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider block">Total Reports</span>
+            <span className="text-xl sm:text-2xl font-bold text-foreground leading-tight">{reports.length}</span>
           </div>
-          <div className="h-8 w-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600">
+          <div className="h-8 w-8 rounded-lg bg-muted flex items-center justify-center text-muted-foreground">
             <FileText className="h-4 w-4" />
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-3 border border-slate-200/90 shadow-2xs flex items-center justify-between">
+        <div className="bg-card rounded-xl p-3 border border-border flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-bold text-amber-700 uppercase tracking-wider block">Pending</span>
-            <span className="text-xl sm:text-2xl font-black text-amber-900 leading-tight">{pendingCount}</span>
+            <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300 uppercase tracking-wider block">Pending</span>
+            <span className="text-xl sm:text-2xl font-bold text-amber-800 dark:text-amber-200 leading-tight">{pendingCount}</span>
           </div>
-          <div className="h-8 w-8 rounded-lg bg-amber-50 flex items-center justify-center text-amber-700">
+          <div className="h-8 w-8 rounded-lg bg-amber-50 dark:bg-amber-950/40 flex items-center justify-center text-amber-700 dark:text-amber-300">
             <Clock className="h-4 w-4" />
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-3 border border-slate-200/90 shadow-2xs flex items-center justify-between">
+        <div className="bg-card rounded-xl p-3 border border-border flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider block">Approved</span>
-            <span className="text-xl sm:text-2xl font-black text-emerald-900 leading-tight">{approvedCount}</span>
+            <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider block">Approved</span>
+            <span className="text-xl sm:text-2xl font-bold text-emerald-800 dark:text-emerald-200 leading-tight">{approvedCount}</span>
           </div>
-          <div className="h-8 w-8 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-700">
+          <div className="h-8 w-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center text-emerald-700 dark:text-emerald-300">
             <CheckCircle2 className="h-4 w-4" />
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-3 border border-slate-200/90 shadow-2xs flex items-center justify-between">
+        <div className="bg-card rounded-xl p-3 border border-border flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-bold text-rose-700 uppercase tracking-wider block">Action Needed</span>
-            <span className="text-xl sm:text-2xl font-black text-rose-900 leading-tight">{actionCount}</span>
+            <span className="text-[11px] font-bold text-destructive uppercase tracking-wider block">Action Needed</span>
+            <span className="text-xl sm:text-2xl font-bold text-destructive leading-tight">{actionCount}</span>
           </div>
-          <div className="h-8 w-8 rounded-lg bg-rose-50 flex items-center justify-center text-rose-700">
+          <div className="h-8 w-8 rounded-lg bg-destructive/10 flex items-center justify-center text-destructive">
             <AlertCircle className="h-4 w-4" />
           </div>
         </div>
       </div>
 
       {/* 3. Filter Panel */}
-      <Card className="border border-slate-200/90 shadow-2xs">
+      <Card>
         <CardContent className="p-3.5 sm:p-4 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Filter className="h-4 w-4 text-slate-500" />
-              <span className="text-xs sm:text-sm font-bold text-slate-900">Filter Reports</span>
-              <span className="text-[11px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">
+              <Filter className="h-4 w-4 text-muted-foreground" />
+              <span className="text-xs sm:text-sm font-bold text-foreground">Filter Reports</span>
+              <span className="text-[11px] font-semibold bg-muted text-muted-foreground px-2 py-0.5 rounded-md tabular-nums">
                 {filteredReports.length} of {reports.length}
               </span>
             </div>
@@ -216,7 +216,7 @@ export default function StaffReportHistoryPage() {
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="text-xs font-bold text-emerald-700 hover:text-emerald-800 transition-colors flex items-center gap-1"
+                className="text-xs font-semibold text-primary hover:opacity-80 transition-colors flex items-center gap-1 cursor-pointer"
               >
                 <RotateCcw className="h-3 w-3" />
                 <span>Reset</span>
@@ -227,7 +227,7 @@ export default function StaffReportHistoryPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {/* Status Selector */}
             <div>
-              <label htmlFor="status-filter" className="block text-[11px] font-bold text-slate-600 mb-1">
+              <label htmlFor="status-filter" className="block text-[11px] font-semibold text-muted-foreground mb-1">
                 Status
               </label>
               <select
@@ -237,7 +237,7 @@ export default function StaffReportHistoryPage() {
                   setStatusFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                className="w-full h-9 rounded-lg border border-input bg-background px-3 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <option value="all">All Statuses</option>
                 <option value="approved">Approved</option>
@@ -250,7 +250,7 @@ export default function StaffReportHistoryPage() {
 
             {/* From Date */}
             <div>
-              <label htmlFor="from-date" className="block text-[11px] font-bold text-slate-600 mb-1">
+              <label htmlFor="from-date" className="block text-[11px] font-semibold text-muted-foreground mb-1">
                 From Date
               </label>
               <Input
@@ -261,13 +261,13 @@ export default function StaffReportHistoryPage() {
                   setStartDate(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="h-10 text-xs rounded-xl"
+                className="h-9 text-xs"
               />
             </div>
 
             {/* To Date */}
             <div>
-              <label htmlFor="to-date" className="block text-[11px] font-bold text-slate-600 mb-1">
+              <label htmlFor="to-date" className="block text-[11px] font-semibold text-muted-foreground mb-1">
                 To Date
               </label>
               <Input
@@ -278,21 +278,21 @@ export default function StaffReportHistoryPage() {
                   setEndDate(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="h-10 text-xs rounded-xl"
+                className="h-9 text-xs"
               />
             </div>
           </div>
 
           {/* Active Filter Badges */}
           {hasActiveFilters && (
-            <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100">
+            <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-border">
               {statusFilter !== 'all' && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-muted text-foreground px-2.5 py-0.5 rounded-md">
                   Status: <span className="capitalize font-bold">{statusFilter.replace('_', ' ')}</span>
                   <button
                     type="button"
                     onClick={() => setStatusFilter('all')}
-                    className="text-slate-400 hover:text-slate-700 ml-0.5"
+                    className="text-muted-foreground hover:text-foreground ml-0.5"
                     aria-label="Remove status filter"
                   >
                     <X className="h-3 w-3" />
@@ -301,12 +301,12 @@ export default function StaffReportHistoryPage() {
               )}
 
               {startDate && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-muted text-foreground px-2.5 py-0.5 rounded-md">
                   From: {formatReadableDate(startDate)}
                   <button
                     type="button"
                     onClick={() => setStartDate('')}
-                    className="text-slate-400 hover:text-slate-700 ml-0.5"
+                    className="text-muted-foreground hover:text-foreground ml-0.5"
                     aria-label="Remove start date filter"
                   >
                     <X className="h-3 w-3" />
@@ -315,12 +315,12 @@ export default function StaffReportHistoryPage() {
               )}
 
               {endDate && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-muted text-foreground px-2.5 py-0.5 rounded-md">
                   To: {formatReadableDate(endDate)}
                   <button
                     type="button"
                     onClick={() => setEndDate('')}
-                    className="text-slate-400 hover:text-slate-700 ml-0.5"
+                    className="text-muted-foreground hover:text-foreground ml-0.5"
                     aria-label="Remove end date filter"
                   >
                     <X className="h-3 w-3" />
@@ -335,28 +335,28 @@ export default function StaffReportHistoryPage() {
       {/* 4. Submission History */}
       <div>
         <div className="flex items-center justify-between mb-3 px-1">
-          <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">
             Reports History
           </h2>
-          <span className="text-xs text-slate-500 font-medium">
+          <span className="text-xs text-muted-foreground font-medium tabular-nums">
             Page {currentPage} of {totalPages}
           </span>
         </div>
 
         {loading ? (
-          <div className="bg-white p-8 text-center rounded-2xl border border-slate-200/90 shadow-2xs space-y-2">
-            <Clock className="h-6 w-6 text-emerald-600 animate-spin mx-auto" />
-            <p className="text-xs text-slate-500 font-medium">Loading report history...</p>
+          <div className="bg-card p-8 text-center rounded-xl border border-border space-y-2">
+            <Clock className="h-6 w-6 text-primary animate-spin mx-auto" />
+            <p className="text-xs text-muted-foreground font-medium">Loading report history...</p>
           </div>
         ) : paginatedReports.length === 0 ? (
-          <div className="bg-white p-8 text-center rounded-2xl border border-slate-200/90 shadow-2xs space-y-2">
-            <FileText className="h-8 w-8 text-slate-300 mx-auto" />
-            <h3 className="text-sm font-bold text-slate-800">No Reports Found</h3>
-            <p className="text-xs text-slate-500 max-w-sm mx-auto">
+          <div className="bg-card p-8 text-center rounded-xl border border-border space-y-2">
+            <FileText className="h-8 w-8 text-muted-foreground/50 mx-auto" />
+            <h3 className="text-sm font-bold text-foreground">No Reports Found</h3>
+            <p className="text-xs text-muted-foreground max-w-sm mx-auto">
               No activity logs match your filter criteria. Try clearing or expanding your date range.
             </p>
             {hasActiveFilters && (
-              <Button size="sm" variant="outline" onClick={clearAllFilters} className="mt-2 text-xs font-bold">
+              <Button size="sm" variant="outline" onClick={clearAllFilters} className="mt-2 text-xs font-semibold">
                 Clear Filters
               </Button>
             )}
@@ -364,8 +364,8 @@ export default function StaffReportHistoryPage() {
         ) : (
           <div className="space-y-4">
             {/* Desktop Table View (>= 768px) */}
-            <div className="hidden md:block bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
-              <Table>
+            <div className="hidden md:block bg-card rounded-xl border border-border overflow-hidden">
+              <Table className="tabular-nums">
                 <TableHeader>
                   <TableRow>
                     <TableHead>Report Date</TableHead>
@@ -380,23 +380,23 @@ export default function StaffReportHistoryPage() {
                 <TableBody>
                   {paginatedReports.map((r) => (
                     <TableRow key={r.id}>
-                      <TableCell className="font-bold text-slate-900 whitespace-nowrap">
+                      <TableCell className="font-bold text-foreground whitespace-nowrap">
                         {formatReadableDate(r.reportDate)}
                         {r.isLate && <Badge variant="warning" className="ml-1 text-[10px]">Late</Badge>}
                       </TableCell>
-                      <TableCell className="text-xs font-medium text-slate-700 max-w-[200px] truncate">
+                      <TableCell className="text-xs font-medium text-muted-foreground max-w-[200px] truncate">
                         {r.workLocation || '—'}
                       </TableCell>
-                      <TableCell className="text-xs font-bold text-emerald-800 whitespace-nowrap">
+                      <TableCell className="text-xs font-semibold text-primary whitespace-nowrap">
                         <span className="inline-flex items-center gap-1">
                           <Paperclip className="h-3.5 w-3.5" /> {r.attachments?.length || 0} Files
                         </span>
                       </TableCell>
                       <TableCell>{getStatusBadge(r.status)}</TableCell>
-                      <TableCell className="text-xs font-medium text-slate-500 whitespace-nowrap">
+                      <TableCell className="text-xs font-medium text-muted-foreground whitespace-nowrap">
                         {formatReadableDateTime(r.submittedAt)}
                       </TableCell>
-                      <TableCell className="text-xs italic text-slate-600 max-w-xs truncate">
+                      <TableCell className="text-xs italic text-muted-foreground max-w-xs truncate">
                         {r.reviewComments || r.editRequest?.reason || '—'}
                       </TableCell>
                       <TableCell className="text-right space-x-1.5 whitespace-nowrap">
@@ -404,7 +404,7 @@ export default function StaffReportHistoryPage() {
                           size="sm"
                           variant="outline"
                           onClick={() => setViewingReport(r)}
-                          className="text-xs font-bold h-9 rounded-lg"
+                          className="text-xs font-semibold h-8 rounded-lg"
                         >
                           <Eye className="h-3.5 w-3.5 mr-1" /> View Report
                         </Button>
@@ -413,7 +413,7 @@ export default function StaffReportHistoryPage() {
                           size="sm"
                           variant="ghost"
                           onClick={() => window.open(`/api/field-reports/${r.id}/pdf`, '_blank')}
-                          className="text-xs font-bold h-9 rounded-lg text-primary hover:bg-primary/10"
+                          className="text-xs font-semibold h-8 rounded-lg text-primary hover:bg-accent"
                           title="Download Daily PDF"
                         >
                           PDF
@@ -421,8 +421,8 @@ export default function StaffReportHistoryPage() {
 
                         {(r.status === 'correction_requested' || r.status === 'edit_requested' || r.status === 'draft') && (
                           <Link href={`/staff/daily-report?id=${r.id}`}>
-                            <Button size="sm" className="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold h-9 rounded-lg">
-                              <FileEdit className="h-3.5 w-3.5 mr-1" /> Edit & Resubmit
+                            <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold h-8 rounded-lg">
+                              <FileEdit className="h-3.5 w-3.5 mr-1" /> Edit &amp; Resubmit
                             </Button>
                           </Link>
                         )}
@@ -434,7 +434,7 @@ export default function StaffReportHistoryPage() {
             </div>
 
             {/* Mobile Cards List (< 768px) */}
-            <div className="md:hidden space-y-3">
+            <div className="md:hidden space-y-3 tabular-nums">
               {paginatedReports.map((r) => {
                 const subTime = formatSubmissionTime(r.submittedAt);
                 const hasEvidence = r.attachments && r.attachments.length > 0;
@@ -444,13 +444,13 @@ export default function StaffReportHistoryPage() {
                 return (
                   <article
                     key={r.id}
-                    className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs flex flex-col gap-3"
+                    className="bg-card rounded-xl border border-border p-4 flex flex-col gap-3"
                   >
                     {/* Top Row: Date, Submission Time & Status Badge */}
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-bold text-sm text-slate-900">
+                          <span className="font-bold text-sm text-foreground">
                             {formatReadableDate(r.reportDate)}
                           </span>
                           {r.isLate && (
@@ -460,7 +460,7 @@ export default function StaffReportHistoryPage() {
                           )}
                         </div>
                         {subTime && (
-                          <p className="text-xs text-slate-500 font-medium">Submitted at {subTime}</p>
+                          <p className="text-xs text-muted-foreground font-medium">Submitted at {subTime}</p>
                         )}
                       </div>
                       <div className="shrink-0">{getStatusBadge(r.status)}</div>
@@ -468,11 +468,11 @@ export default function StaffReportHistoryPage() {
 
                     {/* Activity Headline & Work Location */}
                     <div className="space-y-1.5">
-                      <h3 className="font-semibold text-xs sm:text-sm text-slate-900 leading-snug">
+                      <h3 className="font-semibold text-xs sm:text-sm text-foreground leading-snug">
                         {activityHeadline}
                       </h3>
-                      <div className="flex items-start gap-1.5 text-xs text-slate-600">
-                        <MapPin className="h-3.5 w-3.5 text-slate-400 shrink-0 mt-0.5" />
+                      <div className="flex items-start gap-1.5 text-xs text-muted-foreground">
+                        <MapPin className="h-3.5 w-3.5 text-muted-foreground/70 shrink-0 mt-0.5" />
                         <span className="leading-snug break-words">
                           {r.workLocation || 'Location not specified'}
                         </span>
@@ -482,13 +482,13 @@ export default function StaffReportHistoryPage() {
                     {/* Evidence / Attachments Indicator */}
                     <div>
                       {hasEvidence ? (
-                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">
-                          <Paperclip className="h-3.5 w-3.5 text-slate-500" />
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold bg-muted text-foreground px-2.5 py-1 rounded-lg">
+                          <Paperclip className="h-3.5 w-3.5 text-muted-foreground" />
                           <span>{r.attachments!.length} {r.attachments!.length === 1 ? 'Evidence File' : 'Evidence Files'} Attached</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 text-xs text-slate-400 italic">
-                          <Paperclip className="h-3.5 w-3.5 text-slate-400" />
+                        <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground italic">
+                          <Paperclip className="h-3.5 w-3.5" />
                           <span>No attachments provided</span>
                         </span>
                       )}
@@ -496,14 +496,14 @@ export default function StaffReportHistoryPage() {
 
                     {/* Supervisor / Reviewer Feedback Callout */}
                     {r.status === 'approved' && (r.reviewComments || r.reviewerName) && (
-                      <div className="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 flex items-start gap-2.5 text-xs">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <div className="bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 rounded-lg p-3 flex items-start gap-2.5 text-xs">
+                        <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                         <div className="leading-snug">
-                          <span className="font-bold text-emerald-900 block mb-0.5">
+                          <span className="font-bold text-emerald-900 dark:text-emerald-200 block mb-0.5">
                             Reviewed by {r.reviewerName || 'Supervisor'}
                           </span>
-                          <p className="text-slate-700 italic">
-                            "{r.reviewComments || 'Approved without additional notes.'}"
+                          <p className="text-muted-foreground italic">
+                            &ldquo;{r.reviewComments || 'Approved without additional notes.'}&rdquo;
                           </p>
                         </div>
                       </div>
@@ -511,15 +511,15 @@ export default function StaffReportHistoryPage() {
 
                     {(r.status === 'correction_requested' || r.status === 'edit_requested') &&
                       (r.editRequest?.reason || r.reviewComments) && (
-                        <div className="bg-rose-50/80 border border-rose-200/90 rounded-xl p-3 flex items-start gap-2.5 text-xs">
-                          <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
+                        <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-3 flex items-start gap-2.5 text-xs">
+                          <AlertTriangle className="h-4 w-4 text-destructive shrink-0 mt-0.5" />
                           <div className="space-y-1 leading-snug">
-                            <span className="font-bold text-rose-950 block">Revision Instructions:</span>
-                            <p className="text-rose-900 italic">
-                              "{r.editRequest?.reason || r.reviewComments}"
+                            <span className="font-bold text-destructive block">Revision Instructions:</span>
+                            <p className="text-foreground italic">
+                              &ldquo;{r.editRequest?.reason || r.reviewComments}&rdquo;
                             </p>
                             {r.editRequest?.instructions && (
-                              <p className="text-slate-700 font-medium pt-0.5 border-t border-rose-200/60">
+                              <p className="text-muted-foreground font-medium pt-0.5 border-t border-destructive/15">
                                 Details: {r.editRequest.instructions}
                               </p>
                             )}
@@ -528,11 +528,11 @@ export default function StaffReportHistoryPage() {
                       )}
 
                     {r.status === 'rejected' && r.reviewComments && (
-                      <div className="bg-red-50 border border-red-200 rounded-xl p-3 flex items-start gap-2.5 text-xs">
-                        <AlertCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
+                      <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-3 flex items-start gap-2.5 text-xs">
+                        <AlertCircle className="h-4 w-4 text-destructive shrink-0 mt-0.5" />
                         <div className="leading-snug">
-                          <span className="font-bold text-red-950 block mb-0.5">Rejected by Supervisor:</span>
-                          <p className="text-slate-700 italic">"{r.reviewComments}"</p>
+                          <span className="font-bold text-destructive block mb-0.5">Rejected by Supervisor:</span>
+                          <p className="text-muted-foreground italic">&ldquo;{r.reviewComments}&rdquo;</p>
                         </div>
                       </div>
                     )}
@@ -544,7 +544,7 @@ export default function StaffReportHistoryPage() {
                         size="sm"
                         variant="ghost"
                         onClick={() => setViewingReport(r)}
-                        className="text-xs font-bold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 px-2"
+                        className="text-xs font-semibold text-foreground hover:text-primary hover:bg-accent px-2"
                       >
                         <span>View Details</span>
                         <ArrowRight className="h-3.5 w-3.5 ml-1" />
@@ -554,10 +554,10 @@ export default function StaffReportHistoryPage() {
                         <Link href={`/staff/daily-report?id=${r.id}`}>
                           <Button
                             size="sm"
-                            className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs h-9 min-h-[36px] rounded-xl shadow-xs"
+                            className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs h-9 rounded-lg"
                           >
                             <FileEdit className="h-3.5 w-3.5 mr-1" />
-                            <span>Update & Resubmit</span>
+                            <span>Update &amp; Resubmit</span>
                           </Button>
                         </Link>
                       )}
@@ -569,20 +569,20 @@ export default function StaffReportHistoryPage() {
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <div className="bg-white rounded-xl border border-slate-200/90 p-3 shadow-2xs flex items-center justify-between text-xs mt-4">
+              <div className="bg-card rounded-xl border border-border p-3 flex items-center justify-between text-xs mt-4 tabular-nums">
                 <Button
                   size="sm"
                   variant="outline"
                   disabled={currentPage <= 1}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  className="h-9 font-bold"
+                  className="h-9 font-semibold"
                 >
                   <ChevronLeft className="h-4 w-4 mr-1" /> Previous
                 </Button>
 
-                <span className="text-slate-600 font-semibold">
-                  Page <strong className="text-slate-900">{currentPage}</strong> of{' '}
-                  <strong className="text-slate-900">{totalPages}</strong>
+                <span className="text-muted-foreground font-semibold">
+                  Page <strong className="text-foreground">{currentPage}</strong> of{' '}
+                  <strong className="text-foreground">{totalPages}</strong>
                 </span>
 
                 <Button
@@ -590,7 +590,7 @@ export default function StaffReportHistoryPage() {
                   variant="outline"
                   disabled={currentPage >= totalPages}
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                  className="h-9 font-bold"
+                  className="h-9 font-semibold"
                 >
                   Next <ChevronRight className="h-4 w-4 ml-1" />
                 </Button>
@@ -612,13 +612,13 @@ export default function StaffReportHistoryPage() {
           <div className="space-y-4 max-h-[75vh] overflow-y-auto text-xs pr-1">
             {/* Status & Reviewer feedback */}
             {(viewingReport.editRequest?.reason || viewingReport.reviewComments) && (
-              <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 space-y-1">
-                <span className="font-bold text-amber-900 block mb-0.5">
+              <div className="p-3 bg-amber-50/70 dark:bg-amber-950/30 rounded-xl border border-amber-200 dark:border-amber-900/60 space-y-1">
+                <span className="font-bold text-amber-900 dark:text-amber-300 block mb-0.5">
                   {viewingReport.status === 'edit_requested' ? 'Revision Instructions from Supervisor:' : 'Reviewer Feedback:'}
                 </span>
-                <p className="text-slate-800 italic">"{viewingReport.editRequest?.reason || viewingReport.reviewComments}"</p>
+                <p className="text-foreground italic">&ldquo;{viewingReport.editRequest?.reason || viewingReport.reviewComments}&rdquo;</p>
                 {viewingReport.editRequest?.instructions && (
-                  <p className="text-amber-950 font-medium pt-1 border-t border-amber-100">
+                  <p className="text-amber-950 dark:text-amber-200 font-medium pt-1 border-t border-amber-200/60">
                     <span className="font-bold">Instructions:</span> {viewingReport.editRequest.instructions}
                   </p>
                 )}

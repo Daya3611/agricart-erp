@@ -4,6 +4,7 @@ import { ERP_COLLECTIONS } from '@/lib/firebase/collections';
 import { DailyReport, ReportStatus, DashboardStats, FilterParams, ReportRevision, UserProfile } from '@/types';
 import { checkIfLateSubmission, getOperationalDateString, getTodayDateString, normalizeReportDate } from '@/lib/utils/date-utils';
 import { logAuditAction } from '@/lib/services/audit-service';
+import { getCachedDepartments, getCachedCenters } from '@/lib/services/master-cache-service';
 
 export async function checkExistingDailyReport(
   staffUid: string,
@@ -605,7 +606,7 @@ export async function getDashboardStats(params?: FilterParams): Promise<Dashboar
 
     const dailySubmissionRate = scheduledStaffToday > 0 ? Math.round((submittedToday / scheduledStaffToday) * 100) : 100;
 
-    let depts = (await fetchCollection(ERP_COLLECTIONS.departments, [{ field: 'active', op: '==', value: true }])) as any[];
+    let depts = (await getCachedDepartments()) as any[];
     if (params?.departmentId) {
       depts = depts.filter((d) => d.id === params.departmentId);
     }
@@ -617,7 +618,7 @@ export async function getDashboardStats(params?: FilterParams): Promise<Dashboar
       return { id: dept.id, name: dept.name, total: deptStaffCount, submitted: deptSubmitted, rate };
     });
 
-    let centers = (await fetchCollection(ERP_COLLECTIONS.centers, [{ field: 'active', op: '==', value: true }])) as any[];
+    let centers = (await getCachedCenters()) as any[];
     if (params?.centerId) {
       centers = centers.filter((c) => c.id === params.centerId);
     } else if (params?.departmentId) {
@@ -633,13 +634,24 @@ export async function getDashboardStats(params?: FilterParams): Promise<Dashboar
       return { id: center.id, name: center.name, total: centerStaffCount, submitted: centerSubmitted, rate };
     });
 
-    const allAuditLogs = (await fetchCollection(ERP_COLLECTIONS.auditLogs)) as any[];
-    const recentActivities = allAuditLogs.slice(0, 8);
+    // Fetch latest 8 audit logs directly ordered and limited via Firestore
+    const recentActivities = (await fetchCollection(
+      ERP_COLLECTIONS.auditLogs,
+      [],
+      { orderBy: { field: 'createdAt', direction: 'desc' }, limit: 8 }
+    )) as any[];
 
-    // Calculate real weekly trends for the past 7 days
+    // Calculate real weekly trends for the past 7 days (bounded query)
     const weeklyTrends = [];
     const now = new Date();
-    let allReports = (await fetchCollection(ERP_COLLECTIONS.dailyReports)) as DailyReport[];
+    const sevenDaysAgo = new Date(now);
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+    const minDateStr = getOperationalDateString(sevenDaysAgo);
+
+    let allReports = (await fetchCollection(
+      ERP_COLLECTIONS.dailyReports,
+      [{ field: 'reportDate', op: '>=', value: minDateStr }]
+    )) as DailyReport[];
     if (params?.departmentId) {
       allReports = allReports.filter((r) => r.departmentId === params.departmentId);
     }

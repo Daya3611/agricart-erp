@@ -10,6 +10,7 @@ import { fetchDocument, updateDocument } from '@/lib/firebase/firestore';
 import { ERP_COLLECTIONS } from '@/lib/firebase/collections';
 import { Department, Center, UserProfile } from '@/types';
 import { logAuditAction } from '@/lib/services/audit-service';
+import { getCachedDepartmentById, getCachedCenterById } from '@/lib/services/master-cache-service';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,13 +24,13 @@ export async function GET(req: Request) {
 
     let department: Department | null = null;
     if (freshUser.departmentId) {
-      department = (await fetchDocument(ERP_COLLECTIONS.departments, freshUser.departmentId)) as Department | null;
+      department = await getCachedDepartmentById(freshUser.departmentId);
     }
 
     const centers: Center[] = [];
     if (freshUser.assignedCenterIds && freshUser.assignedCenterIds.length > 0) {
       for (const centerId of freshUser.assignedCenterIds) {
-        const c = (await fetchDocument(ERP_COLLECTIONS.centers, centerId)) as Center | null;
+        const c = await getCachedCenterById(centerId);
         if (c) centers.push(c);
       }
     }

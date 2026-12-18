@@ -96,19 +96,17 @@ export function NotificationMenu({ user }: NotificationMenuProps) {
 
   return (
     <Popover>
-      <PopoverTrigger className="relative flex h-9 w-9 items-center justify-center rounded-full bg-card border border-border text-muted-foreground hover:text-foreground hover:border-primary/40 hover:bg-muted/50 transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-2xs">
+      <PopoverTrigger
+        aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ''}`}
+        className="relative flex h-9 w-9 items-center justify-center rounded-lg bg-card border border-border text-muted-foreground hover:text-foreground hover:border-primary/40 hover:bg-muted transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+      >
         <Bell className="h-4 w-4" />
-        {unreadCount > 0 ? (
-          <span className="absolute top-2 right-2 flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#228B4E] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#228B4E]" />
-          </span>
-        ) : (
-          <span className="absolute top-2 right-2 h-1.5 w-1.5 rounded-full bg-[#228B4E]" />
+        {unreadCount > 0 && (
+          <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-primary ring-2 ring-card" />
         )}
       </PopoverTrigger>
 
-      <PopoverContent align="end" className="w-80 p-0 overflow-hidden shadow-xl bg-card border-border">
+      <PopoverContent align="end" className="w-[calc(100vw-1.5rem)] sm:w-80 p-0 overflow-hidden shadow-lg bg-card border-border">
         <div className="p-3.5 border-b border-border bg-muted/40 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <h3 className="font-bold text-xs text-foreground">Notifications</h3>

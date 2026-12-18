@@ -245,36 +245,36 @@ export default function AdminCentersPage() {
   return (
     <div className="space-y-6">
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <MapPin className="h-6 w-6 text-emerald-600" /> Procurement Centers & Locations
+          <h1 className="text-xl font-bold text-foreground flex items-center gap-2">
+            <MapPin className="h-5 w-5 text-primary shrink-0" /> Procurement Centers &amp; Locations
           </h1>
-          <p className="text-xs text-slate-500 font-medium">
-            Manage regional centers, cold storage facilities, packhouses, and APMC collection centers across Maharashtra.
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Manage regional centers, cold storage facilities, packhouses, and APMC collection centers.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <Button
             onClick={() => fetchCenters()}
             variant="outline"
             size="sm"
-            className="text-xs font-semibold"
+            disabled={loading}
           >
-            <RefreshCw className="h-3.5 w-3.5 mr-1" /> Refresh
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
           </Button>
-          <Button onClick={openCreateModal} className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold">
-            <Plus className="h-4 w-4 mr-1.5" /> Add New Procurement Center
+          <Button onClick={openCreateModal} size="sm">
+            <Plus className="h-4 w-4" /> Add Center
           </Button>
         </div>
       </div>
 
       {notification && (
         <div
-          className={`p-3.5 rounded-xl text-xs font-bold border transition-all ${notification.type === 'success'
-            ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-            : 'bg-rose-50 border-rose-200 text-rose-900'
+          className={`p-3.5 rounded-lg text-xs font-semibold border ${notification.type === 'success'
+            ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900/60 text-emerald-900 dark:text-emerald-200'
+            : 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/60 text-rose-900 dark:text-rose-200'
             }`}
         >
           {notification.message}
@@ -283,13 +283,12 @@ export default function AdminCentersPage() {
 
       {/* Filter and Search Bar */}
       <Card>
-        <CardContent className="p-4 flex flex-wrap items-center justify-between gap-3">
+        <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="relative w-full sm:w-80">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
               type="text"
-              pill
-              placeholder="Search by name, code, address, or facility type..."
+              placeholder="Search by name, code, address, or facility type"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-9 text-xs"
@@ -297,11 +296,12 @@ export default function AdminCentersPage() {
           </div>
 
           <div className="flex items-center gap-2 text-xs">
-            <span className="font-bold text-slate-500 uppercase tracking-wider text-[11px]">Status:</span>
+            <span className="font-semibold text-muted-foreground">Status:</span>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as any)}
-              className="h-9 rounded-full border border-slate-200/90 bg-white px-3.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              aria-label="Filter centers by status"
+              className="h-9 rounded-lg border border-border bg-card px-3 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="all">All ({centers.length})</option>
               <option value="active">Operational ({centers.filter((c) => c.active).length})</option>
@@ -313,20 +313,20 @@ export default function AdminCentersPage() {
 
       {/* Centers Grid */}
       {loading ? (
-        <div className="p-8 text-center text-xs text-slate-500">Loading procurement centers...</div>
+        <div className="p-8 text-center text-xs text-muted-foreground">Loading procurement centers...</div>
       ) : filteredCenters.length === 0 ? (
-        <div className="p-8 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-slate-200">
-          No centers found matching your search. Click "Add New Procurement Center" to create one.
+        <div className="p-8 text-center text-xs text-muted-foreground bg-muted/40 rounded-xl border border-border">
+          No centers found matching your search. Click &quot;Add Center&quot; to create one.
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {filteredCenters.map((center) => {
             const deptObj = departments.find((d) => d.id === center.departmentId);
 
             return (
               <Card
                 key={center.id}
-                className={`hover:border-emerald-300 transition-all ${!center.active ? 'bg-slate-50/70 border-slate-200 opacity-80' : ''}`}
+                className={`hover:border-primary/40 transition-colors ${!center.active ? 'bg-muted/40 opacity-80' : ''}`}
               >
                 <CardHeader className="flex flex-row items-start justify-between pb-2 gap-2">
                   <div className="flex items-start gap-2.5 min-w-0">
@@ -337,26 +337,26 @@ export default function AdminCentersPage() {
                       className="h-10 w-10 rounded-xl shrink-0"
                     />
                     <div className="space-y-1 min-w-0">
-                      <CardTitle className="text-base font-bold text-slate-900 truncate">{center.name}</CardTitle>
-                      <CardDescription className="text-xs text-emerald-700 font-bold font-mono">
+                      <CardTitle className="text-base font-bold text-foreground truncate">{center.name}</CardTitle>
+                      <CardDescription className="text-xs text-primary font-bold font-mono">
                         {center.code}
                       </CardDescription>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     <Badge variant={center.active ? 'default' : 'secondary'} className="text-[10px]">
                       {center.active ? 'OPERATIONAL' : 'INACTIVE'}
                     </Badge>
 
                     {/* Actions Toolbar */}
-                    <div className="flex items-center gap-1 border-l border-slate-200 pl-2">
+                    <div className="flex items-center gap-1 border-l border-border pl-2">
                       <Button
                         size="sm"
                         variant="outline"
                         title="Edit Center"
                         onClick={() => openEditModal(center)}
-                        className="h-8 w-8 p-0 text-slate-600 hover:text-emerald-600 hover:bg-emerald-50"
+                        className="h-8 w-8 p-0 text-muted-foreground hover:text-primary hover:bg-accent"
                       >
                         <Edit className="h-3.5 w-3.5" />
                       </Button>
@@ -367,8 +367,8 @@ export default function AdminCentersPage() {
                         title={center.active ? 'Deactivate Center' : 'Activate Center'}
                         onClick={() => handleToggleActive(center)}
                         className={`h-8 w-8 p-0 ${center.active
-                          ? 'text-slate-400 hover:text-amber-600 hover:bg-amber-50'
-                          : 'text-emerald-600 hover:bg-emerald-50'
+                          ? 'text-muted-foreground hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/30'
+                          : 'text-primary hover:bg-accent'
                           }`}
                       >
                         <Power className="h-3.5 w-3.5" />
@@ -382,7 +382,7 @@ export default function AdminCentersPage() {
                           setCenterToDelete(center);
                           setDeleteConfirmOpen(true);
                         }}
-                        className="h-8 w-8 p-0 text-rose-500 hover:text-rose-700 hover:bg-rose-50"
+                        className="h-8 w-8 p-0 text-destructive hover:bg-destructive/10"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
@@ -391,16 +391,16 @@ export default function AdminCentersPage() {
                 </CardHeader>
 
                 <CardContent className="space-y-2.5 text-xs pt-1">
-                  <p className="text-slate-700 font-medium line-clamp-2 min-h-[32px]">
+                  <p className="text-muted-foreground font-medium line-clamp-2 min-h-[32px]">
                     {center.address || 'Address not specified'}
                   </p>
-                  <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-100 text-slate-600 flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 text-slate-500 shrink-0" />
-                    <span><span className="font-bold">Facility:</span> {center.locationDetails || 'Procurement Hub'}</span>
+                  <div className="p-2.5 bg-muted/50 rounded-lg border border-border text-muted-foreground flex items-center gap-1.5">
+                    <MapPin className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+                    <span><span className="font-semibold text-foreground">Facility:</span> {center.locationDetails || 'Procurement Hub'}</span>
                   </div>
                   {deptObj && (
-                    <p className="text-[11px] text-slate-500 font-semibold flex items-center gap-1 pt-1">
-                      <Building2 className="h-3 w-3 text-emerald-600" /> {deptObj.name}
+                    <p className="text-[11px] text-muted-foreground font-semibold flex items-center gap-1 pt-1">
+                      <Building2 className="h-3 w-3 text-primary" /> {deptObj.name}
                     </p>
                   )}
                 </CardContent>
@@ -423,14 +423,14 @@ export default function AdminCentersPage() {
       >
         <form onSubmit={handleSave} className="space-y-4 text-xs">
           {formError && (
-            <div className="p-3 bg-rose-50 border border-rose-200 text-rose-900 rounded-xl font-bold flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0" />
+            <div className="p-3 bg-destructive/10 border border-destructive/20 text-destructive rounded-lg font-semibold flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>{formError}</span>
             </div>
           )}
 
           <div>
-            <label className="font-bold text-slate-700 block mb-1">Center Name *</label>
+            <label className="font-semibold text-foreground block mb-1">Center Name *</label>
             <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -440,7 +440,7 @@ export default function AdminCentersPage() {
           </div>
 
           <div>
-            <label className="font-bold text-slate-700 block mb-1">Center Code *</label>
+            <label className="font-semibold text-foreground block mb-1">Center Code *</label>
             <Input
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
@@ -451,11 +451,11 @@ export default function AdminCentersPage() {
           </div>
 
           <div>
-            <label className="font-bold text-slate-700 block mb-1">Assigned Department</label>
+            <label className="font-semibold text-foreground block mb-1">Assigned Department</label>
             <select
               value={departmentId}
               onChange={(e) => setDepartmentId(e.target.value)}
-              className="w-full h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-800"
+              className="w-full h-9 rounded-lg border border-input bg-background px-3 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="">Select Department (Optional)</option>
               {departments.map((d) => (
@@ -467,7 +467,7 @@ export default function AdminCentersPage() {
           </div>
 
           <div>
-            <label className="font-bold text-slate-700 block mb-1">Full Postal Address</label>
+            <label className="font-semibold text-foreground block mb-1">Full Postal Address</label>
             <Input
               value={address}
               onChange={(e) => setAddress(e.target.value)}
@@ -476,7 +476,7 @@ export default function AdminCentersPage() {
           </div>
 
           <div>
-            <label className="font-bold text-slate-700 block mb-1">Facility & Location Details</label>
+            <label className="font-semibold text-foreground block mb-1">Facility & Location Details</label>
             <Input
               value={locationDetails}
               onChange={(e) => setLocationDetails(e.target.value)}
@@ -487,19 +487,19 @@ export default function AdminCentersPage() {
           {editingCenter && (
             <>
               <div>
-                <label className="font-bold text-slate-700 block mb-1">Operational Status</label>
+                <label className="font-semibold text-foreground block mb-1">Operational Status</label>
                 <select
                   value={active ? 'active' : 'inactive'}
                   onChange={(e) => setActive(e.target.value === 'active')}
-                  className="w-full h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-800"
+                  className="w-full h-9 rounded-lg border border-input bg-background px-3 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
                   <option value="active">Operational (Active)</option>
                   <option value="inactive">Inactive</option>
                 </select>
               </div>
 
-              <div className="space-y-3 pt-2 border-t border-slate-100">
-                <label className="font-bold text-slate-700 block">Center Cover Photo / Facility Media</label>
+              <div className="space-y-3 pt-2 border-t border-border">
+                <label className="font-semibold text-foreground block">Center Cover Photo / Facility Media</label>
                 <MediaUpload
                   entityType="center"
                   entityId={editingCenter.id}
@@ -556,14 +556,14 @@ export default function AdminCentersPage() {
             </>
           )}
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <div className="flex justify-end gap-2 pt-3 border-t border-border">
             <Button type="button" variant="outline" onClick={() => setOpenModal(false)}>
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={submitting}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
             >
               {submitting ? 'Saving...' : editingCenter ? 'Save Changes' : 'Create Center'}
             </Button>
@@ -580,20 +580,20 @@ export default function AdminCentersPage() {
       >
         <div className="space-y-4 text-xs">
           {centerToDelete && (
-            <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl space-y-2">
-              <div className="font-bold text-amber-900 flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 text-amber-700" /> Confirm Deletion: {centerToDelete.name} ({centerToDelete.code})
+            <div className="p-4 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 rounded-xl space-y-2">
+              <div className="font-bold text-amber-900 dark:text-amber-300 flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 text-amber-700 dark:text-amber-400" /> Confirm Deletion: {centerToDelete.name} ({centerToDelete.code})
               </div>
-              <p className="text-amber-800">
+              <p className="text-amber-800 dark:text-amber-200/90">
                 Removing this center will delete its record from Firestore collection .
               </p>
-              <p className="text-amber-700 text-[11px]">
+              <p className="text-amber-700 dark:text-amber-300/80 text-[11px]">
                 Tip: If Staffs are assigned here, deactivating the center preserves their historical assignment.
               </p>
             </div>
           )}
 
-          <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-border">
             <Button
               type="button"
               variant="outline"

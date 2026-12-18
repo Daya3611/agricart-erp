@@ -24,7 +24,7 @@ export function ProfileDropdown({ user }: ProfileDropdownProps) {
   const roleBadges: Record<UserRole, { label: string; bg: string }> = {
     super_admin: { label: 'Super Admin', bg: 'bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800' },
     admin: { label: 'Administrator', bg: 'bg-sky-100 text-sky-800 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800' },
-    manager: { label: 'Dept Head', bg: 'bg-purple-100 text-purple-800 border-purple-200 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800' },
+    manager: { label: 'Dept Head', bg: 'bg-sky-100 text-sky-800 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800' },
     staff: { label: 'Staff', bg: 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800' },
   };
 
@@ -40,21 +40,21 @@ export function ProfileDropdown({ user }: ProfileDropdownProps) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex items-center gap-2.5 px-1.5 py-1.5 rounded-full bg-card border border-border hover:border-primary/40 hover:bg-muted/50 transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-2xs">
+      <DropdownMenuTrigger className="flex items-center gap-2 px-1.5 py-1 rounded-lg bg-card border border-border hover:border-primary/40 hover:bg-muted/50 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer">
         <MediaPreview
           src={user.avatarUrl}
           alt={user.fullName || 'User'}
           fallbackText={initials}
           variant="avatar"
           shape="circle"
-          className="h-7 w-7 bg-[#228B4E] text-white font-bold text-xs"
+          className="h-7 w-7 bg-primary text-primary-foreground font-semibold text-xs"
         />
 
         <div className="hidden sm:flex flex-col items-start pr-1 text-left">
-          <span className="text-xs font-bold text-foreground leading-tight truncate max-w-[120px]">
-            {user.fullName || 'User agricart'}
+          <span className="text-xs font-semibold text-foreground leading-tight truncate max-w-[115px]">
+            {user.fullName || 'User'}
           </span>
-          <span className="text-[10px] text-muted-foreground font-medium leading-none truncate max-w-[120px]">
+          <span className="text-[10px] text-muted-foreground font-medium leading-none truncate max-w-[115px]">
             {user.email || badgeInfo.label}
           </span>
         </div>

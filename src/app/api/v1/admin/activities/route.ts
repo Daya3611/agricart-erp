@@ -42,9 +42,19 @@ export async function GET(req: Request) {
 
     if (dateParam) {
       queryFilters.push({ field: 'reportDate', op: '==', value: normalizeReportDate(dateParam) });
+    } else {
+      if (startDateParam) {
+        queryFilters.push({ field: 'reportDate', op: '>=', value: normalizeReportDate(startDateParam) });
+      }
+      if (endDateParam) {
+        queryFilters.push({ field: 'reportDate', op: '<=', value: normalizeReportDate(endDateParam) });
+      }
     }
     if (staffUid) {
       queryFilters.push({ field: 'staffUid', op: '==', value: staffUid });
+    }
+    if (departmentId && departmentId !== 'all' && user.role !== 'manager') {
+      queryFilters.push({ field: 'departmentId', op: '==', value: departmentId });
     }
 
     let rawActivities = (await fetchCollection(ERP_COLLECTIONS.fieldActivities, queryFilters)) as FieldActivityRecord[];

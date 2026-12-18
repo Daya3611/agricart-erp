@@ -65,7 +65,7 @@ export default function StaffProfilePage() {
       }
 
       setUser(data.user);
-      setSuccessMsg('✅ Profile contact information updated successfully!');
+      setSuccessMsg('Profile contact information updated successfully.');
       setTimeout(() => setSuccessMsg(null), 3500);
     } catch (err: any) {
       setErrorMsg(err.message || 'Error updating profile.');
@@ -75,30 +75,30 @@ export default function StaffProfilePage() {
   };
 
   if (!user) {
-    return <div className="p-8 text-center text-xs text-slate-500">Loading user profile...</div>;
+    return <div className="p-8 text-center text-xs text-muted-foreground">Loading user profile...</div>;
   }
 
   return (
     <div className="space-y-6 max-w-3xl mx-auto">
       <div>
-        <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-          <User className="h-6 w-6 text-emerald-600" /> My Employee Profile
+        <h1 className="text-xl font-bold text-foreground flex items-center gap-2 tracking-tight">
+          <User className="h-5 w-5 text-primary shrink-0" /> My Employee Profile
         </h1>
-        <p className="text-xs text-slate-500 font-medium">
+        <p className="text-xs text-muted-foreground font-medium mt-0.5">
           Verified Agricart FPC staff account credentials and department assignments.
         </p>
       </div>
 
       {successMsg && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-bold text-emerald-900 flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+        <div className="p-3.5 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 rounded-xl text-xs font-semibold text-emerald-900 dark:text-emerald-300 flex items-center gap-2">
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
 
       {errorMsg && (
-        <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-xs font-bold text-rose-900 flex items-center gap-2">
-          <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0" />
+        <div className="p-3.5 bg-destructive/10 border border-destructive/20 rounded-xl text-xs font-semibold text-destructive flex items-center gap-2">
+          <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -113,18 +113,18 @@ export default function StaffProfilePage() {
               fallbackText={user.fullName}
               variant="avatar"
               shape="circle"
-              className="h-16 w-16 bg-emerald-600 text-white font-black text-xl shadow-md shadow-emerald-600/20"
+              className="h-16 w-16 bg-primary text-primary-foreground font-bold text-xl"
             />
-            <div>
-              <CardTitle className="text-lg font-bold text-slate-900">{user.fullName}</CardTitle>
-              <CardDescription className="text-xs text-emerald-700 font-bold">
+            <div className="min-w-0">
+              <CardTitle className="text-lg font-bold text-foreground truncate">{user.fullName}</CardTitle>
+              <CardDescription className="text-xs text-primary font-semibold">
                 {user.designation} • {user.employeeId}
               </CardDescription>
-              <div className="flex items-center gap-2 mt-1">
+              <div className="flex flex-wrap items-center gap-2 mt-1">
                 <Badge variant="default" className="text-[10px]">
                   ACCOUNT {user.accountStatus.toUpperCase()}
                 </Badge>
-                <Badge variant="outline" className="text-[10px] uppercase font-bold text-slate-700">
+                <Badge variant="outline" className="text-[10px] uppercase font-bold">
                   ROLE: {user.role}
                 </Badge>
               </div>
@@ -154,7 +154,7 @@ export default function StaffProfilePage() {
                     }
                   : prev
               );
-              setSuccessMsg('✅ Profile photo uploaded & synced!');
+              setSuccessMsg('Profile photo uploaded and synced.');
               setTimeout(() => setSuccessMsg(null), 3500);
             }}
             onError={(msg) => setErrorMsg(msg)}
@@ -165,14 +165,14 @@ export default function StaffProfilePage() {
       {/* Editable Permitted Profile Fields Form */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-sm font-bold text-slate-900">Contact Information (Editable)</CardTitle>
+          <CardTitle className="text-sm font-bold text-foreground">Contact Information (Editable)</CardTitle>
           <CardDescription>You can update your personal contact and biographical details</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleUpdatePermittedProfile} className="space-y-4 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="font-bold text-slate-700 block mb-1">Mobile Phone Number</label>
+                <label className="font-semibold text-foreground block mb-1">Mobile Phone Number</label>
                 <Input
                   type="tel"
                   inputMode="tel"
@@ -183,7 +183,7 @@ export default function StaffProfilePage() {
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1">Emergency Contact Number</label>
+                <label className="font-semibold text-foreground block mb-1">Emergency Contact Number</label>
                 <Input
                   type="tel"
                   inputMode="tel"
@@ -195,18 +195,18 @@ export default function StaffProfilePage() {
             </div>
 
             <div>
-              <label className="font-bold text-slate-700 block mb-1">Personal Bio & Notes</label>
+              <label className="font-semibold text-foreground block mb-1">Personal Bio & Notes</label>
               <textarea
                 rows={3}
                 placeholder="Optional notes or cluster details..."
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 p-3 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full rounded-lg border border-input bg-background p-3 text-xs text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
               />
             </div>
 
             <div className="flex justify-end pt-2">
-              <Button type="submit" disabled={saving} className="w-full sm:w-auto h-11 bg-emerald-700 hover:bg-emerald-800 text-white font-bold">
+              <Button type="submit" disabled={saving} className="w-full sm:w-auto h-10 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
                 <Save className="h-4 w-4 mr-1.5" /> {saving ? 'Saving...' : 'Update Contact Information'}
               </Button>
             </div>
@@ -215,13 +215,13 @@ export default function StaffProfilePage() {
       </Card>
 
       {/* Protected Administrative Profile Fields */}
-      <Card className="border-slate-200 bg-slate-50/50">
+      <Card className="bg-muted/30">
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-              <Lock className="h-4 w-4 text-slate-500" /> Administrative & Operational Assignments
+          <div className="flex items-center justify-between gap-2">
+            <CardTitle className="text-sm font-bold text-foreground flex items-center gap-1.5">
+              <Lock className="h-4 w-4 text-muted-foreground" /> Administrative & Operational Assignments
             </CardTitle>
-            <Badge variant="secondary" className="text-[10px] font-bold text-slate-600">
+            <Badge variant="secondary" className="text-[10px] font-semibold shrink-0">
               Admin Protected
             </Badge>
           </div>
@@ -229,42 +229,38 @@ export default function StaffProfilePage() {
             These official assignments are managed directly by your system administrator.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4 text-xs divide-y divide-slate-200/60">
+        <CardContent className="space-y-4 text-xs divide-y divide-border">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
             <div>
-              <span className="text-slate-500 font-medium block">Official Email Address</span>
-              <span className="font-bold text-slate-900">{user.email}</span>
+              <span className="text-muted-foreground font-medium block">Official Email Address</span>
+              <span className="font-bold text-foreground break-all">{user.email}</span>
             </div>
             <div>
-              <span className="text-slate-500 font-medium block">Employee Identification</span>
-              <span className="font-bold text-slate-900">{user.employeeId}</span>
+              <span className="text-muted-foreground font-medium block">Employee Identification</span>
+              <span className="font-bold text-foreground font-mono">{user.employeeId}</span>
             </div>
             <div>
-              <span className="text-slate-500 font-medium block">Department Assignment</span>
-              <span className="font-bold text-slate-900">{user.departmentName || 'Field Operations'}</span>
+              <span className="text-muted-foreground font-medium block">Department Assignment</span>
+              <span className="font-bold text-foreground">{user.departmentName || 'Field Operations'}</span>
             </div>
             <div>
-              <span className="text-slate-500 font-medium block">Assigned Center / Hub</span>
-              <span className="font-bold text-slate-900">{user.assignedCenterNames?.[0] || 'Nashik Center'}</span>
+              <span className="text-muted-foreground font-medium block">Assigned Center / Hub</span>
+              <span className="font-bold text-foreground">{user.assignedCenterNames?.[0] || 'Nashik Center'}</span>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
             <div>
-              <span className="text-slate-500 font-medium block">Reporting Manager</span>
-              <span className="font-bold text-slate-900">{user.reportingManagerName || 'Operations Head'}</span>
-            </div>
-            {/* <div>
-              <span className="text-slate-500 font-medium block">Official Joining Date</span>
-              <span className="font-bold text-slate-900">{user.joiningDate}</span>
-            </div> */}
-            <div>
-              <span className="text-slate-500 font-medium block">Daily Reporting Deadline</span>
-              <span className="font-bold text-emerald-700">07:00 PM Daily (Asia/Kolkata)</span>
+              <span className="text-muted-foreground font-medium block">Reporting Manager</span>
+              <span className="font-bold text-foreground">{user.reportingManagerName || 'Operations Head'}</span>
             </div>
             <div>
-              <span className="text-slate-500 font-medium block">Account Status</span>
-              <span className="font-bold text-slate-900 capitalize">{user.accountStatus}</span>
+              <span className="text-muted-foreground font-medium block">Daily Reporting Deadline</span>
+              <span className="font-bold text-primary">07:00 PM Daily (Asia/Kolkata)</span>
+            </div>
+            <div>
+              <span className="text-muted-foreground font-medium block">Account Status</span>
+              <span className="font-bold text-foreground capitalize">{user.accountStatus}</span>
             </div>
           </div>
         </CardContent>

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { processAutomaticMissingReportReminders } from '@/lib/services/reminder-service';
 import { logAuditAction } from '@/lib/services/audit-service';
+import { requireAdmin } from '@/lib/auth/permissions';
 
 export async function GET(req: Request) {
   return handleCron(req);
@@ -18,10 +19,19 @@ async function handleCron(req: Request) {
     const { searchParams } = new URL(req.url);
     const secretQuery = searchParams.get('secret');
 
-    const isAuthorized =
+    let isAuthorized =
       (authHeader && authHeader === `Bearer ${cronSecret}`) ||
       (secretQuery && secretQuery === cronSecret) ||
       process.env.NODE_ENV === 'development';
+
+    if (!isAuthorized) {
+      try {
+        await requireAdmin();
+        isAuthorized = true;
+      } catch {
+        isAuthorized = false;
+      }
+    }
 
     if (!isAuthorized) {
       return NextResponse.json({ success: false, error: 'Unauthorized scheduled job execution' }, { status: 401 });

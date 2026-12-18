@@ -9,9 +9,10 @@ import { MediaPreview } from '@/components/media/media-preview';
 interface SidebarBrandProps {
   collapsed: boolean;
   role: UserRole;
+  className?: string;
 }
 
-export function SidebarBrand({ collapsed, role }: SidebarBrandProps) {
+export function SidebarBrand({ collapsed, role, className }: SidebarBrandProps) {
   const [logoUrl, setLogoUrl] = useState<string>('/logo.png');
   const [brandName, setBrandName] = useState<string>('Agricart ERP');
 
@@ -49,19 +50,20 @@ export function SidebarBrand({ collapsed, role }: SidebarBrandProps) {
   return (
     <div
       className={cn(
-        'h-16 flex items-center border-b border-border bg-card px-4 transition-all duration-300',
-        collapsed ? 'justify-center px-2' : 'gap-3'
+        'h-16 flex items-center border-b border-sidebar-border bg-sidebar px-4 transition-colors',
+        collapsed ? 'justify-center px-2' : 'gap-2.5',
+        className
       )}
     >
       <Link
         href={homeHref}
         className={cn(
-          'flex items-center gap-3 group outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full px-1.5 py-1 transition-all',
-          collapsed ? 'justify-center w-full px-0' : ''
+          'flex items-center gap-2.5 group outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg px-1 py-1 transition-colors min-w-0',
+          collapsed ? 'justify-center w-full px-0' : 'w-full'
         )}
         title={brandName}
       >
-        <div className="relative h-10 w-10 shrink-0 rounded-2xl bg-card border border-border p-1 flex items-center justify-center shadow-2xs group-hover:border-primary/40 transition-colors overflow-hidden">
+        <div className="relative h-9 w-9 shrink-0 rounded-lg bg-card border border-border p-1 flex items-center justify-center group-hover:border-primary/40 transition-colors overflow-hidden">
           <MediaPreview
             src={logoUrl}
             alt="Agricart FPC Logo"
@@ -72,10 +74,13 @@ export function SidebarBrand({ collapsed, role }: SidebarBrandProps) {
         </div>
 
         {!collapsed && (
-          <div className="overflow-hidden whitespace-nowrap animate-in fade-in-50 duration-200">
-            <h1 className="font-extrabold text-[15px] text-foreground leading-tight tracking-tight group-hover:text-primary transition-colors">
+          <div className="min-w-0 overflow-hidden whitespace-nowrap">
+            <span className="block font-bold text-sm text-foreground leading-tight tracking-tight truncate group-hover:text-primary transition-colors">
               {brandName}
-            </h1>
+            </span>
+            <span className="block text-[11px] text-muted-foreground leading-tight truncate">
+              Operations Portal
+            </span>
           </div>
         )}
       </Link>

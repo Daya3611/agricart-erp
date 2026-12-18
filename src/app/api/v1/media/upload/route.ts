@@ -7,6 +7,7 @@ import {
   requireStrictMediaUser,
 } from '@/lib/storage/media-auth';
 import { MediaValidationOptions } from '@/lib/storage/media-types';
+import { checkRateLimit } from '@/lib/api/v1-helper';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,6 +35,13 @@ function errorStatusFromMessage(message: string): number {
 export async function POST(req: Request) {
   try {
     const user = await requireStrictMediaUser(req);
+
+    if (!checkRateLimit(`media_upload_${user.uid}`, 30, 60)) {
+      const res = NextResponse.json({ success: false, error: 'Upload rate limit exceeded. Please wait a moment.' }, { status: 429 });
+      applyCorsHeaders(res, req);
+      return res;
+    }
+
     const formData = await req.formData();
 
     const file = formData.get('file') as File | null;

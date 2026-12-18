@@ -308,10 +308,10 @@ export default function AdminMonthlyReportPage() {
       {/* Header and Excel Export Action (DOCX removed per spec) */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <Calendar className="h-6 w-6 text-emerald-600" /> Employee Monthly Field Activity Reports
+          <h1 className="text-xl font-bold text-foreground flex items-center gap-2 tracking-tight">
+            <Calendar className="h-5 w-5 text-primary shrink-0" /> Employee Monthly Field Activity Reports
           </h1>
-          <p className="text-xs text-slate-500 font-medium">
+          <p className="text-xs text-muted-foreground font-medium mt-0.5">
             Aggregated metrics calculated exclusively from real Field Activity records and verified GPS device check-ins.
           </p>
         </div>
@@ -320,9 +320,9 @@ export default function AdminMonthlyReportPage() {
           <Button
             onClick={() => handleExportExcel()}
             disabled={exportingExcel || loading}
-            className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs h-9 rounded-xl shadow-xs"
+            className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs h-9 rounded-lg"
           >
-            <FileSpreadsheet className={`h-4 w-4 mr-1.5 ${exportingExcel ? 'animate-bounce' : ''}`} />
+            <FileSpreadsheet className="h-4 w-4 mr-1.5" />
             {exportingExcel ? 'Generating Workbook...' : 'Export Consolidated Excel (.xlsx)'}
           </Button>
         </div>
@@ -331,14 +331,14 @@ export default function AdminMonthlyReportPage() {
       {/* Filter Controls Bar */}
       <Card>
         <CardContent className="p-4 space-y-3">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center gap-2.5">
             {/* Year Selector */}
-            <div className="flex items-center gap-1.5">
-              <span className="text-xs font-bold text-slate-600">Year:</span>
+            <div className="flex items-center justify-between sm:justify-start gap-2">
+              <span className="text-xs font-semibold text-muted-foreground shrink-0">Year</span>
               <Select
                 value={selectedYear}
                 onChange={(e) => setSelectedYear(parseInt(e.target.value, 10))}
-                className="w-24 text-xs font-semibold h-8"
+                className="w-full sm:w-24 text-xs font-medium h-9"
               >
                 <option value={2025}>2025</option>
                 <option value={2026}>2026</option>
@@ -347,12 +347,12 @@ export default function AdminMonthlyReportPage() {
             </div>
 
             {/* Month Selector */}
-            <div className="flex items-center gap-1.5">
-              <span className="text-xs font-bold text-slate-600">Month:</span>
+            <div className="flex items-center justify-between sm:justify-start gap-2">
+              <span className="text-xs font-semibold text-muted-foreground shrink-0">Month</span>
               <Select
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(parseInt(e.target.value, 10))}
-                className="w-32 text-xs font-semibold h-8"
+                className="w-full sm:w-32 text-xs font-medium h-9"
               >
                 {MONTHS.map((m) => (
                   <option key={m.value} value={m.value}>
@@ -363,12 +363,12 @@ export default function AdminMonthlyReportPage() {
             </div>
 
             {/* Employee Filter */}
-            <div className="flex items-center gap-1.5">
-              <span className="text-xs font-bold text-slate-600">Employee:</span>
+            <div className="flex items-center justify-between sm:justify-start gap-2">
+              <span className="text-xs font-semibold text-muted-foreground shrink-0">Employee</span>
               <Select
                 value={selectedEmployeeUid}
                 onChange={(e) => setSelectedEmployeeUid(e.target.value)}
-                className="w-48 text-xs font-semibold h-8"
+                className="w-full sm:w-48 text-xs font-medium h-9"
               >
                 <option value="all">All Employees</option>
                 {employees.map((emp) => (
@@ -380,12 +380,12 @@ export default function AdminMonthlyReportPage() {
             </div>
 
             {/* Department Filter */}
-            <div className="flex items-center gap-1.5">
-              <span className="text-xs font-bold text-slate-600">Dept:</span>
+            <div className="flex items-center justify-between sm:justify-start gap-2">
+              <span className="text-xs font-semibold text-muted-foreground shrink-0">Dept</span>
               <Select
                 value={selectedDepartmentId}
                 onChange={(e) => setSelectedDepartmentId(e.target.value)}
-                className="w-40 text-xs font-semibold h-8"
+                className="w-full sm:w-40 text-xs font-medium h-9"
               >
                 <option value="all">All Departments</option>
                 {departments.map((d) => (
@@ -397,12 +397,12 @@ export default function AdminMonthlyReportPage() {
             </div>
 
             {/* Center Filter */}
-            <div className="flex items-center gap-1.5">
-              <span className="text-xs font-bold text-slate-600">Center:</span>
+            <div className="flex items-center justify-between sm:justify-start gap-2">
+              <span className="text-xs font-semibold text-muted-foreground shrink-0">Center</span>
               <Select
                 value={selectedCenterId}
                 onChange={(e) => setSelectedCenterId(e.target.value)}
-                className="w-36 text-xs font-semibold h-8"
+                className="w-full sm:w-36 text-xs font-medium h-9"
               >
                 <option value="all">All Centers</option>
                 {centers.map((c) => (
@@ -414,12 +414,12 @@ export default function AdminMonthlyReportPage() {
             </div>
 
             {/* Status Filter */}
-            <div className="flex items-center gap-1.5">
-              <span className="text-xs font-bold text-slate-600">Status:</span>
+            <div className="flex items-center justify-between sm:justify-start gap-2">
+              <span className="text-xs font-semibold text-muted-foreground shrink-0">Status</span>
               <Select
                 value={selectedReportStatus}
                 onChange={(e) => setSelectedReportStatus(e.target.value)}
-                className="w-40 text-xs font-semibold h-8"
+                className="w-full sm:w-40 text-xs font-medium h-9"
               >
                 <option value="all">All Statuses</option>
                 <option value="Submitted">Submitted</option>
@@ -437,32 +437,32 @@ export default function AdminMonthlyReportPage() {
             </div>
 
             <Button
-              variant="ghost"
+              variant="outline"
               size="sm"
               onClick={fetchDataset}
               disabled={loading}
-              className="text-xs font-bold text-emerald-700 h-8"
+              className="text-xs font-semibold h-9 sm:col-span-2 lg:col-span-1"
             >
-              <RefreshCw className={`h-3.5 w-3.5 mr-1 ${loading ? 'animate-spin' : ''}`} /> Refresh
+              <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
             </Button>
           </div>
 
           {/* Search box */}
-          <div className="flex items-center gap-2 pt-1 border-t border-slate-200">
-            <Search className="h-4 w-4 text-slate-400" />
+          <div className="relative pt-2 border-t border-border">
+            <Search className="absolute left-3 top-4.5 h-4 w-4 text-muted-foreground pointer-events-none" />
             <Input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by employee name, ID, department, or center..."
-              className="text-xs h-8 border-none bg-transparent shadow-none focus-visible:ring-0"
+              className="pl-9 text-xs h-9"
             />
           </div>
         </CardContent>
       </Card>
 
       {errorMsg && (
-        <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl text-xs font-bold text-rose-800 flex items-center gap-2">
-          <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
+        <div className="p-3.5 bg-destructive/10 border border-destructive/20 rounded-xl text-xs font-semibold text-destructive flex items-center gap-2">
+          <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -472,7 +472,7 @@ export default function AdminMonthlyReportPage() {
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle className="text-sm font-bold text-slate-900">
+              <CardTitle className="text-sm font-bold text-foreground tabular-nums">
                 Employee Monthly Summary ({filteredSummaries.length} Employees)
               </CardTitle>
               <CardDescription className="text-xs">
@@ -483,101 +483,153 @@ export default function AdminMonthlyReportPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="p-8 text-center text-xs text-slate-500">Loading monthly summaries from Firestore...</div>
+            <div className="p-8 text-center text-xs text-muted-foreground">Loading monthly summaries...</div>
           ) : filteredSummaries.length === 0 ? (
-            <div className="p-8 text-center text-xs text-slate-500">No employee activity records found for this period.</div>
+            <div className="p-8 text-center text-xs text-muted-foreground">No employee activity records found for this period.</div>
           ) : (
-            <div className="overflow-x-auto">
-              <Table className="text-xs">
-                <TableHeader className="bg-slate-50">
-                  <TableRow>
-                    <TableHead className="font-bold">Employee</TableHead>
-                    <TableHead className="font-bold">Department & Center</TableHead>
-                    <TableHead className="text-right font-bold">Days Attended</TableHead>
-                    <TableHead className="text-right font-bold">Activity Days</TableHead>
-                    <TableHead className="text-right font-bold">Total Acts</TableHead>
-                    <TableHead className="text-right font-bold">Task Hrs</TableHead>
-                    <TableHead className="text-right font-bold">Work Hrs</TableHead>
-                    <TableHead className="text-right font-bold">Contacts</TableHead>
-                    <TableHead className="text-center font-bold">Reports</TableHead>
-                    <TableHead className="text-right font-bold">Action</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {filteredSummaries.map((emp) => (
-                    <TableRow
-                      key={emp.employeeUid}
-                      className="cursor-pointer hover:bg-slate-50/80 transition-colors"
-                      onClick={() => setDetailEmployeeUid(emp.employeeUid)}
-                    >
-                      <TableCell>
-                        <div>
-                          <p className="font-bold text-slate-900">{emp.employeeName}</p>
-                          <p className="text-[11px] text-slate-500 font-mono">{emp.employeeId}</p>
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-slate-600">
-                        <div>
-                          <p className="font-medium text-slate-900">{emp.departmentName}</p>
-                          <p className="text-[10px] text-slate-500">{emp.centerName}</p>
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-right font-bold text-emerald-800">
-                        {emp.daysAttended ?? emp.presentDays ?? 0}
-                        {emp.attendancePercentage !== null && emp.attendancePercentage !== undefined && (
-                          <span className="text-[10px] text-slate-500 block font-medium">
-                            ({emp.attendancePercentage}%)
-                          </span>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-right font-semibold text-blue-800">
-                        {emp.daysWithActivities ?? emp.totalDaysWorked ?? 0}
-                      </TableCell>
-                      <TableCell className="text-right font-bold text-emerald-700">
-                        {emp.totalActivities}
-                      </TableCell>
-                      <TableCell className="text-right font-semibold text-slate-800">
-                        {emp.totalActivityHours}h
-                      </TableCell>
-                      <TableCell className="text-right font-semibold text-slate-800">
-                        {emp.totalWorkingHours}h
-                      </TableCell>
-                      <TableCell className="text-right font-bold text-slate-900">
-                        {emp.totalFarmerContacts}
-                        <span className="text-[10px] text-slate-500 block font-normal">
-                          (M:{emp.totalMaleParticipants} F:{emp.totalFemaleParticipants})
-                        </span>
-                      </TableCell>
-                      <TableCell className="text-center">
-                        <div className="flex flex-col items-center gap-0.5">
-                          <span className="text-[11px] font-bold text-emerald-700">
-                            {emp.daysReportSubmitted} submitted
-                          </span>
-                          {(emp.missingAttendanceDays ?? emp.daysReportMissing) > 0 && (
-                            <span className="text-[10px] font-bold text-amber-700">
-                              {emp.missingAttendanceDays ?? emp.daysReportMissing} missing
+            <>
+              <div className="hidden md:block overflow-x-auto">
+                <Table className="text-xs tabular-nums">
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="font-bold">Employee</TableHead>
+                      <TableHead className="font-bold">Department & Center</TableHead>
+                      <TableHead className="text-right font-bold">Days Attended</TableHead>
+                      <TableHead className="text-right font-bold">Activity Days</TableHead>
+                      <TableHead className="text-right font-bold">Total Acts</TableHead>
+                      <TableHead className="text-right font-bold">Task Hrs</TableHead>
+                      <TableHead className="text-right font-bold">Work Hrs</TableHead>
+                      <TableHead className="text-right font-bold">Contacts</TableHead>
+                      <TableHead className="text-center font-bold">Reports</TableHead>
+                      <TableHead className="text-right font-bold">Action</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {filteredSummaries.map((emp) => (
+                      <TableRow
+                        key={emp.employeeUid}
+                        className="cursor-pointer hover:bg-muted/40 transition-colors"
+                        onClick={() => setDetailEmployeeUid(emp.employeeUid)}
+                      >
+                        <TableCell>
+                          <div>
+                            <p className="font-bold text-foreground">{emp.employeeName}</p>
+                            <p className="text-[11px] text-muted-foreground font-mono">{emp.employeeId}</p>
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-muted-foreground">
+                          <div>
+                            <p className="font-medium text-foreground">{emp.departmentName}</p>
+                            <p className="text-[10px] text-muted-foreground">{emp.centerName}</p>
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-right font-bold text-emerald-700 dark:text-emerald-400">
+                          {emp.daysAttended ?? emp.presentDays ?? 0}
+                          {emp.attendancePercentage !== null && emp.attendancePercentage !== undefined && (
+                            <span className="text-[10px] text-muted-foreground block font-medium">
+                              ({emp.attendancePercentage}%)
                             </span>
                           )}
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-right">
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setDetailEmployeeUid(emp.employeeUid);
-                          }}
-                          className="h-8 text-xs font-bold text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50"
-                        >
-                          View Details <ChevronRight className="h-3.5 w-3.5 ml-0.5" />
-                        </Button>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
+                        </TableCell>
+                        <TableCell className="text-right font-semibold text-sky-700 dark:text-sky-400">
+                          {emp.daysWithActivities ?? emp.totalDaysWorked ?? 0}
+                        </TableCell>
+                        <TableCell className="text-right font-bold text-primary">
+                          {emp.totalActivities}
+                        </TableCell>
+                        <TableCell className="text-right font-semibold text-foreground">
+                          {emp.totalActivityHours}h
+                        </TableCell>
+                        <TableCell className="text-right font-semibold text-foreground">
+                          {emp.totalWorkingHours}h
+                        </TableCell>
+                        <TableCell className="text-right font-bold text-foreground">
+                          {emp.totalFarmerContacts}
+                          <span className="text-[10px] text-muted-foreground block font-normal">
+                            (M:{emp.totalMaleParticipants} F:{emp.totalFemaleParticipants})
+                          </span>
+                        </TableCell>
+                        <TableCell className="text-center">
+                          <div className="flex flex-col items-center gap-0.5">
+                            <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                              {emp.daysReportSubmitted} submitted
+                            </span>
+                            {(emp.missingAttendanceDays ?? emp.daysReportMissing) > 0 && (
+                              <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400">
+                                {emp.missingAttendanceDays ?? emp.daysReportMissing} missing
+                              </span>
+                            )}
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-right">
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setDetailEmployeeUid(emp.employeeUid);
+                            }}
+                            className="h-8 text-xs font-bold text-primary hover:bg-accent"
+                          >
+                            View Details <ChevronRight className="h-3.5 w-3.5 ml-0.5" />
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+
+              {/* Mobile Summary Cards (< 768px) */}
+              <div className="md:hidden space-y-3 tabular-nums">
+                {filteredSummaries.map((emp) => (
+                  <div
+                    key={emp.employeeUid}
+                    onClick={() => setDetailEmployeeUid(emp.employeeUid)}
+                    className="rounded-xl border border-border bg-card p-3.5 space-y-2.5 cursor-pointer hover:bg-muted/30 transition-colors"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-bold text-sm text-foreground truncate">{emp.employeeName}</p>
+                        <p className="text-[11px] text-muted-foreground font-mono truncate">
+                          {emp.employeeId} • {emp.departmentName}
+                        </p>
+                      </div>
+                      <span className="text-xs font-bold text-primary shrink-0">
+                        {emp.attendancePercentage !== null && emp.attendancePercentage !== undefined
+                          ? `${emp.attendancePercentage}%`
+                          : `${emp.daysAttended ?? emp.presentDays ?? 0}d`}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 text-center bg-muted/40 rounded-lg p-2 border border-border/60">
+                      <div>
+                        <span className="text-[10px] text-muted-foreground block">Attended</span>
+                        <span className="text-xs font-bold text-foreground">{emp.daysAttended ?? emp.presentDays ?? 0}d</span>
+                      </div>
+                      <div>
+                        <span className="text-[10px] text-muted-foreground block">Activities</span>
+                        <span className="text-xs font-bold text-primary">{emp.totalActivities}</span>
+                      </div>
+                      <div>
+                        <span className="text-[10px] text-muted-foreground block">Contacts</span>
+                        <span className="text-xs font-bold text-foreground">{emp.totalFarmerContacts}</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between text-[11px] pt-0.5">
+                      <span className="text-muted-foreground">
+                        {emp.daysReportSubmitted} submitted
+                        {(emp.missingAttendanceDays ?? emp.daysReportMissing) > 0
+                          ? ` • ${emp.missingAttendanceDays ?? emp.daysReportMissing} missing`
+                          : ''}
+                      </span>
+                      <span className="font-semibold text-primary inline-flex items-center">
+                        20-Col Log <ChevronRight className="h-3.5 w-3.5 ml-0.5" />
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
           )}
         </CardContent>
       </Card>
@@ -595,41 +647,41 @@ export default function AdminMonthlyReportPage() {
         >
           <div className="space-y-4">
             {/* Header KPI cards */}
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
-              <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-200">
-                <span className="text-[10px] font-bold text-slate-500 uppercase block">Working Days</span>
-                <span className="text-lg font-black text-slate-900">{selectedEmpDetail.summary?.totalWorkingDays ?? 0}</span>
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center tabular-nums">
+              <div className="p-2.5 bg-muted/40 rounded-xl border border-border">
+                <span className="text-[10px] font-bold text-muted-foreground uppercase block">Working Days</span>
+                <span className="text-lg font-bold text-foreground">{selectedEmpDetail.summary?.totalWorkingDays ?? 0}</span>
               </div>
-              <div className="p-2.5 bg-emerald-50 rounded-xl border border-emerald-200">
-                <span className="text-[10px] font-bold text-emerald-800 uppercase block">Days Attended</span>
-                <span className="text-lg font-black text-emerald-900">
+              <div className="p-2.5 bg-emerald-50/70 dark:bg-emerald-950/30 rounded-xl border border-emerald-200 dark:border-emerald-900/60">
+                <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 uppercase block">Days Attended</span>
+                <span className="text-lg font-bold text-emerald-900 dark:text-emerald-200">
                   {selectedEmpDetail.summary?.daysAttended ?? selectedEmpDetail.summary?.presentDays ?? 0}
                   {selectedEmpDetail.summary?.attendancePercentage !== null &&
                     selectedEmpDetail.summary?.attendancePercentage !== undefined && (
-                      <span className="text-xs font-bold text-emerald-700 ml-1">
+                      <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 ml-1">
                         ({selectedEmpDetail.summary.attendancePercentage}%)
                       </span>
                     )}
                 </span>
               </div>
-              <div className="p-2.5 bg-blue-50 rounded-xl border border-blue-200">
-                <span className="text-[10px] font-bold text-blue-800 uppercase block">Total Activities</span>
-                <span className="text-lg font-black text-blue-900">{selectedEmpDetail.summary?.totalActivities} ({selectedEmpDetail.summary?.totalActivityHours}h)</span>
+              <div className="p-2.5 bg-sky-50/70 dark:bg-sky-950/30 rounded-xl border border-sky-200 dark:border-sky-900/60">
+                <span className="text-[10px] font-bold text-sky-800 dark:text-sky-300 uppercase block">Total Activities</span>
+                <span className="text-lg font-bold text-sky-900 dark:text-sky-200">{selectedEmpDetail.summary?.totalActivities} ({selectedEmpDetail.summary?.totalActivityHours}h)</span>
               </div>
-              <div className="p-2.5 bg-purple-50 rounded-xl border border-purple-200">
-                <span className="text-[10px] font-bold text-purple-800 uppercase block">Farmer Contacts</span>
-                <span className="text-lg font-black text-purple-900">{selectedEmpDetail.summary?.totalFarmerContacts}</span>
+              <div className="p-2.5 bg-muted/40 rounded-xl border border-border">
+                <span className="text-[10px] font-bold text-muted-foreground uppercase block">Farmer Contacts</span>
+                <span className="text-lg font-bold text-foreground">{selectedEmpDetail.summary?.totalFarmerContacts}</span>
               </div>
-              <div className="p-2.5 bg-amber-50 rounded-xl border border-amber-200 col-span-2 sm:col-span-1">
-                <span className="text-[10px] font-bold text-amber-800 uppercase block">Missing Days</span>
-                <span className="text-lg font-black text-amber-900">{selectedEmpDetail.summary?.missingAttendanceDays ?? selectedEmpDetail.summary?.daysReportMissing ?? 0}</span>
+              <div className="p-2.5 bg-amber-50/70 dark:bg-amber-950/30 rounded-xl border border-amber-200 dark:border-amber-900/60 col-span-2 sm:col-span-1">
+                <span className="text-[10px] font-bold text-amber-800 dark:text-amber-300 uppercase block">Missing Days</span>
+                <span className="text-lg font-bold text-amber-900 dark:text-amber-200">{selectedEmpDetail.summary?.missingAttendanceDays ?? selectedEmpDetail.summary?.daysReportMissing ?? 0}</span>
               </div>
             </div>
 
             {/* Daily calendar records table with 20 columns and expandable slots */}
-            <div className="overflow-x-auto max-h-[60vh] border border-slate-200 rounded-xl">
-              <Table className="min-w-[1700px] text-xs">
-                <TableHeader className="sticky top-0 bg-slate-100 z-10">
+            <div className="overflow-x-auto max-h-[60vh] border border-border rounded-xl">
+              <Table className="min-w-[1700px] text-xs tabular-nums">
+                <TableHeader className="sticky top-0 bg-muted z-10">
                   <TableRow>
                     <TableHead className="w-24 whitespace-nowrap font-bold">1. Date</TableHead>
                     <TableHead className="w-14 whitespace-nowrap font-bold">2. Day</TableHead>
@@ -669,21 +721,21 @@ export default function AdminMonthlyReportPage() {
                         <TableRow
                           className={
                             isOff
-                              ? 'bg-slate-50/60 text-slate-500'
+                              ? 'bg-muted/40 text-muted-foreground'
                               : isUpcoming
-                                ? 'bg-slate-50/40 text-slate-500'
+                                ? 'bg-muted/20 text-muted-foreground'
                                 : isMissing
-                                  ? 'bg-rose-50/30'
+                                  ? 'bg-destructive/5'
                                   : undefined
                           }
                         >
                           {/* 1. Date */}
-                          <TableCell className="font-bold text-slate-900 whitespace-nowrap">
+                          <TableCell className="font-bold text-foreground whitespace-nowrap">
                             {r.date}
                           </TableCell>
 
                           {/* 2. Day */}
-                          <TableCell className="font-semibold text-slate-500">
+                          <TableCell className="font-semibold text-muted-foreground">
                             {r.dayOfWeek}
                           </TableCell>
 
@@ -692,16 +744,16 @@ export default function AdminMonthlyReportPage() {
                             <span
                               className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${
                                 r.attendanceStatus === 'Present'
-                                  ? 'bg-emerald-100 text-emerald-800'
+                                  ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                                   : r.attendanceStatus === 'In Progress' || r.attendanceStatus === 'Active'
-                                    ? 'bg-blue-100 text-blue-800'
+                                    ? 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300'
                                     : r.attendanceStatus === 'Absent'
-                                      ? 'bg-rose-100 text-rose-800'
+                                      ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
                                       : r.attendanceStatus === 'On Leave'
-                                        ? 'bg-purple-100 text-purple-800'
+                                        ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
                                         : r.attendanceStatus === 'Holiday'
-                                          ? 'bg-indigo-100 text-indigo-800'
-                                          : 'bg-slate-100 text-slate-600'
+                                          ? 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300'
+                                          : 'bg-muted text-muted-foreground'
                               }`}
                             >
                               {r.attendanceStatus || '—'}
@@ -709,70 +761,70 @@ export default function AdminMonthlyReportPage() {
                           </TableCell>
 
                           {/* 4. Login Time */}
-                          <TableCell className="font-mono text-[11px] text-slate-700">
+                          <TableCell className="font-mono text-[11px] text-muted-foreground">
                             {r.attendanceLogin}
                           </TableCell>
 
                           {/* 5. Logout Time */}
-                          <TableCell className="font-mono text-[11px] text-slate-700">
+                          <TableCell className="font-mono text-[11px] text-muted-foreground">
                             {r.attendanceLogout}
                           </TableCell>
 
                           {/* 6. Daily Activities */}
-                          <TableCell className="text-slate-800 max-w-xs truncate" title={r.activitySummary}>
-                            <span className={isMissing ? 'text-amber-700 italic font-medium' : 'font-medium'}>
+                          <TableCell className="text-foreground max-w-xs truncate" title={r.activitySummary}>
+                            <span className={isMissing ? 'text-amber-700 dark:text-amber-400 italic font-medium' : 'font-medium'}>
                               {r.activitySummary}
                             </span>
                           </TableCell>
 
                           {/* 7. Activity Count */}
-                          <TableCell className="text-center font-bold text-slate-900">
+                          <TableCell className="text-center font-bold text-foreground">
                             {r.activitiesCount || 0}
                           </TableCell>
 
                           {/* 8. Total Activity Duration */}
-                          <TableCell className="text-right text-slate-700 font-mono">
+                          <TableCell className="text-right text-muted-foreground font-mono">
                             {r.totalActivityDurationFormatted || `${r.totalActivityDurationMinutes}m`}
                           </TableCell>
 
                           {/* 9. Working Period */}
-                          <TableCell className="text-right text-slate-700 font-mono">
+                          <TableCell className="text-right text-muted-foreground font-mono">
                             {r.workingPeriodFormatted || `${r.workingPeriodMinutes}m`}
                           </TableCell>
 
                           {/* 10. Total Participants */}
-                          <TableCell className="text-center font-bold text-slate-900">
+                          <TableCell className="text-center font-bold text-foreground">
                             {r.participantContacts || 0}
                           </TableCell>
 
                           {/* 11. Male Participants */}
-                          <TableCell className="text-center text-slate-600">
+                          <TableCell className="text-center text-muted-foreground">
                             {r.maleParticipants || 0}
                           </TableCell>
 
                           {/* 12. Female Participants */}
-                          <TableCell className="text-center text-slate-600">
+                          <TableCell className="text-center text-muted-foreground">
                             {r.femaleParticipants || 0}
                           </TableCell>
 
                           {/* 13. Field Time */}
-                          <TableCell className="text-right text-slate-600">
+                          <TableCell className="text-right text-muted-foreground">
                             {r.fieldActivityTimeFormatted || `${r.fieldActivityMinutes}m`}
                           </TableCell>
 
                           {/* 14. Desk Time */}
-                          <TableCell className="text-right text-slate-600">
+                          <TableCell className="text-right text-muted-foreground">
                             {r.deskWorkTimeFormatted || `${r.deskJobDurationMinutes}m`}
                           </TableCell>
 
                           {/* 15. Leave Status */}
                           <TableCell className="whitespace-nowrap">
                             {r.leaveStatus !== 'None' ? (
-                              <span className="text-[10px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
+                              <span className="text-[10px] font-bold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded border border-amber-200 dark:border-amber-900/60">
                                 {r.leaveStatus}
                               </span>
                             ) : (
-                              <span className="text-slate-400">—</span>
+                              <span className="text-muted-foreground/50">—</span>
                             )}
                           </TableCell>
 
@@ -793,24 +845,24 @@ export default function AdminMonthlyReportPage() {
                           </TableCell>
 
                           {/* 17. Review Status */}
-                          <TableCell className="text-slate-700 whitespace-nowrap">
+                          <TableCell className="text-foreground whitespace-nowrap">
                             {r.reviewStatus}
                           </TableCell>
 
                           {/* 18. Reviewer */}
-                          <TableCell className="text-slate-700 whitespace-nowrap">
+                          <TableCell className="text-muted-foreground whitespace-nowrap">
                             {r.reviewer || '—'}
                           </TableCell>
 
                           {/* 19. Review Remarks */}
-                          <TableCell className="text-slate-600 max-w-xs truncate" title={r.reviewRemarks}>
+                          <TableCell className="text-muted-foreground max-w-xs truncate" title={r.reviewRemarks}>
                             {r.reviewRemarks || '—'}
                           </TableCell>
 
                           {/* 20. GPS / Location with Map Link */}
                           <TableCell className="whitespace-nowrap">
                             <div className="flex items-center gap-1.5">
-                              <span className="text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded">
+                              <span className="text-[10px] font-bold text-foreground bg-muted px-2 py-0.5 rounded">
                                 {r.gpsAvailability || 'None'}
                               </span>
                               {mapsUrl && (
@@ -818,7 +870,7 @@ export default function AdminMonthlyReportPage() {
                                   href={mapsUrl}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="text-emerald-700 hover:text-emerald-800 p-0.5 rounded hover:bg-emerald-50"
+                                  className="text-primary hover:opacity-80 p-0.5 rounded hover:bg-accent"
                                   title="Open GPS Location in Google Maps"
                                 >
                                   <MapPin className="h-3.5 w-3.5" />
@@ -836,7 +888,7 @@ export default function AdminMonthlyReportPage() {
                                     href={`/api/field-reports/${r.reportId}/pdf`}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="inline-flex items-center justify-center h-7 w-7 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors"
+                                    className="inline-flex items-center justify-center h-7 w-7 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
                                     title="Download Daily PDF"
                                   >
                                     <FileText className="h-3.5 w-3.5" />
@@ -846,14 +898,14 @@ export default function AdminMonthlyReportPage() {
                                     size="sm"
                                     variant="ghost"
                                     onClick={() => handleOpenReview(r)}
-                                    className="h-7 px-2 text-[11px] font-bold text-blue-700 hover:bg-blue-50"
+                                    className="h-7 px-2 text-[11px] font-semibold text-sky-700 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/30"
                                     title="Review Report"
                                   >
                                     Review
                                   </Button>
                                 </>
                               ) : (
-                                <span className="text-slate-300">—</span>
+                                <span className="text-muted-foreground/40">—</span>
                               )}
                             </div>
                           </TableCell>
@@ -865,7 +917,7 @@ export default function AdminMonthlyReportPage() {
                                 size="sm"
                                 variant="ghost"
                                 onClick={() => toggleExpandDate(r.date)}
-                                className="h-7 px-1.5 text-[11px] font-bold text-emerald-700 hover:bg-emerald-50"
+                                className="h-7 px-1.5 text-[11px] font-semibold text-primary hover:bg-accent"
                               >
                                 {isExpanded ? (
                                   <ChevronUp className="h-3.5 w-3.5" />
@@ -874,19 +926,19 @@ export default function AdminMonthlyReportPage() {
                                 )}
                               </Button>
                             ) : (
-                              <span className="text-slate-300">—</span>
+                              <span className="text-muted-foreground/40">—</span>
                             )}
                           </TableCell>
                         </TableRow>
 
                         {/* Expandable Sub-table for Multiple Activities on this date */}
                         {isExpanded && hasActivities && (
-                          <TableRow className="bg-emerald-50/20 border-b border-emerald-100">
+                          <TableRow className="bg-primary/5 border-b border-border">
                             <TableCell colSpan={22} className="p-3">
                               <div className="space-y-2">
                                 <div className="flex items-center justify-between">
-                                  <h4 className="font-bold text-xs text-emerald-900 flex items-center gap-1.5">
-                                    <FileText className="h-3.5 w-3.5 text-emerald-600" />
+                                  <h4 className="font-bold text-xs text-foreground flex items-center gap-1.5">
+                                    <FileText className="h-3.5 w-3.5 text-primary" />
                                     Detailed Field Activities for {r.date} ({r.activitiesList!.length} Slots)
                                   </h4>
                                 </div>
@@ -895,59 +947,59 @@ export default function AdminMonthlyReportPage() {
                                   {r.activitiesList!.map((act, aIdx) => (
                                     <div
                                       key={aIdx}
-                                      className="bg-white rounded-xl p-3 border border-slate-200/90 shadow-2xs space-y-1.5 text-xs"
+                                      className="bg-card rounded-xl p-3 border border-border space-y-1.5 text-xs"
                                     >
                                       <div className="flex items-start justify-between gap-2">
                                         <div>
-                                          <span className="font-bold text-slate-900 text-xs">
+                                          <span className="font-bold text-foreground text-xs">
                                             Slot {act.slotNumber}: {act.activityNameLabel}
                                           </span>
-                                          <span className="block text-[10px] text-emerald-700 font-semibold">
+                                          <span className="block text-[10px] text-primary font-semibold">
                                             {act.activityType} • {act.village} {act.wadi ? `(${act.wadi})` : ''}
                                           </span>
                                         </div>
-                                        <span className="font-mono text-[10px] font-bold bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded">
+                                        <span className="font-mono text-[10px] font-bold bg-muted text-foreground px-1.5 py-0.5 rounded">
                                           {act.durationMinutes}m
                                         </span>
                                       </div>
 
-                                      <div className="text-[11px] text-slate-500 flex items-center justify-between pt-0.5">
+                                      <div className="text-[11px] text-muted-foreground flex items-center justify-between pt-0.5">
                                         <span>Time: {act.startTime} - {act.endTime}</span>
-                                        <span className="font-semibold text-slate-700">
+                                        <span className="font-semibold text-foreground">
                                           Contacts: {act.participants} (M:{act.maleParticipants} F:{act.femaleParticipants})
                                         </span>
                                       </div>
 
                                       {act.farmerName && act.farmerName !== '—' && (
-                                        <p className="text-[11px] text-slate-600">
-                                          <strong className="text-slate-800">Farmer:</strong> {act.farmerName}
+                                        <p className="text-[11px] text-muted-foreground">
+                                          <strong className="text-foreground">Farmer:</strong> {act.farmerName}
                                         </p>
                                       )}
 
-                                      <div className="text-[11px] text-slate-700 bg-slate-50 p-2 rounded-lg">
+                                      <div className="text-[11px] text-foreground/90 bg-muted/50 p-2 rounded-lg">
                                         <p className="font-medium">
                                           <strong>Obs:</strong> {act.observations}
                                         </p>
                                         {act.issues && act.issues !== '—' && (
-                                          <p className="text-amber-800 mt-1">
+                                          <p className="text-amber-700 dark:text-amber-300 mt-1">
                                             <strong>Issues:</strong> {act.issues}
                                           </p>
                                         )}
                                       </div>
 
-                                      <div className="text-[10px] text-slate-500 space-y-0.5 pt-1">
+                                      <div className="text-[10px] text-muted-foreground space-y-0.5 pt-1">
                                         <p>
-                                          <strong className="text-slate-600">Start Location:</strong> {act.startLocationName}
+                                          <strong className="text-foreground">Start Location:</strong> {act.startLocationName}
                                         </p>
                                         <p>
-                                          <strong className="text-slate-600">End Location:</strong> {act.endLocationName}
+                                          <strong className="text-foreground">End Location:</strong> {act.endLocationName}
                                         </p>
                                       </div>
 
                                       {act.photoUrls && act.photoUrls.length > 0 && (
                                         <div className="pt-1 flex items-center gap-1.5">
-                                          <ImageIcon className="h-3 w-3 text-emerald-600" />
-                                          <span className="text-[10px] font-bold text-emerald-800">
+                                          <ImageIcon className="h-3 w-3 text-primary" />
+                                          <span className="text-[10px] font-bold text-primary">
                                             {act.photoUrls.length} Photo Evidence Attached
                                           </span>
                                         </div>
@@ -966,16 +1018,16 @@ export default function AdminMonthlyReportPage() {
               </Table>
             </div>
 
-            <div className="flex items-center justify-between pt-2">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => handleExportExcel(selectedEmpDetail.summary?.employeeUid)}
                   disabled={exportingExcel}
-                  className="text-xs font-bold border-emerald-600 text-emerald-800 hover:bg-emerald-50"
+                  className="text-xs font-bold border-primary/40 text-primary hover:bg-accent"
                 >
-                  <FileSpreadsheet className="h-3.5 w-3.5 mr-1 text-emerald-600" /> Export This Employee's Excel (.xlsx)
+                  <FileSpreadsheet className="h-3.5 w-3.5 mr-1" /> Export Employee Excel (.xlsx)
                 </Button>
 
                 <Button
@@ -983,9 +1035,9 @@ export default function AdminMonthlyReportPage() {
                   size="sm"
                   onClick={() => handleExportMonthlyPDF(selectedEmpDetail.summary?.employeeUid)}
                   disabled={exportingPDF}
-                  className="text-xs font-bold border-slate-300 text-slate-800 hover:bg-slate-50"
+                  className="text-xs font-bold"
                 >
-                  <Download className="h-3.5 w-3.5 mr-1 text-slate-600" /> Export Monthly PDF
+                  <Download className="h-3.5 w-3.5 mr-1 text-muted-foreground" /> Export Monthly PDF
                 </Button>
               </div>
 

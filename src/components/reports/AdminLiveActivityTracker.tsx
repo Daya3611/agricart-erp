@@ -78,25 +78,20 @@ export function AdminLiveActivityTracker({ onSelectReport }: { onSelectReport?: 
       <CardHeader className="bg-emerald-950/5 dark:bg-emerald-950/20 border-b border-border/60 pb-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="relative flex items-center justify-center">
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-600"></span>
-              </span>
-            </div>
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-600 shrink-0" aria-hidden="true" />
             <div>
               <CardTitle className="text-base font-bold text-foreground flex items-center gap-2">
                 Field Operations: Live Activity Monitor
               </CardTitle>
               <CardDescription className="text-xs">
-                Real-time tracking of staff in the field with start/end GPS locations & human-readable addresses
+                Real-time tracking of staff in the field with start/end GPS locations &amp; human-readable addresses
               </CardDescription>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <Badge variant="outline" className="bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-300 font-bold text-xs py-1 px-2.5">
-              <Radio className="h-3.5 w-3.5 mr-1.5 text-emerald-600 animate-pulse" />
+            <Badge variant="outline" className="bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-300 font-semibold text-xs py-1 px-2.5 tabular-nums">
+              <Radio className="h-3.5 w-3.5 mr-1.5 text-emerald-600" />
               {activeList.length} Active Now
             </Badge>
 
@@ -162,7 +157,7 @@ export function AdminLiveActivityTracker({ onSelectReport }: { onSelectReport?: 
                         </div>
                       </div>
 
-                      <Badge variant="default" className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] animate-pulse">
+                      <Badge variant="default" className="bg-primary text-primary-foreground font-bold text-[10px]">
                         ● IN PROGRESS
                       </Badge>
                     </div>
@@ -265,7 +260,7 @@ export function AdminLiveActivityTracker({ onSelectReport }: { onSelectReport?: 
                           {act.durationMinutes || act.activityDurationMinutes || 0}m
                         </td>
                         <td className="p-2.5 text-center whitespace-nowrap">
-                          <Badge variant="outline" className="text-[10px] text-emerald-800 bg-emerald-50 border-emerald-200">
+                          <Badge variant="default" className="text-[10px]">
                             Completed
                           </Badge>
                         </td>

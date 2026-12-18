@@ -15,12 +15,30 @@ import {
   limit as clientLimit,
 } from 'firebase/firestore';
 
-export async function fetchCollection(collectionName: string, filters: { field: string; op: any; value: any }[] = []) {
+export interface FetchCollectionOptions {
+  limit?: number;
+  orderBy?: {
+    field: string;
+    direction?: 'asc' | 'desc';
+  };
+}
+
+export async function fetchCollection(
+  collectionName: string,
+  filters: { field: string; op: any; value: any }[] = [],
+  options?: FetchCollectionOptions
+) {
   try {
     if (hasValidAdminCredentials) {
       let ref: any = adminDb.collection(collectionName);
       for (const f of filters) {
         ref = ref.where(f.field, f.op, f.value);
+      }
+      if (options?.orderBy) {
+        ref = ref.orderBy(options.orderBy.field, options.orderBy.direction || 'asc');
+      }
+      if (typeof options?.limit === 'number' && options.limit > 0) {
+        ref = ref.limit(options.limit);
       }
       const snap = await ref.get();
       return snap.docs.map((d: any) => ({ id: d.id, ...d.data() }));
@@ -30,6 +48,12 @@ export async function fetchCollection(collectionName: string, filters: { field: 
       const queryConstraints: any[] = [];
       for (const f of filters) {
         queryConstraints.push(clientWhere(f.field, f.op, f.value));
+      }
+      if (options?.orderBy) {
+        queryConstraints.push(clientOrderBy(options.orderBy.field, options.orderBy.direction || 'asc'));
+      }
+      if (typeof options?.limit === 'number' && options.limit > 0) {
+        queryConstraints.push(clientLimit(options.limit));
       }
       const q = clientQuery(colRef, ...queryConstraints);
       const snap = await clientGetDocs(q);

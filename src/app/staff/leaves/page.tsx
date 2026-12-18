@@ -91,7 +91,7 @@ export default function StaffLeavesPage() {
       case 'draft':
       default:
         return (
-          <Badge variant="outline" className="text-slate-600 font-bold text-[10px] sm:text-xs">
+          <Badge variant="outline" className="text-muted-foreground font-semibold text-[10px] sm:text-xs">
             Draft
           </Badge>
         );
@@ -104,76 +104,75 @@ export default function StaffLeavesPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <CalendarOff className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-600 shrink-0" />
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-              My Leaves & Time-Off Requests
+            <CalendarOff className="h-5 w-5 sm:h-6 sm:w-6 text-primary shrink-0" />
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+              My Leaves &amp; Time-Off Requests
             </h1>
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1 leading-relaxed">
+          <p className="text-xs sm:text-sm text-muted-foreground font-medium mt-1 leading-relaxed">
             Apply for leave, track supervisor approvals, and view approved days on your monthly activity report.
           </p>
         </div>
 
         <Button
           onClick={() => setIsAddModalOpen(true)}
-          className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs h-10 min-h-[44px] rounded-full shadow-xs w-full sm:w-auto"
+          className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs h-10 rounded-lg w-full sm:w-auto"
         >
-          
           <span>Request Leave</span>
         </Button>
       </div>
 
       {/* 2. Top Stats Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <div className="bg-white rounded-xl p-3 border border-slate-200/90 shadow-2xs flex items-center justify-between">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 tabular-nums">
+        <div className="bg-card rounded-xl p-3 border border-border flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Total Applied</span>
-            <span className="text-xl sm:text-2xl font-black text-slate-900 leading-tight">{leaves.length}</span>
+            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider block">Total Applied</span>
+            <span className="text-xl sm:text-2xl font-bold text-foreground leading-tight">{leaves.length}</span>
           </div>
-          <div className="h-8 w-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600">
+          <div className="h-8 w-8 rounded-lg bg-muted flex items-center justify-center text-muted-foreground">
             <FileText className="h-4 w-4" />
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-3 border border-slate-200/90 shadow-2xs flex items-center justify-between">
+        <div className="bg-card rounded-xl p-3 border border-border flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-bold text-amber-700 uppercase tracking-wider block">Pending Review</span>
-            <span className="text-xl sm:text-2xl font-black text-amber-900 leading-tight">{pendingLeaves.length}</span>
+            <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300 uppercase tracking-wider block">Pending Review</span>
+            <span className="text-xl sm:text-2xl font-bold text-amber-800 dark:text-amber-200 leading-tight">{pendingLeaves.length}</span>
           </div>
-          <div className="h-8 w-8 rounded-lg bg-amber-50 flex items-center justify-center text-amber-700">
+          <div className="h-8 w-8 rounded-lg bg-amber-50 dark:bg-amber-950/40 flex items-center justify-center text-amber-700 dark:text-amber-300">
             <Clock className="h-4 w-4" />
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-3 border border-slate-200/90 shadow-2xs flex items-center justify-between">
+        <div className="bg-card rounded-xl p-3 border border-border flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider block">Approved Days</span>
-            <span className="text-xl sm:text-2xl font-black text-emerald-900 leading-tight">{totalApprovedDays}</span>
+            <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider block">Approved Days</span>
+            <span className="text-xl sm:text-2xl font-bold text-emerald-800 dark:text-emerald-200 leading-tight">{totalApprovedDays}</span>
           </div>
-          <div className="h-8 w-8 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-700">
+          <div className="h-8 w-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center text-emerald-700 dark:text-emerald-300">
             <CheckCircle2 className="h-4 w-4" />
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-3 border border-slate-200/90 shadow-2xs flex items-center justify-between">
+        <div className="bg-card rounded-xl p-3 border border-border flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-bold text-purple-700 uppercase tracking-wider block">Monthly Sync</span>
-            <span className="text-xs sm:text-sm font-extrabold text-purple-900 leading-tight block mt-1">Auto-Marked</span>
+            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider block">Monthly Sync</span>
+            <span className="text-xs sm:text-sm font-bold text-primary leading-tight block mt-1">Auto-Marked</span>
           </div>
-          <div className="h-8 w-8 rounded-lg bg-purple-50 flex items-center justify-center text-purple-700">
+          <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
             <CalendarOff className="h-4 w-4" />
           </div>
         </div>
       </div>
 
       {/* 3. Filter Panel */}
-      <Card className="border border-slate-200/90 shadow-2xs">
+      <Card>
         <CardContent className="p-3.5 sm:p-4 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Filter className="h-4 w-4 text-slate-500" />
-              <span className="text-xs sm:text-sm font-bold text-slate-900">Filter Leaves</span>
-              <span className="text-[11px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">
+              <Filter className="h-4 w-4 text-muted-foreground" />
+              <span className="text-xs sm:text-sm font-bold text-foreground">Filter Leaves</span>
+              <span className="text-[11px] font-semibold bg-muted text-muted-foreground px-2 py-0.5 rounded-md tabular-nums">
                 {filteredLeaves.length} of {leaves.length}
               </span>
             </div>
@@ -182,7 +181,7 @@ export default function StaffLeavesPage() {
               <button
                 type="button"
                 onClick={() => setStatusFilter('all')}
-                className="text-xs font-bold text-emerald-700 hover:text-emerald-800 transition-colors flex items-center gap-1"
+                className="text-xs font-semibold text-primary hover:opacity-80 transition-colors flex items-center gap-1 cursor-pointer"
               >
                 <RotateCcw className="h-3 w-3" />
                 <span>Reset</span>
@@ -192,14 +191,14 @@ export default function StaffLeavesPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
-              <label htmlFor="leave-status" className="block text-[11px] font-bold text-slate-600 mb-1">
+              <label htmlFor="leave-status" className="block text-[11px] font-semibold text-muted-foreground mb-1">
                 Approval Status
               </label>
               <select
                 id="leave-status"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                className="w-full h-9 rounded-lg border border-input bg-background px-3 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <option value="all">All Applications</option>
                 <option value="pending">Pending Approval</option>
@@ -210,13 +209,13 @@ export default function StaffLeavesPage() {
           </div>
 
           {statusFilter !== 'all' && (
-            <div className="flex items-center gap-1.5 pt-1 border-t border-slate-100">
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">
+            <div className="flex items-center gap-1.5 pt-1 border-t border-border">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-muted text-foreground px-2.5 py-0.5 rounded-md">
                 Status: <span className="capitalize font-bold">{statusFilter}</span>
                 <button
                   type="button"
                   onClick={() => setStatusFilter('all')}
-                  className="text-slate-400 hover:text-slate-700 ml-0.5"
+                  className="text-muted-foreground hover:text-foreground ml-0.5"
                   aria-label="Remove filter"
                 >
                   <X className="h-3 w-3" />
@@ -230,34 +229,34 @@ export default function StaffLeavesPage() {
       {/* 4. Applications History */}
       <div>
         <div className="flex items-center justify-between mb-3 px-1">
-          <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">
             Leave Applications History
           </h2>
-          <span className="text-xs text-slate-500 font-medium">
+          <span className="text-xs text-muted-foreground font-medium tabular-nums">
             {filteredLeaves.length} {filteredLeaves.length === 1 ? 'Record' : 'Records'}
           </span>
         </div>
 
         {loading ? (
-          <div className="bg-white p-8 text-center rounded-2xl border border-slate-200/90 shadow-2xs space-y-2">
-            <Clock className="h-6 w-6 text-emerald-600 animate-spin mx-auto" />
-            <p className="text-xs text-slate-500 font-medium">Loading leave applications...</p>
+          <div className="bg-card p-8 text-center rounded-xl border border-border space-y-2">
+            <Clock className="h-6 w-6 text-primary animate-spin mx-auto" />
+            <p className="text-xs text-muted-foreground font-medium">Loading leave applications...</p>
           </div>
         ) : filteredLeaves.length === 0 ? (
-          <div className="bg-white p-8 text-center rounded-2xl border border-slate-200/90 shadow-2xs space-y-2">
-            <CalendarOff className="h-8 w-8 text-slate-300 mx-auto" />
-            <h3 className="text-sm font-bold text-slate-800">No Leave Applications Found</h3>
-            <p className="text-xs text-slate-500 max-w-sm mx-auto">
+          <div className="bg-card p-8 text-center rounded-xl border border-border space-y-2">
+            <CalendarOff className="h-8 w-8 text-muted-foreground/50 mx-auto" />
+            <h3 className="text-sm font-bold text-foreground">No Leave Applications Found</h3>
+            <p className="text-xs text-muted-foreground max-w-sm mx-auto">
               {statusFilter !== 'all'
                 ? 'No leave requests match your selected status filter.'
                 : 'You have not submitted any leave applications yet.'}
             </p>
             {statusFilter !== 'all' ? (
-              <Button size="sm" variant="outline" onClick={() => setStatusFilter('all')} className="mt-2 text-xs font-bold">
+              <Button size="sm" variant="outline" onClick={() => setStatusFilter('all')} className="mt-2 text-xs font-semibold">
                 Clear Filter
               </Button>
             ) : (
-              <Button size="sm" onClick={() => setIsAddModalOpen(true)} className="mt-2 text-xs font-bold bg-emerald-700 text-white">
+              <Button size="sm" onClick={() => setIsAddModalOpen(true)} className="mt-2 text-xs font-semibold bg-primary text-primary-foreground">
                 Request Leave
               </Button>
             )}
@@ -265,8 +264,8 @@ export default function StaffLeavesPage() {
         ) : (
           <div className="space-y-4">
             {/* Desktop Table View (>= 768px) */}
-            <div className="hidden md:block bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
-              <Table>
+            <div className="hidden md:block bg-card rounded-xl border border-border overflow-hidden">
+              <Table className="tabular-nums">
                 <TableHeader>
                   <TableRow>
                     <TableHead>Leave Type</TableHead>
@@ -282,22 +281,22 @@ export default function StaffLeavesPage() {
                   {filteredLeaves.map((l) => (
                     <TableRow key={l.id}>
                       <TableCell>
-                        <Badge variant="purple" className="capitalize text-[10px]">
+                        <Badge variant="secondary" className="capitalize text-[10px]">
                           {l.leaveType.replace('_', ' ')}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-xs font-semibold text-slate-800 whitespace-nowrap">
+                      <TableCell className="text-xs font-semibold text-foreground whitespace-nowrap">
                         {formatReadableDate(l.startDate)} {l.startDate !== l.endDate ? `to ${formatReadableDate(l.endDate)}` : ''}
                       </TableCell>
-                      <TableCell className="text-xs font-bold text-emerald-800">
+                      <TableCell className="text-xs font-bold text-primary">
                         {l.daysCount} {l.daysCount === 1 ? 'day' : 'days'}
                         {l.isHalfDay && ' (Half)'}
                       </TableCell>
-                      <TableCell className="text-xs text-slate-700 max-w-xs truncate">
+                      <TableCell className="text-xs text-muted-foreground max-w-xs truncate">
                         {l.reason}
                       </TableCell>
                       <TableCell>{getStatusBadge(l.approvalStatus)}</TableCell>
-                      <TableCell className="text-xs text-slate-600">
+                      <TableCell className="text-xs text-muted-foreground">
                         {l.approvedByName ? `Approved by ${l.approvedByName}` : l.rejectedByName ? `Rejected by ${l.rejectedByName}` : 'Awaiting Review'}
                       </TableCell>
                       <TableCell className="text-right">
@@ -305,7 +304,7 @@ export default function StaffLeavesPage() {
                           size="sm"
                           variant="outline"
                           onClick={() => setViewingLeave(l)}
-                          className="text-xs font-bold rounded-lg h-9"
+                          className="text-xs font-semibold rounded-lg h-8"
                         >
                           <Eye className="h-3.5 w-3.5 mr-1" /> View Details
                         </Button>
@@ -317,26 +316,26 @@ export default function StaffLeavesPage() {
             </div>
 
             {/* Mobile Cards List (< 768px) */}
-            <div className="md:hidden space-y-3">
+            <div className="md:hidden space-y-3 tabular-nums">
               {filteredLeaves.map((l) => (
                 <article
                   key={l.id}
-                  className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs space-y-3"
+                  className="bg-card rounded-xl border border-border p-4 space-y-3"
                 >
                   {/* Top Row: Leave Type, Dates & Status Badge */}
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
-                        <h3 className="font-bold text-sm text-slate-900 capitalize">
+                        <h3 className="font-bold text-sm text-foreground capitalize">
                           {l.leaveType.replace('_', ' ')} Leave
                         </h3>
                         {l.isHalfDay && (
-                          <Badge variant="outline" className="text-[9px] uppercase font-bold text-purple-700 bg-purple-50 border-purple-200">
+                          <Badge variant="secondary" className="text-[9px] uppercase font-bold">
                             Half Day
                           </Badge>
                         )}
                       </div>
-                      <p className="text-xs text-slate-500 font-medium mt-0.5">
+                      <p className="text-xs text-muted-foreground font-medium mt-0.5">
                         {formatReadableDate(l.startDate)}
                         {l.startDate !== l.endDate ? ` — ${formatReadableDate(l.endDate)}` : ''}
                       </p>
@@ -346,13 +345,13 @@ export default function StaffLeavesPage() {
 
                   {/* Duration & Details */}
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
-                      <Clock className="h-3.5 w-3.5 text-slate-500" />
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-muted text-foreground">
+                      <Clock className="h-3.5 w-3.5 text-muted-foreground" />
                       <span>{l.daysCount} {l.daysCount === 1 ? 'day absence' : 'days absence'}</span>
                     </span>
 
                     {l.halfDayType && (
-                      <span className="text-[11px] text-purple-800 font-medium">
+                      <span className="text-[11px] text-primary font-medium">
                         ({l.halfDayType === 'first_half' ? 'First Half: 09:00 - 13:30' : 'Second Half: 13:30 - 18:00'})
                       </span>
                     )}
@@ -360,28 +359,28 @@ export default function StaffLeavesPage() {
 
                   {/* Reason Callout */}
                   {l.reason && (
-                    <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-100 text-xs text-slate-700 leading-relaxed italic">
-                      "{l.reason}"
+                    <div className="p-2.5 bg-muted/40 rounded-lg border border-border text-xs text-muted-foreground leading-relaxed italic">
+                      &ldquo;{l.reason}&rdquo;
                     </div>
                   )}
 
                   {/* Review Note Callout */}
                   {l.approvalStatus === 'approved' && l.approvedByName && (
-                    <div className="p-2.5 bg-emerald-50/70 rounded-xl border border-emerald-100 text-xs text-emerald-900 flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <div className="p-2.5 bg-emerald-50/70 dark:bg-emerald-950/30 rounded-lg border border-emerald-200 dark:border-emerald-900/60 text-xs text-emerald-900 dark:text-emerald-200 flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                       <div>
                         <span className="font-bold block">Approved by {l.approvedByName}</span>
-                        <span className="text-[11px] text-slate-600">Absence will be marked on your official monthly record.</span>
+                        <span className="text-[11px] opacity-80">Absence will be marked on your official monthly record.</span>
                       </div>
                     </div>
                   )}
 
                   {l.approvalStatus === 'rejected' && (
-                    <div className="p-2.5 bg-red-50 rounded-xl border border-red-200 text-xs text-red-900 flex items-start gap-2">
-                      <XCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
+                    <div className="p-2.5 bg-destructive/10 rounded-lg border border-destructive/20 text-xs text-destructive flex items-start gap-2">
+                      <XCircle className="h-4 w-4 shrink-0 mt-0.5" />
                       <div>
                         <span className="font-bold block">Rejected{l.rejectedByName ? ` by ${l.rejectedByName}` : ''}</span>
-                        <span className="text-[11px] text-red-800 italic">{l.rejectionReason || 'No reason provided.'}</span>
+                        <span className="text-[11px] italic opacity-90">{l.rejectionReason || 'No reason provided.'}</span>
                       </div>
                     </div>
                   )}
@@ -393,7 +392,7 @@ export default function StaffLeavesPage() {
                       size="sm"
                       variant="ghost"
                       onClick={() => setViewingLeave(l)}
-                      className="text-xs font-bold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 px-2"
+                      className="text-xs font-semibold text-foreground hover:text-primary hover:bg-accent px-2"
                     >
                       <span>View Leave Details</span>
                       <ArrowRight className="h-3.5 w-3.5 ml-1" />

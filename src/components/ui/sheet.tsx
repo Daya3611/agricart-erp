@@ -154,12 +154,12 @@ export function SheetContent({
   };
 
   const sideClasses = {
-    top: 'w-full max-w-lg rounded-2xl sm:rounded-3xl animate-in slide-in-from-top duration-200 border border-slate-200/90 shadow-2xl',
+    top: 'w-full max-w-lg rounded-xl animate-in slide-in-from-top duration-200 border border-border shadow-xl',
     bottom:
-      'w-full max-w-lg max-h-[85vh] rounded-2xl sm:rounded-3xl animate-in slide-in-from-bottom duration-200 border border-slate-200/90 shadow-2xl',
-    left: 'h-full max-h-[92vh] w-80 max-w-[85vw] rounded-2xl sm:rounded-3xl animate-in slide-in-from-left duration-200 border border-slate-200/90 shadow-2xl',
+      'w-full max-w-lg max-h-[85vh] rounded-t-2xl sm:rounded-xl animate-in slide-in-from-bottom duration-200 border border-border shadow-xl',
+    left: 'h-full max-h-[96vh] w-80 max-w-[85vw] rounded-xl animate-in slide-in-from-left duration-200 border border-border shadow-xl',
     right:
-      'h-full max-h-[92vh] w-80 max-w-[85vw] rounded-2xl sm:rounded-3xl animate-in slide-in-from-right duration-200 border border-slate-200/90 shadow-2xl',
+      'h-full max-h-[96vh] w-80 max-w-[85vw] rounded-xl animate-in slide-in-from-right duration-200 border border-border shadow-xl',
   };
 
   return (
@@ -171,7 +171,7 @@ export function SheetContent({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200 pointer-events-auto cursor-pointer"
+        className="fixed inset-0 bg-black/50 transition-opacity animate-in fade-in duration-150 pointer-events-auto cursor-pointer"
         onClick={() => setOpen(false)}
         onTouchEnd={(e) => {
           e.preventDefault();
@@ -191,16 +191,6 @@ export function SheetContent({
         )}
         {...props}
       >
-        {/* Top-right accessible close button */}
-        {/* <button
-          type="button"
-          onClick={() => setOpen(false)}
-          className="absolute right-3.5 top-3.5 z-20 h-8 w-8 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 active:bg-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-          aria-label="Close"
-        >
-          <X className="h-4 w-4" />
-        </button> */}
-
         {showGrabHandle && (
           <button
             type="button"
@@ -208,7 +198,7 @@ export function SheetContent({
             className="w-full flex justify-center pt-3 pb-1 shrink-0 cursor-pointer group focus-visible:outline-none"
             aria-label="Close drawer"
           >
-            <div className="w-10 h-1.5 rounded-full bg-slate-300 group-hover:bg-slate-400 transition-colors" />
+            <div className="w-10 h-1.5 rounded-full bg-muted-foreground/30 group-hover:bg-muted-foreground/50 transition-colors" />
           </button>
         )}
         <div className="relative flex-1 overflow-y-auto px-4 sm:px-6 py-2 pb-4">
@@ -222,7 +212,7 @@ export function SheetContent({
 export function SheetHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('flex items-center justify-between pb-3 mb-2 border-b border-slate-100', className)}
+      className={cn('flex items-center justify-between pb-3 mb-2 border-b border-border', className)}
       {...props}
     />
   );
@@ -231,7 +221,7 @@ export function SheetHeader({ className, ...props }: React.HTMLAttributes<HTMLDi
 export function SheetTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h2
-      className={cn('text-base font-bold text-slate-900 leading-tight', className)}
+      className={cn('text-base font-bold text-foreground leading-tight', className)}
       {...props}
     />
   );
@@ -240,7 +230,7 @@ export function SheetTitle({ className, ...props }: React.HTMLAttributes<HTMLHea
 export function SheetDescription({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className={cn('text-xs text-slate-500 mt-0.5', className)}
+      className={cn('text-xs text-muted-foreground mt-0.5', className)}
       {...props}
     />
   );
@@ -249,7 +239,7 @@ export function SheetDescription({ className, ...props }: React.HTMLAttributes<H
 export function SheetFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('flex items-center justify-end gap-2 pt-3 border-t border-slate-100 mt-3', className)}
+      className={cn('flex items-center justify-end gap-2 pt-3 border-t border-border mt-3', className)}
       {...props}
     />
   );

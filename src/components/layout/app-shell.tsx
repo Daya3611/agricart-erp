@@ -1,14 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { usePathname } from 'next/navigation';
-import { X } from 'lucide-react';
-import { UserProfile, UserRole } from '@/types';
+import { UserProfile } from '@/types';
 import { AppSidebar } from './app-sidebar';
 import { AppHeader } from './app-header';
-import { SidebarBrand } from './sidebar-brand';
-import { SidebarNavigation } from './sidebar-navigation';
-import { SidebarFooter } from './sidebar-footer';
 import { MobileBottomNav } from './mobile-bottom-nav';
 import { cn } from '@/lib/utils/cn';
 
@@ -27,14 +22,10 @@ export function AppShell({
   subtitle,
   maxWidth = 'max-w-7xl',
 }: AppShellProps) {
-  const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isClient, setIsClient] = useState(false);
 
   // Initialize and persist collapsed state from localStorage
   useEffect(() => {
-    setIsClient(true);
     try {
       const saved = localStorage.getItem('agricart_sidebar_collapsed');
       if (saved !== null) {
@@ -56,73 +47,35 @@ export function AppShell({
     });
   };
 
-  // Close mobile drawer on route change
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
-
   return (
     <div className="min-h-screen bg-background flex flex-col text-foreground antialiased selection:bg-primary-light selection:text-primary-dark">
-      {/* 1. Desktop Persistent Floating Dock (>= 1024px) */}
+      {/* 1. Desktop Persistent Expandable/Collapsible Sidebar (>= 1024px) */}
       <AppSidebar
         user={user}
         collapsed={collapsed}
         className="hidden lg:flex"
       />
 
-      {/* 2. Mobile Drawer (< 1024px) */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 flex">
-          {/* Backdrop */}
-          <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-hidden="true"
-          />
-
-          {/* Drawer content */}
-          <div className="relative w-72 max-w-[85vw] bg-card h-full shadow-2xl flex flex-col justify-between z-10 animate-in slide-in-from-left duration-200">
-            <div className="flex items-center justify-between border-b border-border pr-2">
-              <SidebarBrand collapsed={false} role={user.role} />
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                aria-label="Close menu"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <div className="flex-1 overflow-y-auto">
-              <SidebarNavigation
-                role={user.role}
-                collapsed={false}
-                onNavigate={() => setMobileMenuOpen(false)}
-              />
-            </div>
-
-            <SidebarFooter user={user} collapsed={false} />
-          </div>
-        </div>
-      )}
-
-      {/* 3. Main Workspace Container with synchronized margin */}
-      <div className="flex-1 flex flex-col min-w-0 lg:pl-[84px] xl:pl-[96px]">
-        {/* Compact Top Header */}
+      {/* 2. Main Workspace Container synchronized with sidebar width */}
+      <div
+        className={cn(
+          'flex-1 flex flex-col min-w-0 transition-[padding] duration-200',
+          collapsed ? 'lg:pl-[72px]' : 'lg:pl-64'
+        )}
+      >
+        {/* Compact Responsive Header */}
         <AppHeader
           user={user}
           collapsed={collapsed}
           onToggleCollapse={handleToggleCollapse}
-          onOpenMobileMenu={() => setMobileMenuOpen(true)}
           title={title}
           subtitle={subtitle}
         />
 
-        {/* Main Content Area - padded to avoid bottom navigation overlap */}
+        {/* Main Content Area - padded to avoid mobile bottom navigation overlap */}
         <main
-          className="flex-1 px-4 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24 lg:pb-8"
-          style={{ paddingBottom: 'calc(5.5rem + env(safe-area-inset-bottom, 0px))' }}
+          className="flex-1 px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24 lg:pb-8"
+          style={{ paddingBottom: 'calc(5.25rem + env(safe-area-inset-bottom, 0px))' }}
         >
           <div className={cn('mx-auto w-full space-y-5 sm:space-y-6', maxWidth)}>
             {children}
@@ -130,7 +83,7 @@ export function AppShell({
         </main>
       </div>
 
-      {/* 4. Role-based Mobile Bottom Navigation (< 1024px) */}
+      {/* 3. Role-based Mobile Bottom Navigation (< 1024px) */}
       <MobileBottomNav user={user} />
     </div>
   );

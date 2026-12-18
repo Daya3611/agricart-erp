@@ -146,11 +146,7 @@ export async function requireMobileAuth(
   allowedRoles?: UserRole[]
 ): Promise<MobileAuthResult> {
   const url = new URL(req.url);
-  const host = req.headers.get('host') || '';
-  const isLocalDev =
-    process.env.NODE_ENV !== 'production' ||
-    host.includes('localhost') ||
-    host.includes('127.0.0.1');
+  const isLocalDev = process.env.NODE_ENV !== 'production';
 
   // 1. Check Authorization Bearer header
   const authHeader = req.headers.get('authorization') || req.headers.get('Authorization');
@@ -276,13 +272,17 @@ export async function requireMobileAuth(
     }
   } else {
     // Non-JWT or development mode plain UID / email token
-    const payload = decodeJwtPayload(token);
-    if (payload) {
-      uid = payload.user_id || payload.sub || null;
-      email = payload.email || null;
-    } else if (isLocalDev || token.length < 128) {
-      if (token.includes('@')) email = token;
-      else uid = token;
+    if (isLocalDev) {
+      const payload = decodeJwtPayload(token);
+      if (payload) {
+        uid = payload.user_id || payload.sub || null;
+        email = payload.email || null;
+      } else if (token.length < 128) {
+        if (token.includes('@')) email = token;
+        else uid = token;
+      }
+    } else {
+      throw new Error('UNAUTHORIZED: Valid signed Firebase ID token required.');
     }
   }
 

@@ -114,12 +114,12 @@ export function ReportDetailsDialog({
     >
       <div className="space-y-4 max-h-[72vh] overflow-y-auto text-xs pr-1">
         {/* Header Status Strip */}
-        <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200/90 flex flex-wrap items-center justify-between gap-2.5">
+        <div className="p-3.5 bg-muted/40 rounded-xl border border-border flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2">
-            <span className="text-slate-500 font-semibold">Status:</span>
+            <span className="text-muted-foreground font-semibold">Status:</span>
             {getStatusBadge(report.status)}
             {report.revisionNumber > 1 && (
-              <Badge variant="purple" className="text-[10px] font-bold">
+              <Badge variant="secondary" className="text-[10px] font-bold">
                 Revision #{report.revisionNumber}
               </Badge>
             )}
@@ -130,7 +130,7 @@ export function ReportDetailsDialog({
             )}
           </div>
 
-          <div className="text-[11px] text-slate-500 font-medium">
+          <div className="text-[11px] text-muted-foreground font-medium">
             {report.submittedAt ? (
               <span>Submitted: {formatReadableDateTime(report.submittedAt)}</span>
             ) : (
@@ -141,23 +141,23 @@ export function ReportDetailsDialog({
 
         {/* Supervisor Feedback or Edit Request Banner */}
         {(report.editRequest?.reason || report.reviewComments) && (
-          <div className="p-3.5 bg-amber-50 rounded-2xl border border-amber-200 space-y-1.5">
+          <div className="p-3.5 bg-amber-50/70 dark:bg-amber-950/30 rounded-xl border border-amber-200 dark:border-amber-900/60 space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-amber-950 block">
+              <span className="font-bold text-amber-950 dark:text-amber-200 block">
                 {report.status === 'edit_requested' || report.status === 'correction_requested'
                   ? 'Revision Instructions from Supervisor:'
                   : 'Supervisor Review Feedback:'}
               </span>
-              <span className="text-[10px] text-amber-800 font-medium">
+              <span className="text-[10px] text-amber-800 dark:text-amber-300 font-medium">
                 {report.reviewerName || report.editRequest?.requesterName || 'Reviewer'}
               </span>
             </div>
-            <p className="text-slate-800 italic leading-relaxed">
-              "{report.editRequest?.reason || report.reviewComments}"
+            <p className="text-foreground italic leading-relaxed">
+              &ldquo;{report.editRequest?.reason || report.reviewComments}&rdquo;
             </p>
             {report.editRequest?.instructions && (
-              <div className="p-2 bg-white/80 rounded-xl border border-amber-200/80 text-[11px] text-amber-950 font-medium mt-1">
-                <span className="font-bold block text-amber-900 mb-0.5">Instructions:</span>
+              <div className="p-2 bg-card rounded-lg border border-amber-200/80 dark:border-amber-900/60 text-[11px] text-foreground font-medium mt-1">
+                <span className="font-bold block text-amber-900 dark:text-amber-300 mb-0.5">Instructions:</span>
                 {report.editRequest.instructions}
               </div>
             )}
@@ -169,33 +169,33 @@ export function ReportDetailsDialog({
         ) : (
           <>
             {/* Schedule & Operational Metrics */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 tabular-nums">
+              <div className="p-3 bg-card rounded-xl border border-border">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">
                   Work Location
                 </span>
-                <div className="flex items-center gap-1.5 text-slate-900 font-bold truncate">
-                  <MapPin className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                <div className="flex items-center gap-1.5 text-foreground font-bold truncate">
+                  <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
                   <span className="truncate">{report.workLocation || 'Field Operations'}</span>
                 </div>
               </div>
 
-              <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+              <div className="p-3 bg-card rounded-xl border border-border">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">
                   Shift Timing
                 </span>
-                <div className="flex items-center gap-1.5 text-slate-900 font-bold">
-                  <Clock className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                <div className="flex items-center gap-1.5 text-foreground font-bold">
+                  <Clock className="h-3.5 w-3.5 text-primary shrink-0" />
                   <span>{report.workStartTime || '09:00'} — {report.workEndTime || '18:00'}</span>
                 </div>
               </div>
 
-              <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+              <div className="p-3 bg-card rounded-xl border border-border">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">
                   Engagement Counts
                 </span>
-                <div className="flex items-center gap-1.5 text-emerald-800 font-bold">
-                  <Users className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                <div className="flex items-center gap-1.5 text-primary font-bold">
+                  <Users className="h-3.5 w-3.5 shrink-0" />
                   <span>{report.farmersVisited || 0} Farmers | {report.meetingsConducted || 0} Mtgs</span>
                 </div>
               </div>
@@ -203,20 +203,20 @@ export function ReportDetailsDialog({
 
             {/* Activities Performed */}
             <div>
-              <span className="text-[11px] font-bold text-slate-800 uppercase tracking-wider block mb-1">
+              <span className="text-[11px] font-bold text-foreground uppercase tracking-wider block mb-1">
                 Activities Performed
               </span>
-              <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80 text-slate-800 whitespace-pre-wrap leading-relaxed">
+              <div className="p-3.5 bg-muted/40 rounded-xl border border-border text-foreground whitespace-pre-wrap leading-relaxed">
                 {report.activities || 'No activities specified.'}
               </div>
             </div>
 
             {/* Tasks Completed */}
             <div>
-              <span className="text-[11px] font-bold text-slate-800 uppercase tracking-wider block mb-1">
+              <span className="text-[11px] font-bold text-foreground uppercase tracking-wider block mb-1">
                 Tasks Completed
               </span>
-              <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80 text-slate-800 whitespace-pre-wrap leading-relaxed">
+              <div className="p-3.5 bg-muted/40 rounded-xl border border-border text-foreground whitespace-pre-wrap leading-relaxed">
                 {report.completedTasks || 'No completed tasks specified.'}
               </div>
             </div>
@@ -225,19 +225,19 @@ export function ReportDetailsDialog({
             {(report.achievements || report.challenges) && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {report.achievements && (
-                  <div className="p-3 bg-emerald-50/50 rounded-xl border border-emerald-100">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-900 block mb-1">
+                  <div className="p-3 bg-emerald-50/50 dark:bg-emerald-950/30 rounded-xl border border-emerald-200 dark:border-emerald-900/60">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-900 dark:text-emerald-300 block mb-1">
                       Key Achievements
                     </span>
-                    <p className="text-slate-800 leading-relaxed">{report.achievements}</p>
+                    <p className="text-foreground leading-relaxed">{report.achievements}</p>
                   </div>
                 )}
                 {report.challenges && (
-                  <div className="p-3 bg-amber-50/50 rounded-xl border border-amber-200/70">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-900 block mb-1">
+                  <div className="p-3 bg-amber-50/50 dark:bg-amber-950/30 rounded-xl border border-amber-200 dark:border-amber-900/60">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300 block mb-1">
                       Challenges Encountered
                     </span>
-                    <p className="text-slate-800 leading-relaxed">{report.challenges}</p>
+                    <p className="text-foreground leading-relaxed">{report.challenges}</p>
                   </div>
                 )}
               </div>
@@ -247,19 +247,19 @@ export function ReportDetailsDialog({
             {(report.pendingWork || report.nextDayPlan) && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {report.pendingWork && (
-                  <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                  <div className="p-3 bg-muted/40 rounded-xl border border-border">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">
                       Pending Work
                     </span>
-                    <p className="text-slate-800 leading-relaxed">{report.pendingWork}</p>
+                    <p className="text-foreground leading-relaxed">{report.pendingWork}</p>
                   </div>
                 )}
                 {report.nextDayPlan && (
-                  <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                  <div className="p-3 bg-muted/40 rounded-xl border border-border">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">
                       Plan for Next Working Day
                     </span>
-                    <p className="text-slate-800 leading-relaxed">{report.nextDayPlan}</p>
+                    <p className="text-foreground leading-relaxed">{report.nextDayPlan}</p>
                   </div>
                 )}
               </div>
@@ -268,10 +268,10 @@ export function ReportDetailsDialog({
             {/* Remarks */}
             {report.remarks && (
               <div>
-                <span className="text-[11px] font-bold text-slate-800 uppercase tracking-wider block mb-1">
+                <span className="text-[11px] font-bold text-foreground uppercase tracking-wider block mb-1">
                   General Remarks
                 </span>
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-slate-700">
+                <div className="p-3 bg-muted/40 rounded-xl border border-border text-muted-foreground">
                   {report.remarks}
                 </div>
               </div>
@@ -280,20 +280,20 @@ export function ReportDetailsDialog({
             {/* Attachments Section */}
             {report.attachments && report.attachments.length > 0 && (
               <div className="space-y-2">
-                <span className="text-[11px] font-bold text-slate-800 uppercase tracking-wider block">
+                <span className="text-[11px] font-bold text-foreground uppercase tracking-wider block">
                   Uploaded Evidence Attachments ({report.attachments.length})
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {report.attachments.map((att: ReportAttachment) => (
                     <div
                       key={att.id}
-                      className="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs flex items-center justify-between gap-2"
+                      className="p-3 bg-card rounded-xl border border-border flex items-center justify-between gap-2"
                     >
                       <div className="min-w-0 flex-1">
-                        <span className="font-bold text-slate-900 block truncate">{att.originalFilename}</span>
+                        <span className="font-bold text-foreground block truncate">{att.originalFilename}</span>
                         {att.caption && (
-                          <span className="text-[10px] text-emerald-800 italic block truncate">
-                            "{att.caption}"
+                          <span className="text-[10px] text-primary italic block truncate">
+                            &ldquo;{att.caption}&rdquo;
                           </span>
                         )}
                       </div>
@@ -302,7 +302,7 @@ export function ReportDetailsDialog({
                           href={att.downloadUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 hover:text-emerald-800 hover:underline shrink-0"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-primary hover:underline shrink-0"
                         >
                           <span>View</span>
                           <ExternalLink className="h-3 w-3" />
@@ -317,11 +317,11 @@ export function ReportDetailsDialog({
         )}
 
         {/* Footer Actions */}
-        <div className="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        <div className="pt-3 border-t border-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
           {showHistoryLink ? (
             <Link
               href="/staff/report-history"
-              className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-800"
+              className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:opacity-80"
             >
               <History className="h-3.5 w-3.5" />
               <span>Go to Full Report History</span>
@@ -334,7 +334,7 @@ export function ReportDetailsDialog({
             type="button"
             variant="outline"
             onClick={() => onOpenChange(false)}
-            className="font-bold text-xs rounded-xl h-9"
+            className="font-semibold text-xs rounded-lg h-9"
           >
             Close
           </Button>

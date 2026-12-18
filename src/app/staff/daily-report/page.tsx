@@ -1391,15 +1391,15 @@ function FieldActivityReportingContent() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2.5 shrink-0 self-end sm:self-center">
+                    <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-end sm:self-center">
                       <Button
                         type="button"
                         variant={continuationAnswer === false ? 'default' : 'outline'}
                         size="sm"
                         onClick={() => handleContinuation(slotNum, false)}
-                        className={`text-xs font-bold px-4 h-9 rounded-xl transition-all shadow-xs ${
+                        className={`text-xs font-semibold px-4 h-9 rounded-lg transition-colors ${
                           continuationAnswer === false
-                            ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
+                            ? 'bg-foreground text-background hover:bg-foreground/90'
                             : 'bg-card border-border hover:bg-muted text-foreground'
                         }`}
                       >
@@ -1411,7 +1411,7 @@ function FieldActivityReportingContent() {
                         size="sm"
                         disabled={!isDayStarted}
                         onClick={() => handleContinuation(slotNum, true)}
-                        className="text-xs font-bold px-4 h-9 rounded-xl bg-[#228B4E] hover:bg-[#1a703e] text-white shadow-xs transition-all active:scale-[0.98]"
+                        className="text-xs font-semibold px-4 h-9 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground transition-colors"
                       >
                         <PlusCircle className="h-3.5 w-3.5 mr-1" />
                         Yes, Add Slot {slotNum + 1}

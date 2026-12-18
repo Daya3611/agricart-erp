@@ -220,44 +220,44 @@ export default function AdminSettingsPage() {
     <div className="space-y-6 max-w-5xl">
       {/* Header */}
       <div>
-        <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-          <Settings className="h-6 w-6 text-emerald-600" /> Centralized Reporting & ERP Configuration
+        <h1 className="text-xl font-bold text-foreground flex items-center gap-2 tracking-tight">
+          <Settings className="h-5 w-5 text-primary shrink-0" /> Centralized Reporting & ERP Configuration
         </h1>
-        <p className="text-xs text-slate-500 font-medium mt-0.5">
+        <p className="text-xs text-muted-foreground font-medium mt-0.5">
           Manage system-wide reporting policies, Excel/PDF format settings, GPS privacy controls, and holiday calendars.
         </p>
       </div>
 
       {!isSuperAdmin && (
-        <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-xs font-bold text-amber-900 flex items-center gap-2">
-          <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0" />
+        <div className="p-3.5 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 rounded-xl text-xs font-semibold text-amber-900 dark:text-amber-300 flex items-center gap-2">
+          <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>Note: System configuration editing is restricted to Super Administrators. You are in read-only mode.</span>
         </div>
       )}
 
       {error && (
-        <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl text-xs font-bold text-rose-900 flex items-center gap-2">
-          <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0" />
+        <div className="p-3.5 bg-destructive/10 border border-destructive/20 rounded-xl text-xs font-semibold text-destructive flex items-center gap-2">
+          <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {saved && (
-        <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-bold text-emerald-900 flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-          <span>Centralized reporting configuration successfully updated and saved to Firestore!</span>
+        <div className="p-3.5 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 rounded-xl text-xs font-semibold text-emerald-900 dark:text-emerald-300 flex items-center gap-2">
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
+          <span>Centralized reporting configuration successfully updated and saved.</span>
         </div>
       )}
 
       {/* Tabs */}
-      <div className="flex items-center gap-1 border-b border-slate-200 pb-px overflow-x-auto">
+      <div className="flex items-center gap-1 border-b border-border pb-px overflow-x-auto no-scrollbar">
         <button
           type="button"
           onClick={() => setActiveTab('general')}
-          className={`px-3.5 py-2 text-xs font-bold rounded-t-lg transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap ${
+          className={`px-3.5 py-2 text-xs font-semibold rounded-t-lg transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === 'general'
-              ? 'border-emerald-600 text-emerald-700 bg-emerald-50/50'
-              : 'border-transparent text-slate-600 hover:text-slate-900'
+              ? 'border-primary text-primary bg-primary/5'
+              : 'border-transparent text-muted-foreground hover:text-foreground'
           }`}
         >
           <Sprout className="h-3.5 w-3.5" /> Organization & Branding
@@ -266,10 +266,10 @@ export default function AdminSettingsPage() {
         <button
           type="button"
           onClick={() => setActiveTab('reporting')}
-          className={`px-3.5 py-2 text-xs font-bold rounded-t-lg transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap ${
+          className={`px-3.5 py-2 text-xs font-semibold rounded-t-lg transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === 'reporting'
-              ? 'border-emerald-600 text-emerald-700 bg-emerald-50/50'
-              : 'border-transparent text-slate-600 hover:text-slate-900'
+              ? 'border-primary text-primary bg-primary/5'
+              : 'border-transparent text-muted-foreground hover:text-foreground'
           }`}
         >
           <Clock className="h-3.5 w-3.5" /> Deadlines & Rules
@@ -278,10 +278,10 @@ export default function AdminSettingsPage() {
         <button
           type="button"
           onClick={() => setActiveTab('schedule')}
-          className={`px-3.5 py-2 text-xs font-bold rounded-t-lg transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap ${
+          className={`px-3.5 py-2 text-xs font-semibold rounded-t-lg transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === 'schedule'
-              ? 'border-emerald-600 text-emerald-700 bg-emerald-50/50'
-              : 'border-transparent text-slate-600 hover:text-slate-900'
+              ? 'border-primary text-primary bg-primary/5'
+              : 'border-transparent text-muted-foreground hover:text-foreground'
           }`}
         >
           <Calendar className="h-3.5 w-3.5" /> Working Days & Holidays
@@ -290,10 +290,10 @@ export default function AdminSettingsPage() {
         <button
           type="button"
           onClick={() => setActiveTab('fields')}
-          className={`px-3.5 py-2 text-xs font-bold rounded-t-lg transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap ${
+          className={`px-3.5 py-2 text-xs font-semibold rounded-t-lg transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === 'fields'
-              ? 'border-emerald-600 text-emerald-700 bg-emerald-50/50'
-              : 'border-transparent text-slate-600 hover:text-slate-900'
+              ? 'border-primary text-primary bg-primary/5'
+              : 'border-transparent text-muted-foreground hover:text-foreground'
           }`}
         >
           <Sliders className="h-3.5 w-3.5" /> Activity Field Rules
@@ -302,10 +302,10 @@ export default function AdminSettingsPage() {
         <button
           type="button"
           onClick={() => setActiveTab('exports')}
-          className={`px-3.5 py-2 text-xs font-bold rounded-t-lg transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap ${
+          className={`px-3.5 py-2 text-xs font-semibold rounded-t-lg transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === 'exports'
-              ? 'border-emerald-600 text-emerald-700 bg-emerald-50/50'
-              : 'border-transparent text-slate-600 hover:text-slate-900'
+              ? 'border-primary text-primary bg-primary/5'
+              : 'border-transparent text-muted-foreground hover:text-foreground'
           }`}
         >
           <FileSpreadsheet className="h-3.5 w-3.5" /> Export & GPS Privacy
@@ -318,25 +318,25 @@ export default function AdminSettingsPage() {
           <div className="space-y-4">
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <Sprout className="h-4 w-4 text-emerald-600" /> Organization Details & Export Header
+                <CardTitle className="text-sm font-bold text-foreground flex items-center gap-2">
+                  <Sprout className="h-4 w-4 text-primary" /> Organization Details & Export Header
                 </CardTitle>
                 <CardDescription className="text-xs">
                   Company information rendered on official PDF headers, Excel exports, and email receipts
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4 text-xs">
-                <div className="space-y-3 p-3.5 bg-slate-50/80 rounded-xl border border-slate-100">
+                <div className="space-y-3 p-3.5 bg-muted/40 rounded-xl border border-border">
                   <div className="flex items-center gap-4">
                     <MediaPreview
                       src={companyLogoUrl || '/logo.png'}
                       alt={companyName}
                       variant="logo"
-                      className="h-14 w-14 rounded-xl bg-white shadow-2xs"
+                      className="h-14 w-14 rounded-xl bg-card"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="font-bold text-slate-900 text-xs">Organization Logo (R2 / Primary Asset)</p>
-                      <p className="text-slate-500 text-[11px] truncate">
+                      <p className="font-bold text-foreground text-xs">Organization Logo (R2 / Primary Asset)</p>
+                      <p className="text-muted-foreground text-[11px] truncate">
                         Automatically placed in the sidebar, generated PDF covers, Excel workbooks & DOCX headers
                       </p>
                     </div>
@@ -362,7 +362,7 @@ export default function AdminSettingsPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="font-bold text-slate-700 block mb-1">Company Legal Name</label>
+                    <label className="font-semibold text-foreground block mb-1">Company Legal Name</label>
                     <Input
                       value={companyName}
                       onChange={(e) => setCompanyName(e.target.value)}
@@ -372,7 +372,7 @@ export default function AdminSettingsPage() {
                   </div>
 
                   <div>
-                    <label className="font-bold text-slate-700 block mb-1">Registered Head Office Address</label>
+                    <label className="font-semibold text-foreground block mb-1">Registered Head Office Address</label>
                     <Input
                       value={companyAddress}
                       onChange={(e) => setCompanyAddress(e.target.value)}
@@ -382,7 +382,7 @@ export default function AdminSettingsPage() {
                   </div>
 
                   <div>
-                    <label className="font-bold text-slate-700 block mb-1">Official Support Phone</label>
+                    <label className="font-semibold text-foreground block mb-1">Official Support Phone</label>
                     <Input
                       value={companyPhone}
                       onChange={(e) => setCompanyPhone(e.target.value)}
@@ -392,7 +392,7 @@ export default function AdminSettingsPage() {
                   </div>
 
                   <div>
-                    <label className="font-bold text-slate-700 block mb-1">Official Support Email</label>
+                    <label className="font-semibold text-foreground block mb-1">Official Support Email</label>
                     <Input
                       value={companyEmail}
                       onChange={(e) => setCompanyEmail(e.target.value)}
@@ -403,7 +403,7 @@ export default function AdminSettingsPage() {
                 </div>
 
                 <div>
-                  <label className="font-bold text-slate-700 block mb-1">Official Report Footer Note</label>
+                  <label className="font-semibold text-foreground block mb-1">Official Report Footer Note</label>
                   <Input
                     value={reportFooterText}
                     onChange={(e) => setReportFooterText(e.target.value)}
@@ -416,8 +416,8 @@ export default function AdminSettingsPage() {
 
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <Mail className="h-4 w-4 text-emerald-600" /> Notification & Sender Identity
+                <CardTitle className="text-sm font-bold text-foreground flex items-center gap-2">
+                  <Mail className="h-4 w-4 text-primary" /> Notification & Sender Identity
                 </CardTitle>
                 <CardDescription className="text-xs">
                   Resend email sender parameters for deadline alerts and invite dispatch
@@ -425,7 +425,7 @@ export default function AdminSettingsPage() {
               </CardHeader>
               <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
                 <div>
-                  <label className="font-bold text-slate-700 block mb-1">Resend Verified Sender Email</label>
+                  <label className="font-semibold text-foreground block mb-1">Resend Verified Sender Email</label>
                   <Input
                     value={fromEmail}
                     onChange={(e) => setFromEmail(e.target.value)}
@@ -433,7 +433,7 @@ export default function AdminSettingsPage() {
                   />
                 </div>
                 <div>
-                  <label className="font-bold text-slate-700 block mb-1">Sender Name</label>
+                  <label className="font-semibold text-foreground block mb-1">Sender Name</label>
                   <Input
                     value={fromName}
                     onChange={(e) => setFromName(e.target.value)}
@@ -450,8 +450,8 @@ export default function AdminSettingsPage() {
           <div className="space-y-4">
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-emerald-600" /> Deadlines & Timezone Policies
+                <CardTitle className="text-sm font-bold text-foreground flex items-center gap-2">
+                  <Clock className="h-4 w-4 text-primary" /> Deadlines & Timezone Policies
                 </CardTitle>
                 <CardDescription className="text-xs">
                   Manage timezone calculations, daily report deadlines, and period cycle definitions
@@ -460,7 +460,7 @@ export default function AdminSettingsPage() {
               <CardContent className="space-y-4 text-xs">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                   <div>
-                    <label className="font-bold text-slate-700 block mb-1">Operating Timezone</label>
+                    <label className="font-semibold text-foreground block mb-1">Operating Timezone</label>
                     <Select
                       value={config.timezone}
                       onChange={(e) => setConfig((p) => ({ ...p, timezone: e.target.value }))}
@@ -471,7 +471,7 @@ export default function AdminSettingsPage() {
                   </div>
 
                   <div>
-                    <label className="font-bold text-slate-700 block mb-1">Daily Report Submission Deadline</label>
+                    <label className="font-semibold text-foreground block mb-1">Daily Report Submission Deadline</label>
                     <Input
                       type="time"
                       value={config.submissionDeadline}
@@ -481,7 +481,7 @@ export default function AdminSettingsPage() {
                   </div>
 
                   <div>
-                    <label className="font-bold text-slate-700 block mb-1">Monthly Reporting Cycle</label>
+                    <label className="font-semibold text-foreground block mb-1">Monthly Reporting Cycle</label>
                     <Select
                       value={config.reportingPeriod}
                       onChange={(e) => setConfig((p) => ({ ...p, reportingPeriod: e.target.value as any }))}
@@ -494,39 +494,39 @@ export default function AdminSettingsPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2">
-                  <div className="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <div className="flex items-start gap-3 p-3 bg-muted/40 rounded-lg border border-border">
                     <input
                       type="checkbox"
                       id="allowLate"
                       checked={config.allowLateSubmissions}
                       onChange={(e) => setConfig((p) => ({ ...p, allowLateSubmissions: e.target.checked }))}
                       disabled={!isSuperAdmin}
-                      className="mt-1 h-4 w-4 rounded text-emerald-600 focus:ring-emerald-500"
+                      className="mt-1 h-4 w-4 rounded text-primary focus:ring-ring"
                     />
                     <div>
-                      <label htmlFor="allowLate" className="font-bold text-slate-900 block cursor-pointer">
+                      <label htmlFor="allowLate" className="font-semibold text-foreground block cursor-pointer">
                         Allow Late Submissions
                       </label>
-                      <p className="text-slate-500 text-[11px]">
+                      <p className="text-muted-foreground text-[11px]">
                         Staff can still finalize reports after deadline, marked with an audit "LATE" flag
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <div className="flex items-start gap-3 p-3 bg-muted/40 rounded-lg border border-border">
                     <input
                       type="checkbox"
                       id="reqAttendance"
                       checked={config.requireAttendanceForActivity}
                       onChange={(e) => setConfig((p) => ({ ...p, requireAttendanceForActivity: e.target.checked }))}
                       disabled={!isSuperAdmin}
-                      className="mt-1 h-4 w-4 rounded text-emerald-600 focus:ring-emerald-500"
+                      className="mt-1 h-4 w-4 rounded text-primary focus:ring-ring"
                     />
                     <div>
-                      <label htmlFor="reqAttendance" className="font-bold text-slate-900 block cursor-pointer">
+                      <label htmlFor="reqAttendance" className="font-semibold text-foreground block cursor-pointer">
                         Require Login (Start Day) Before Activity
                       </label>
-                      <p className="text-slate-500 text-[11px]">
+                      <p className="text-muted-foreground text-[11px]">
                         Enforces GPS login check-in before field activity slots can be recorded
                       </p>
                     </div>
@@ -534,39 +534,39 @@ export default function AdminSettingsPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                  <div className="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <div className="flex items-start gap-3 p-3 bg-muted/40 rounded-lg border border-border">
                     <input
                       type="checkbox"
                       id="leaveCountsWorking"
                       checked={config.leaveCountsAsWorkingDay}
                       onChange={(e) => setConfig((p) => ({ ...p, leaveCountsAsWorkingDay: e.target.checked }))}
                       disabled={!isSuperAdmin}
-                      className="mt-1 h-4 w-4 rounded text-emerald-600 focus:ring-emerald-500"
+                      className="mt-1 h-4 w-4 rounded text-primary focus:ring-ring"
                     />
                     <div>
-                      <label htmlFor="leaveCountsWorking" className="font-bold text-slate-900 block cursor-pointer">
+                      <label htmlFor="leaveCountsWorking" className="font-semibold text-foreground block cursor-pointer">
                         Count Approved Leave as Working Day
                       </label>
-                      <p className="text-slate-500 text-[11px]">
+                      <p className="text-muted-foreground text-[11px]">
                         When enabled, approved leave days count towards monthly completed day quotas
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <div className="flex items-start gap-3 p-3 bg-muted/40 rounded-lg border border-border">
                     <input
                       type="checkbox"
                       id="includeLeaveMissing"
                       checked={config.includeLeaveInMissingReports}
                       onChange={(e) => setConfig((p) => ({ ...p, includeLeaveInMissingReports: e.target.checked }))}
                       disabled={!isSuperAdmin}
-                      className="mt-1 h-4 w-4 rounded text-emerald-600 focus:ring-emerald-500"
+                      className="mt-1 h-4 w-4 rounded text-primary focus:ring-ring"
                     />
                     <div>
-                      <label htmlFor="includeLeaveMissing" className="font-bold text-slate-900 block cursor-pointer">
+                      <label htmlFor="includeLeaveMissing" className="font-semibold text-foreground block cursor-pointer">
                         Flag Leave Days as Missing Reports
                       </label>
-                      <p className="text-slate-500 text-[11px]">
+                      <p className="text-muted-foreground text-[11px]">
                         When disabled, approved leave days are clearly marked "On Leave" and excluded from missing metrics
                       </p>
                     </div>
@@ -582,8 +582,8 @@ export default function AdminSettingsPage() {
           <div className="space-y-4">
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-emerald-600" /> Standard Working Days
+                <CardTitle className="text-sm font-bold text-foreground flex items-center gap-2">
+                  <Calendar className="h-4 w-4 text-primary" /> Standard Working Days
                 </CardTitle>
                 <CardDescription className="text-xs">
                   Days of the week expected for field operations. Unchecked days are marked as Weekly Off.
@@ -599,18 +599,18 @@ export default function AdminSettingsPage() {
                         type="button"
                         onClick={() => toggleWorkingDay(d.num)}
                         disabled={!isSuperAdmin}
-                        className={`px-4 py-2 rounded-xl font-bold text-xs transition-all border ${
+                        className={`px-3.5 py-2 rounded-lg font-semibold text-xs transition-colors border cursor-pointer ${
                           isWorking
-                            ? 'bg-emerald-600 text-white border-emerald-700 shadow-2xs'
-                            : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200'
+                            ? 'bg-primary text-primary-foreground border-primary'
+                            : 'bg-muted/60 text-muted-foreground border-border hover:bg-muted'
                         }`}
                       >
-                        {d.label} {isWorking ? '✓' : '(Off)'}
+                        {d.label} {isWorking ? '• On' : '• Off'}
                       </button>
                     );
                   })}
                 </div>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-muted-foreground">
                   Note: Sundays are designated as Weekly Off by default. Employees are not flagged as Missing on weekly off days.
                 </p>
               </CardContent>
@@ -618,8 +618,8 @@ export default function AdminSettingsPage() {
 
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-emerald-600" /> Official Holidays Calendar ({config.holidays?.length || 0})
+                <CardTitle className="text-sm font-bold text-foreground flex items-center gap-2">
+                  <Calendar className="h-4 w-4 text-primary" /> Official Holidays Calendar ({config.holidays?.length || 0})
                 </CardTitle>
                 <CardDescription className="text-xs">
                   Holidays are automatically marked on monthly reports and excluded from missing report alerts
@@ -627,7 +627,7 @@ export default function AdminSettingsPage() {
               </CardHeader>
               <CardContent className="space-y-4 text-xs">
                 {isSuperAdmin && (
-                  <div className="flex flex-col sm:flex-row items-center gap-2 p-3 bg-emerald-50/50 rounded-xl border border-emerald-100">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 bg-primary/5 rounded-xl border border-primary/15">
                     <Input
                       type="date"
                       value={newHolidayDate}
@@ -645,7 +645,7 @@ export default function AdminSettingsPage() {
                       type="button"
                       onClick={handleAddHoliday}
                       disabled={!newHolidayDate || !newHolidayName.trim()}
-                      className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs h-9 px-4 shrink-0"
+                      className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs h-9 px-4 shrink-0"
                     >
                       <Plus className="h-3.5 w-3.5 mr-1" /> Add Holiday
                     </Button>
@@ -657,13 +657,13 @@ export default function AdminSettingsPage() {
                     config.holidays.map((h, idx) => (
                       <div
                         key={idx}
-                        className="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200/80 hover:border-slate-300"
+                        className="flex items-center justify-between p-2.5 bg-card rounded-lg border border-border hover:bg-muted/30 transition-colors"
                       >
-                        <div className="flex items-center gap-2.5">
-                          <span className="font-mono font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded text-[11px]">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span className="font-mono font-bold text-foreground bg-muted px-2 py-0.5 rounded text-[11px] shrink-0">
                             {h.date}
                           </span>
-                          <span className="font-semibold text-slate-800 text-xs">{h.name}</span>
+                          <span className="font-semibold text-foreground text-xs truncate">{h.name}</span>
                         </div>
                         {isSuperAdmin && (
                           <Button
@@ -671,7 +671,7 @@ export default function AdminSettingsPage() {
                             variant="ghost"
                             size="sm"
                             onClick={() => handleRemoveHoliday(idx)}
-                            className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 h-7 w-7 p-0"
+                            className="text-destructive hover:bg-destructive/10 h-7 w-7 p-0 shrink-0"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </Button>
@@ -679,7 +679,7 @@ export default function AdminSettingsPage() {
                       </div>
                     ))
                   ) : (
-                    <p className="text-slate-400 italic py-2">No official holidays added yet.</p>
+                    <p className="text-muted-foreground italic py-2">No official holidays added yet.</p>
                   )}
                 </div>
               </CardContent>
@@ -692,8 +692,8 @@ export default function AdminSettingsPage() {
           <div className="space-y-4">
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <Sliders className="h-4 w-4 text-emerald-600" /> Mandatory Fields for Field Activities
+                <CardTitle className="text-sm font-bold text-foreground flex items-center gap-2">
+                  <Sliders className="h-4 w-4 text-primary" /> Mandatory Fields for Field Activities
                 </CardTitle>
                 <CardDescription className="text-xs">
                   Control which activity fields must be filled by employees before completing an activity slot
@@ -701,7 +701,7 @@ export default function AdminSettingsPage() {
               </CardHeader>
               <CardContent className="space-y-3.5 text-xs">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <div className="flex items-start gap-3 p-3 bg-muted/40 rounded-lg border border-border">
                     <input
                       type="checkbox"
                       id="reqFarmer"
@@ -713,17 +713,17 @@ export default function AdminSettingsPage() {
                         }))
                       }
                       disabled={!isSuperAdmin}
-                      className="mt-1 h-4 w-4 rounded text-emerald-600"
+                      className="mt-1 h-4 w-4 rounded text-primary"
                     />
                     <div>
-                      <label htmlFor="reqFarmer" className="font-bold text-slate-900 block cursor-pointer">
+                      <label htmlFor="reqFarmer" className="font-semibold text-foreground block cursor-pointer">
                         Farmer / Beneficiary Name
                       </label>
-                      <p className="text-slate-500 text-[11px]">Mandatory for individual farmer visits</p>
+                      <p className="text-muted-foreground text-[11px]">Mandatory for individual farmer visits</p>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <div className="flex items-start gap-3 p-3 bg-muted/40 rounded-lg border border-border">
                     <input
                       type="checkbox"
                       id="reqVillage"
@@ -735,17 +735,17 @@ export default function AdminSettingsPage() {
                         }))
                       }
                       disabled={!isSuperAdmin}
-                      className="mt-1 h-4 w-4 rounded text-emerald-600"
+                      className="mt-1 h-4 w-4 rounded text-primary"
                     />
                     <div>
-                      <label htmlFor="reqVillage" className="font-bold text-slate-900 block cursor-pointer">
+                      <label htmlFor="reqVillage" className="font-semibold text-foreground block cursor-pointer">
                         Village & Wadi
                       </label>
-                      <p className="text-slate-500 text-[11px]">Mandatory for all field-based community activities</p>
+                      <p className="text-muted-foreground text-[11px]">Mandatory for all field-based community activities</p>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <div className="flex items-start gap-3 p-3 bg-muted/40 rounded-lg border border-border">
                     <input
                       type="checkbox"
                       id="reqObs"
@@ -757,17 +757,17 @@ export default function AdminSettingsPage() {
                         }))
                       }
                       disabled={!isSuperAdmin}
-                      className="mt-1 h-4 w-4 rounded text-emerald-600"
+                      className="mt-1 h-4 w-4 rounded text-primary"
                     />
                     <div>
-                      <label htmlFor="reqObs" className="font-bold text-slate-900 block cursor-pointer">
+                      <label htmlFor="reqObs" className="font-semibold text-foreground block cursor-pointer">
                         Observations & Key Issues
                       </label>
-                      <p className="text-slate-500 text-[11px]">Requires staff to summarize what transpired</p>
+                      <p className="text-muted-foreground text-[11px]">Requires staff to summarize what transpired</p>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <div className="flex items-start gap-3 p-3 bg-muted/40 rounded-lg border border-border">
                     <input
                       type="checkbox"
                       id="reqPhoto"
@@ -779,21 +779,21 @@ export default function AdminSettingsPage() {
                         }))
                       }
                       disabled={!isSuperAdmin}
-                      className="mt-1 h-4 w-4 rounded text-emerald-600"
+                      className="mt-1 h-4 w-4 rounded text-primary"
                     />
                     <div>
-                      <label htmlFor="reqPhoto" className="font-bold text-slate-900 block cursor-pointer">
+                      <label htmlFor="reqPhoto" className="font-semibold text-foreground block cursor-pointer">
                         Geotagged Photo Evidence
                       </label>
-                      <p className="text-slate-500 text-[11px]">Mandatory photographic proof before slot completion</p>
+                      <p className="text-muted-foreground text-[11px]">Mandatory photographic proof before slot completion</p>
                     </div>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-slate-200">
+                <div className="pt-2 border-t border-border">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="font-bold text-slate-700 block mb-1">Daily Activity Slot Limit</label>
+                      <label className="font-semibold text-foreground block mb-1">Daily Activity Slot Limit</label>
                       <Input
                         type="number"
                         min="1"
@@ -804,11 +804,11 @@ export default function AdminSettingsPage() {
                         }
                         disabled={!isSuperAdmin}
                       />
-                      <p className="text-[11px] text-slate-500 mt-1">Default: 20 slots maximum per working day</p>
+                      <p className="text-[11px] text-muted-foreground mt-1">Default: 20 slots maximum per working day</p>
                     </div>
 
                     <div>
-                      <label className="font-bold text-slate-700 block mb-1">Minimum Activities Expected Per Day</label>
+                      <label className="font-semibold text-foreground block mb-1">Minimum Activities Expected Per Day</label>
                       <Input
                         type="number"
                         min="1"
@@ -819,7 +819,7 @@ export default function AdminSettingsPage() {
                         }
                         disabled={!isSuperAdmin}
                       />
-                      <p className="text-[11px] text-slate-500 mt-1">Used to measure daily report completeness</p>
+                      <p className="text-[11px] text-muted-foreground mt-1">Used to measure daily report completeness</p>
                     </div>
                   </div>
                 </div>
@@ -833,8 +833,8 @@ export default function AdminSettingsPage() {
           <div className="space-y-4">
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-emerald-600" /> GPS Visibility & Privacy Controls
+                <CardTitle className="text-sm font-bold text-foreground flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-primary" /> GPS Visibility & Privacy Controls
                 </CardTitle>
                 <CardDescription className="text-xs">
                   Define how device geolocations are shown to administrators and included in export packages
@@ -842,39 +842,39 @@ export default function AdminSettingsPage() {
               </CardHeader>
               <CardContent className="space-y-3.5 text-xs">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <div className="flex items-start gap-3 p-3 bg-muted/40 rounded-lg border border-border">
                     <input
                       type="checkbox"
                       id="gpsVisibleAdmin"
                       checked={config.gpsVisibleToAdmin}
                       onChange={(e) => setConfig((p) => ({ ...p, gpsVisibleToAdmin: e.target.checked }))}
                       disabled={!isSuperAdmin}
-                      className="mt-1 h-4 w-4 rounded text-emerald-600"
+                      className="mt-1 h-4 w-4 rounded text-primary"
                     />
                     <div>
-                      <label htmlFor="gpsVisibleAdmin" className="font-bold text-slate-900 block cursor-pointer">
+                      <label htmlFor="gpsVisibleAdmin" className="font-semibold text-foreground block cursor-pointer">
                         Employee GPS Visible to Admin / Managers
                       </label>
-                      <p className="text-slate-500 text-[11px]">
+                      <p className="text-muted-foreground text-[11px]">
                         Allows management to view device coordinates and Google Maps pin locations
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <div className="flex items-start gap-3 p-3 bg-muted/40 rounded-lg border border-border">
                     <input
                       type="checkbox"
                       id="incGpsExport"
                       checked={config.includeGpsInExports}
                       onChange={(e) => setConfig((p) => ({ ...p, includeGpsInExports: e.target.checked }))}
                       disabled={!isSuperAdmin}
-                      className="mt-1 h-4 w-4 rounded text-emerald-600"
+                      className="mt-1 h-4 w-4 rounded text-primary"
                     />
                     <div>
-                      <label htmlFor="incGpsExport" className="font-bold text-slate-900 block cursor-pointer">
+                      <label htmlFor="incGpsExport" className="font-semibold text-foreground block cursor-pointer">
                         Include GPS Data in Excel Workbooks
                       </label>
-                      <p className="text-slate-500 text-[11px]">
+                      <p className="text-muted-foreground text-[11px]">
                         Exports start and end location names and coordinates into Sheet 3 and Sheet 4
                       </p>
                     </div>
@@ -885,8 +885,8 @@ export default function AdminSettingsPage() {
 
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <FileSpreadsheet className="h-4 w-4 text-emerald-600" /> Staff Export Permissions
+                <CardTitle className="text-sm font-bold text-foreground flex items-center gap-2">
+                  <FileSpreadsheet className="h-4 w-4 text-primary" /> Staff Export Permissions
                 </CardTitle>
                 <CardDescription className="text-xs">
                   Control which export formats standard staff employees can download directly
@@ -894,7 +894,7 @@ export default function AdminSettingsPage() {
               </CardHeader>
               <CardContent className="space-y-3 text-xs">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="flex items-center gap-2.5 p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <div className="flex items-center gap-2.5 p-3 bg-muted/40 rounded-lg border border-border">
                     <input
                       type="checkbox"
                       id="staffExcel"
@@ -906,14 +906,14 @@ export default function AdminSettingsPage() {
                         }))
                       }
                       disabled={!isSuperAdmin}
-                      className="h-4 w-4 rounded text-emerald-600"
+                      className="h-4 w-4 rounded text-primary"
                     />
-                    <label htmlFor="staffExcel" className="font-bold text-slate-800 cursor-pointer text-xs">
+                    <label htmlFor="staffExcel" className="font-semibold text-foreground cursor-pointer text-xs">
                       Allow Excel (.xlsx) Export
                     </label>
                   </div>
 
-                  <div className="flex items-center gap-2.5 p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <div className="flex items-center gap-2.5 p-3 bg-muted/40 rounded-lg border border-border">
                     <input
                       type="checkbox"
                       id="staffPdf"
@@ -925,14 +925,14 @@ export default function AdminSettingsPage() {
                         }))
                       }
                       disabled={!isSuperAdmin}
-                      className="h-4 w-4 rounded text-emerald-600"
+                      className="h-4 w-4 rounded text-primary"
                     />
-                    <label htmlFor="staffPdf" className="font-bold text-slate-800 cursor-pointer text-xs">
+                    <label htmlFor="staffPdf" className="font-semibold text-foreground cursor-pointer text-xs">
                       Allow PDF (.pdf) Export
                     </label>
                   </div>
 
-                  <div className="flex items-center gap-2.5 p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <div className="flex items-center gap-2.5 p-3 bg-muted/40 rounded-lg border border-border">
                     <input
                       type="checkbox"
                       id="staffDocx"
@@ -944,9 +944,9 @@ export default function AdminSettingsPage() {
                         }))
                       }
                       disabled={!isSuperAdmin}
-                      className="h-4 w-4 rounded text-emerald-600"
+                      className="h-4 w-4 rounded text-primary"
                     />
-                    <label htmlFor="staffDocx" className="font-bold text-slate-800 cursor-pointer text-xs">
+                    <label htmlFor="staffDocx" className="font-semibold text-foreground cursor-pointer text-xs">
                       Allow Word (.docx) Export
                     </label>
                   </div>
@@ -961,7 +961,7 @@ export default function AdminSettingsPage() {
             <Button
               type="submit"
               disabled={saving}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 h-10 shadow-sm"
+              className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-6 h-10"
             >
               <Save className="h-4 w-4 mr-1.5" /> {saving ? 'Saving...' : 'Save Configuration Settings'}
             </Button>

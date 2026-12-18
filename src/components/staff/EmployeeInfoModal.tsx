@@ -258,22 +258,22 @@ export function EmployeeInfoModal({
         </div>
 
         {/* Section 2: Contact Information */}
-        <div className="bg-white dark:bg-card rounded-2xl border border-slate-200/90 dark:border-border p-4 shadow-2xs space-y-3">
-          <div className="flex items-center gap-2 border-b border-slate-100 dark:border-border/60 pb-2">
-            <Mail className="h-4 w-4 text-emerald-600" />
-            <h4 className="font-bold text-xs uppercase tracking-wider text-slate-800 dark:text-foreground">
+        <div className="bg-card rounded-xl border border-border p-4 space-y-3">
+          <div className="flex items-center gap-2 border-b border-border pb-2">
+            <Mail className="h-4 w-4 text-primary" />
+            <h4 className="font-bold text-xs uppercase tracking-wider text-foreground">
               Contact Details
             </h4>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-0.5">
                 Email Address
               </span>
               <a
                 href={`mailto:${current.email}`}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:underline dark:text-emerald-400"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
               >
                 <Mail className="h-3.5 w-3.5 shrink-0" />
                 <span>{current.email}</span>
@@ -281,36 +281,36 @@ export function EmployeeInfoModal({
             </div>
 
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-0.5">
                 Mobile Number
               </span>
               {current.phone ? (
                 <a
                   href={`tel:${current.phone}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 hover:text-emerald-700 dark:text-slate-200"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground hover:text-primary"
                 >
-                  <Phone className="h-3.5 w-3.5 text-slate-500 shrink-0" />
+                  <Phone className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                   <span>{current.phone}</span>
                 </a>
               ) : (
-                <span className="text-xs text-slate-400 italic">Not provided</span>
+                <span className="text-xs text-muted-foreground italic">Not provided</span>
               )}
             </div>
 
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-0.5">
                 Emergency Contact
               </span>
-              <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+              <span className="text-xs font-semibold text-foreground">
                 {current.emergencyContact || 'Not provided'}
               </span>
             </div>
 
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-0.5">
                 Residential / Work Address
               </span>
-              <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+              <span className="text-xs font-semibold text-foreground">
                 {(current as any).address || 'Not provided'}
               </span>
             </div>
@@ -318,35 +318,35 @@ export function EmployeeInfoModal({
         </div>
 
         {/* Section 3: Account & System Information */}
-        <div className="bg-white dark:bg-card rounded-2xl border border-slate-200/90 dark:border-border p-4 shadow-2xs space-y-3">
-          <div className="flex items-center gap-2 border-b border-slate-100 dark:border-border/60 pb-2">
-            <KeyRound className="h-4 w-4 text-emerald-600" />
-            <h4 className="font-bold text-xs uppercase tracking-wider text-slate-800 dark:text-foreground">
+        <div className="bg-card rounded-xl border border-border p-4 space-y-3">
+          <div className="flex items-center gap-2 border-b border-border pb-2">
+            <KeyRound className="h-4 w-4 text-primary" />
+            <h4 className="font-bold text-xs uppercase tracking-wider text-foreground">
               Account & System Information
             </h4>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-0.5">
                 Firebase Account UID
               </span>
-              <div className="flex items-center gap-1.5 font-mono text-xs text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-muted/60 px-2 py-1 rounded-md border border-slate-200/80 dark:border-border">
+              <div className="flex items-center gap-1.5 font-mono text-xs text-foreground bg-muted/50 px-2 py-1 rounded-md border border-border">
                 <span className="truncate">{current.uid}</span>
                 <button
                   type="button"
                   onClick={handleCopyUid}
-                  className="text-slate-400 hover:text-slate-700 dark:hover:text-foreground shrink-0 p-0.5"
+                  className="text-muted-foreground hover:text-foreground shrink-0 p-0.5"
                   title="Copy UID"
                   aria-label="Copy UID"
                 >
-                  {copiedUid ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
+                  {copiedUid ? <Check className="h-3 w-3 text-primary" /> : <Copy className="h-3 w-3" />}
                 </button>
               </div>
             </div>
 
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-0.5">
                 Invitation Status
               </span>
               <div className="flex items-center gap-1.5">
@@ -366,29 +366,29 @@ export function EmployeeInfoModal({
             </div>
 
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-0.5">
                 Account Created Date
               </span>
-              <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+              <span className="text-xs font-semibold text-foreground">
                 {current.createdAt ? formatReadableDateTime(current.createdAt) : 'Not recorded'}
               </span>
             </div>
 
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-0.5">
                 Last Profile Update
               </span>
-              <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+              <span className="text-xs font-semibold text-foreground">
                 {current.updatedAt ? formatReadableDateTime(current.updatedAt) : 'Not recorded'}
               </span>
             </div>
 
             {(current as any).lastLoginAt && (
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-0.5">
                   Last Login
                 </span>
-                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                <span className="text-xs font-semibold text-foreground">
                   {formatReadableDateTime((current as any).lastLoginAt)}
                 </span>
               </div>
@@ -396,10 +396,10 @@ export function EmployeeInfoModal({
 
             {current.workScheduleId && (
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-0.5">
                   Reporting Schedule
                 </span>
-                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                <span className="text-xs font-semibold text-foreground">
                   {current.workScheduleId}
                 </span>
               </div>
@@ -409,18 +409,18 @@ export function EmployeeInfoModal({
 
         {/* Section 4: Bio / Additional Notes (if stored) */}
         {current.bio && (
-          <div className="bg-white dark:bg-card rounded-2xl border border-slate-200/90 dark:border-border p-4 shadow-2xs space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+          <div className="bg-card rounded-xl border border-border p-4 space-y-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block">
               Bio / Personnel Notes
             </span>
-            <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed italic bg-slate-50 dark:bg-muted/40 p-3 rounded-xl border border-slate-100 dark:border-border">
-              "{current.bio}"
+            <p className="text-xs text-muted-foreground leading-relaxed italic bg-muted/40 p-3 rounded-lg border border-border">
+              &ldquo;{current.bio}&rdquo;
             </p>
           </div>
         )}
 
         {/* Modal Footer Actions */}
-        <div className="pt-3 border-t border-slate-200/90 dark:border-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        <div className="pt-3 border-t border-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
           <div className="flex items-center gap-2">
             {onViewCompliance && (
               <Button
@@ -431,7 +431,7 @@ export function EmployeeInfoModal({
                   onOpenChange(false);
                   onViewCompliance(current);
                 }}
-                className="text-xs font-bold h-9 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800 border-emerald-200/90 w-full sm:w-auto"
+                className="text-xs font-semibold h-9 text-primary hover:bg-accent border-primary/30 w-full sm:w-auto"
               >
                 <FileText className="h-3.5 w-3.5 mr-1.5" />
                 <span>View Reports & Compliance</span>
@@ -448,7 +448,7 @@ export function EmployeeInfoModal({
                   onOpenChange(false);
                   onEdit(current);
                 }}
-                className="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold h-9 rounded-xl shadow-2xs w-full sm:w-auto"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold h-9 rounded-lg w-full sm:w-auto"
               >
                 <Edit className="h-3.5 w-3.5 mr-1.5" />
                 <span>Edit Employee</span>
@@ -460,7 +460,7 @@ export function EmployeeInfoModal({
               variant="outline"
               size="sm"
               onClick={() => onOpenChange(false)}
-              className="text-xs font-bold h-9 rounded-xl w-full sm:w-auto"
+              className="text-xs font-semibold h-9 rounded-lg w-full sm:w-auto"
             >
               Close
             </Button>

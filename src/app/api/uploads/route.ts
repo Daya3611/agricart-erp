@@ -4,6 +4,7 @@ import { adminStorage, adminDb } from '@/lib/firebase/admin';
 import { ERP_COLLECTIONS } from '@/lib/firebase/collections';
 import { isR2Configured } from '@/lib/storage/r2';
 import { uploadMediaFile } from '@/lib/storage/media';
+import { checkRateLimit } from '@/lib/api/v1-helper';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,6 +13,10 @@ export async function POST(req: Request) {
     const sessionUser = await getServerSession();
     if (!sessionUser) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    if (!checkRateLimit(`upload_${sessionUser.uid}`, 30, 60)) {
+      return NextResponse.json({ error: 'Upload rate limit reached. Please wait a minute before uploading more files.' }, { status: 429 });
     }
 
     const formData = await req.formData();

@@ -35,91 +35,80 @@ export function VertixStatGrid({
 
   if (isStaff) {
     return (
-      <div className="grid grid-cols-2 gap-4 h-full">
-        {/* 1. Highlight Card: Approved Reports (Restrained Green Gradient) */}
-        <Card
-          className="p-5 rounded-[22px] border-0 text-white flex flex-col justify-between shadow-xs relative overflow-hidden highlight-green-gradient"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-white/90">
+      <div className="grid grid-cols-2 gap-3.5 h-full">
+        {/* 1. Approved Reports */}
+        <Card className="p-4 sm:p-5 rounded-xl border-l-4 border-l-primary flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-muted-foreground">
               Approved Reports
             </span>
-            <div className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center text-white backdrop-blur-xs">
-              <FileCheck2 className="h-4 w-4" />
-            </div>
+            <FileCheck2 className="h-4 w-4 text-primary shrink-0" strokeWidth={1.75} />
           </div>
 
-          <div className="space-y-2 mt-4 sm:mt-6">
-            <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          <div className="space-y-1.5 mt-4">
+            <div className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground tabular-nums">
               {approvedCount}
             </div>
-            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold backdrop-blur-xs">
-              <CheckCircle2 className="h-3 w-3" />
-              <span>Verified on file</span>
-            </div>
+            <p className="text-[11px] font-medium text-primary dark:text-[#4ade80]">
+              Verified on file
+            </p>
           </div>
         </Card>
 
-        {/* 2. White/Dark Card: Awaiting Review */}
-        <Card className="p-5 rounded-[22px] flex flex-col justify-between shadow-2xs card-saas-hover">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-muted-foreground">
+        {/* 2. Awaiting Review */}
+        <Card className="p-4 sm:p-5 rounded-xl flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-muted-foreground">
               Awaiting Review
             </span>
-            <div className="h-8 w-8 rounded-full bg-[#EEF4FF] dark:bg-[#172554]/40 flex items-center justify-center text-[#1D60C9] dark:text-[#60a5fa]">
-              <Clock className="h-4 w-4" />
-            </div>
+            <Clock className="h-4 w-4 text-[#1D60C9] dark:text-[#60a5fa] shrink-0" strokeWidth={1.75} />
           </div>
 
-          <div className="space-y-2 mt-4 sm:mt-6">
-            <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-card-foreground">
+          <div className="space-y-1.5 mt-4">
+            <div className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground tabular-nums">
               {awaitingCount}
             </div>
-            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EEF4FF] dark:bg-[#172554]/30 text-[#1D60C9] dark:text-[#60a5fa] text-[11px] font-bold">
-              <span>Pending review</span>
-            </div>
+            <p className="text-[11px] font-medium text-[#1D60C9] dark:text-[#60a5fa]">
+              Pending review
+            </p>
           </div>
         </Card>
 
-        {/* 3. White/Dark Card: Corrections Required */}
-        <Card className="p-5 rounded-[22px] flex flex-col justify-between shadow-2xs card-saas-hover">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-muted-foreground">
+        {/* 3. Corrections Required */}
+        <Card className="p-4 sm:p-5 rounded-xl flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-muted-foreground">
               Corrections Required
             </span>
-            <div className="h-8 w-8 rounded-full bg-[#FDF1F1] dark:bg-[#450a0a]/40 flex items-center justify-center text-[#DC5252] dark:text-[#f87171]">
-              <AlertCircle className="h-4 w-4" />
-            </div>
+            <AlertCircle className="h-4 w-4 text-[#DC5252] dark:text-[#f87171] shrink-0" strokeWidth={1.75} />
           </div>
 
-          <div className="space-y-2 mt-4 sm:mt-6">
-            <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-card-foreground">
+          <div className="space-y-1.5 mt-4">
+            <div className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground tabular-nums">
               {correctionsCount}
             </div>
-            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FDF1F1] dark:bg-[#450a0a]/30 text-[#DC5252] dark:text-[#f87171] text-[11px] font-bold">
-              <span>Action required</span>
-            </div>
+            <p className="text-[11px] font-medium text-[#DC5252] dark:text-[#f87171]">
+              {correctionsCount > 0 ? 'Action required' : 'None pending'}
+            </p>
           </div>
         </Card>
 
-        {/* 4. White/Dark Card: Draft Reports */}
-        <Card className="p-5 rounded-[22px] flex flex-col justify-between shadow-2xs card-saas-hover">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-muted-foreground">
+        {/* 4. Draft Reports */}
+        <Card className="p-4 sm:p-5 rounded-xl flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-muted-foreground">
               Draft Reports
             </span>
-            <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center text-muted-foreground">
-              <FileText className="h-4 w-4" />
-            </div>
+            <FileText className="h-4 w-4 text-muted-foreground shrink-0" strokeWidth={1.75} />
           </div>
 
-          <div className="space-y-2 mt-4 sm:mt-6">
-            <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-card-foreground">
+          <div className="space-y-1.5 mt-4">
+            <div className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground tabular-nums">
               {draftCount}
             </div>
-            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FEF7E8] dark:bg-[#451a03]/30 text-[#D99A28] dark:text-[#fbbf24] text-[11px] font-bold">
-              <span>Saved in progress</span>
-            </div>
+            <p className="text-[11px] font-medium text-[#D99A28] dark:text-[#fbbf24]">
+              Saved in progress
+            </p>
           </div>
         </Card>
       </div>
@@ -133,90 +122,80 @@ export function VertixStatGrid({
   const approvedReports = stats?.approvedReportsCount ?? 0;
 
   return (
-    <div className="grid grid-cols-2 gap-4 h-full">
-      {/* 1. Highlight Card: Total Employees */}
-      <Card
-        className="p-5 rounded-[22px] border-0 text-white flex flex-col justify-between shadow-xs relative overflow-hidden highlight-green-gradient"
-      >
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-white/90">
+    <div className="grid grid-cols-2 gap-3.5 h-full">
+      {/* 1. Active Employees */}
+      <Card className="p-4 sm:p-5 rounded-xl flex flex-col justify-between">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-medium text-muted-foreground">
             Total Employees
           </span>
-          <div className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center text-white backdrop-blur-xs">
-            <Users className="h-4 w-4" />
-          </div>
+          <Users className="h-4 w-4 text-primary shrink-0" strokeWidth={1.75} />
         </div>
 
-        <div className="space-y-2 mt-4 sm:mt-6">
-          <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+        <div className="space-y-1.5 mt-4">
+          <div className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground tabular-nums">
             {totalEmployees}
           </div>
-          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold backdrop-blur-xs">
-            <span>Active in system</span>
-          </div>
+          <p className="text-[11px] font-medium text-primary dark:text-[#4ade80]">
+            Active staff accounts
+          </p>
         </div>
       </Card>
 
-      {/* 2. White/Dark Card: Reports Awaiting Review */}
-      <Card className="p-5 rounded-[22px] flex flex-col justify-between shadow-2xs card-saas-hover">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-muted-foreground">
-            Reports Awaiting Review
+      {/* 2. Reports Awaiting Review */}
+      <Card className="p-4 sm:p-5 rounded-xl flex flex-col justify-between">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-medium text-muted-foreground">
+            Awaiting Review
           </span>
-          <div className="h-8 w-8 rounded-full bg-[#EEF4FF] dark:bg-[#172554]/40 flex items-center justify-center text-[#1D60C9] dark:text-[#60a5fa]">
-            <Clock className="h-4 w-4" />
-          </div>
+          <Clock className="h-4 w-4 text-[#1D60C9] dark:text-[#60a5fa] shrink-0" strokeWidth={1.75} />
         </div>
 
-        <div className="space-y-2 mt-4 sm:mt-6">
-          <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-card-foreground">
+        <div className="space-y-1.5 mt-4">
+          <div className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground tabular-nums">
             {awaitingReview}
           </div>
-          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EEF4FF] dark:bg-[#172554]/30 text-[#1D60C9] dark:text-[#60a5fa] text-[11px] font-bold">
-            <span>Pending review</span>
-          </div>
+          <p className="text-[11px] font-medium text-[#1D60C9] dark:text-[#60a5fa]">
+            Pending approval
+          </p>
         </div>
       </Card>
 
-      {/* 3. White/Dark Card: Corrections Pending */}
-      <Card className="p-5 rounded-[22px] flex flex-col justify-between shadow-2xs card-saas-hover">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-muted-foreground">
+      {/* 3. Corrections Pending */}
+      <Card className="p-4 sm:p-5 rounded-xl flex flex-col justify-between">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-medium text-muted-foreground">
             Corrections Pending
           </span>
-          <div className="h-8 w-8 rounded-full bg-[#FDF1F1] dark:bg-[#450a0a]/40 flex items-center justify-center text-[#DC5252] dark:text-[#f87171]">
-            <AlertTriangle className="h-4 w-4" />
-          </div>
+          <AlertTriangle className="h-4 w-4 text-[#DC5252] dark:text-[#f87171] shrink-0" strokeWidth={1.75} />
         </div>
 
-        <div className="space-y-2 mt-4 sm:mt-6">
-          <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-card-foreground">
+        <div className="space-y-1.5 mt-4">
+          <div className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground tabular-nums">
             {correctionsPending}
           </div>
-          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FDF1F1] dark:bg-[#450a0a]/30 text-[#DC5252] dark:text-[#f87171] text-[11px] font-bold">
-            <span>Action required</span>
-          </div>
+          <p className="text-[11px] font-medium text-[#DC5252] dark:text-[#f87171]">
+            {correctionsPending > 0 ? 'Action required' : 'All clear'}
+          </p>
         </div>
       </Card>
 
-      {/* 4. White/Dark Card: Approved Reports */}
-      <Card className="p-5 rounded-[22px] flex flex-col justify-between shadow-2xs card-saas-hover">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-muted-foreground">
+      {/* 4. Approved Today */}
+      <Card className="p-4 sm:p-5 rounded-xl flex flex-col justify-between">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-medium text-muted-foreground">
             Approved Reports
           </span>
-          <div className="h-8 w-8 rounded-full bg-[#E8F5EC] dark:bg-[#183323] flex items-center justify-center text-[#228B4E] dark:text-[#4ade80]">
-            <CheckCircle2 className="h-4 w-4" />
-          </div>
+          <CheckCircle2 className="h-4 w-4 text-primary shrink-0" strokeWidth={1.75} />
         </div>
 
-        <div className="space-y-2 mt-4 sm:mt-6">
-          <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-card-foreground">
+        <div className="space-y-1.5 mt-4">
+          <div className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground tabular-nums">
             {approvedReports}
           </div>
-          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E8F5EC] dark:bg-[#183323] text-[#228B4E] dark:text-[#4ade80] text-[11px] font-bold">
-            <span>Verified today</span>
-          </div>
+          <p className="text-[11px] font-medium text-primary dark:text-[#4ade80]">
+            Verified today
+          </p>
         </div>
       </Card>
     </div>

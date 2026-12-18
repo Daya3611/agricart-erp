@@ -159,11 +159,11 @@ export function FieldDailySummaryCard({
             </span>
           </div>
 
-          <div className="p-3 bg-purple-50/60 dark:bg-purple-950/20 rounded-xl border border-purple-200 dark:border-purple-900/40 text-center">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-purple-800 dark:text-purple-300 block">
+          <div className="p-3 bg-muted/40 rounded-xl border border-border text-center tabular-nums">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block">
               Total Contacts
             </span>
-            <span className="text-xl font-black text-purple-900 dark:text-purple-200 mt-0.5 block">
+            <span className="text-xl font-bold text-foreground mt-0.5 block">
               {summary.totalParticipantContacts}
             </span>
             <span className="text-[10px] text-muted-foreground font-medium">
@@ -207,19 +207,19 @@ export function FieldDailySummaryCard({
 
         {/* Finalization GPS coordinates */}
         {finalizationGps && (
-          <div className="p-3 bg-slate-50 dark:bg-slate-900/40 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
-            <div className="flex items-center gap-2">
+          <div className="p-3 bg-muted/40 rounded-xl border border-border flex items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2 min-w-0">
               <MapPin className="h-4 w-4 text-primary shrink-0" />
-              <div>
+              <div className="min-w-0">
                 <span className="font-bold text-foreground block">Finalization GPS Recorded</span>
-                <span className="text-muted-foreground text-[11px]">{formatGpsCoordinates(finalizationGps)}</span>
+                <span className="text-muted-foreground text-[11px] truncate block">{formatGpsCoordinates(finalizationGps)}</span>
               </div>
             </div>
             <a
               href={getGoogleMapsUrl(finalizationGps) || '#'}
               target="_blank"
               rel="noreferrer"
-              className="text-xs font-bold text-primary hover:underline"
+              className="text-xs font-bold text-primary hover:underline shrink-0"
             >
               View on Map
             </a>
@@ -227,7 +227,7 @@ export function FieldDailySummaryCard({
         )}
 
         {gpsStatus && (
-          <p className="text-xs text-primary font-medium flex items-center gap-1.5 animate-pulse">
+          <p className="text-xs text-primary font-medium flex items-center gap-1.5">
             <Navigation className="h-3.5 w-3.5" />
             <span>{gpsStatus}</span>
           </p>

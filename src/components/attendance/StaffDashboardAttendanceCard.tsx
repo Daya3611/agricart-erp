@@ -373,19 +373,19 @@ export function StaffDashboardAttendanceCard({
   const logoutLoc = currentSession?.logoutLocation || currentSession?.logoutGps;
 
   return (
-    <Card className={`p-5 sm:p-6 rounded-[22px] bg-card border border-border shadow-2xs space-y-5 transition-all ${className}`}>
+    <Card className={`p-5 sm:p-6 rounded-xl bg-card border border-border space-y-5 transition-colors ${className}`}>
       {/* Top Header: Title, Timezone & Status Badges */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-border">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0 border border-primary/20">
+          <div className="h-10 w-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 border border-primary/20">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h3 className="text-sm font-extrabold text-foreground tracking-tight">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-sm font-bold text-foreground tracking-tight">
                 Staff Daily Attendance
               </h3>
-              <Badge variant="outline" className="text-[10px] font-bold text-muted-foreground border-border px-2 py-0">
+              <Badge variant="outline" className="text-[10px] font-semibold text-muted-foreground border-border px-2 py-0">
                 Asia/Kolkata (IST)
               </Badge>
             </div>
@@ -399,12 +399,12 @@ export function StaffDashboardAttendanceCard({
         <div className="flex items-center gap-2 flex-wrap">
           {/* Sync indicator */}
           {isOnline ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900/60">
               <Wifi className="h-3 w-3" />
               {currentSession?.syncStatus === 'saved_offline' ? 'Pending Sync' : 'Synced'}
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-900/60">
               <WifiOff className="h-3 w-3" />
               Offline Mode
             </span>
@@ -412,25 +412,25 @@ export function StaffDashboardAttendanceCard({
 
           {/* Primary Attendance Status Pill */}
           {isActive ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-[#E8F5EC] text-[#228B4E] dark:bg-[#183323] dark:text-[#4ade80] border border-[#CDE7D4]">
-              <span className="h-2 w-2 rounded-full bg-[#228B4E] animate-ping" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold bg-[#E8F5EC] text-[#228B4E] dark:bg-[#183323] dark:text-[#4ade80] border border-[#CDE7D4] dark:border-emerald-800">
+              <span className="h-2 w-2 rounded-full bg-[#228B4E]" />
               Logged In
             </span>
           ) : isClosed ? (
             isSystemClosed ? (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-[#FEF7E8] text-[#D99A28] dark:bg-[#451a03]/40 dark:text-[#fbbf24] border border-[#F6E6C4]">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold bg-[#FEF7E8] text-[#D99A28] dark:bg-[#451a03]/40 dark:text-[#fbbf24] border border-[#F6E6C4] dark:border-amber-900">
                 <AlertTriangle className="h-3.5 w-3.5" />
                 System Closed
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-[#EEF4FF] text-[#1D60C9] dark:bg-[#172554]/40 dark:text-[#60a5fa] border border-[#D4E4FC]">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold bg-[#EEF4FF] text-[#1D60C9] dark:bg-[#172554]/40 dark:text-[#60a5fa] border border-[#D4E4FC] dark:border-sky-900">
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 Day Completed
               </span>
             )
           ) : (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-muted text-muted-foreground border border-border">
-              <span className="h-2 w-2 rounded-full bg-slate-400" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold bg-muted text-muted-foreground border border-border">
+              <span className="h-2 w-2 rounded-full bg-muted-foreground" />
               Not Logged In
             </span>
           )}
@@ -445,7 +445,7 @@ export function StaffDashboardAttendanceCard({
               ? 'bg-rose-50 border-rose-200 text-rose-800 dark:bg-rose-950/30 dark:border-rose-900 dark:text-rose-300'
               : statusMessage.type === 'success'
               ? 'bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-950/30 dark:border-emerald-900 dark:text-emerald-300'
-              : 'bg-blue-50 border-blue-200 text-blue-800 dark:bg-blue-950/30 dark:border-blue-900 dark:text-blue-300'
+              : 'bg-sky-50 border-sky-200 text-sky-800 dark:bg-sky-950/30 dark:border-sky-900 dark:text-sky-300'
           }`}
         >
           <div className="flex items-center gap-2">
@@ -454,7 +454,7 @@ export function StaffDashboardAttendanceCard({
             ) : statusMessage.type === 'success' ? (
               <CheckCircle2 className="h-4 w-4 shrink-0" />
             ) : (
-              <Navigation className="h-4 w-4 shrink-0 animate-pulse" />
+              <Navigation className="h-4 w-4 shrink-0" />
             )}
             <span className="font-medium">{statusMessage.text}</span>
           </div>
@@ -469,11 +469,11 @@ export function StaffDashboardAttendanceCard({
       )}
 
       {/* 4 Mini Cards Overview: Status, Duration, Accuracy, Sync */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 tabular-nums">
         {/* Card 1: Today's Status */}
-        <div className="p-3 rounded-2xl bg-muted/40 border border-border space-y-1">
-          <div className="text-[11px] font-bold text-muted-foreground">Today's Status</div>
-          <div className="text-sm font-extrabold text-foreground truncate">
+        <div className="p-3 rounded-xl bg-muted/40 border border-border space-y-1">
+          <div className="text-[11px] font-bold text-muted-foreground">Today&apos;s Status</div>
+          <div className="text-sm font-bold text-foreground truncate">
             {isActive ? 'Logged In' : isClosed ? (isSystemClosed ? 'System Closed' : 'Day Completed') : 'Not Logged In'}
           </div>
           <span className="text-[10px] text-muted-foreground block">
@@ -482,9 +482,9 @@ export function StaffDashboardAttendanceCard({
         </div>
 
         {/* Card 2: Working Duration */}
-        <div className="p-3 rounded-2xl bg-muted/40 border border-border space-y-1">
+        <div className="p-3 rounded-xl bg-muted/40 border border-border space-y-1">
           <div className="text-[11px] font-bold text-muted-foreground">Working Duration</div>
-          <div className="text-sm font-extrabold text-foreground truncate">
+          <div className="text-sm font-bold text-foreground truncate">
             {calculateDisplayDuration()}
           </div>
           <span className="text-[10px] text-muted-foreground block">
@@ -493,9 +493,9 @@ export function StaffDashboardAttendanceCard({
         </div>
 
         {/* Card 3: GPS Accuracy */}
-        <div className="p-3 rounded-2xl bg-muted/40 border border-border space-y-1">
+        <div className="p-3 rounded-xl bg-muted/40 border border-border space-y-1">
           <div className="text-[11px] font-bold text-muted-foreground">GPS Accuracy</div>
-          <div className="text-sm font-extrabold text-foreground truncate">
+          <div className="text-sm font-bold text-foreground truncate">
             {loginLoc?.accuracy ? `±${Math.round(loginLoc.accuracy)}m` : 'Browser GPS'}
           </div>
           <span className="text-[10px] text-primary font-semibold block">
@@ -504,9 +504,9 @@ export function StaffDashboardAttendanceCard({
         </div>
 
         {/* Card 4: Synchronization */}
-        <div className="p-3 rounded-2xl bg-muted/40 border border-border space-y-1">
+        <div className="p-3 rounded-xl bg-muted/40 border border-border space-y-1">
           <div className="text-[11px] font-bold text-muted-foreground">Sync Status</div>
-          <div className="text-sm font-extrabold text-foreground truncate">
+          <div className="text-sm font-bold text-foreground truncate">
             {currentSession?.syncStatus === 'saved_offline' ? 'Saved Offline' : currentSession ? 'Synced to Cloud' : 'Ready'}
           </div>
           <span className="text-[10px] text-muted-foreground block truncate">
@@ -518,10 +518,10 @@ export function StaffDashboardAttendanceCard({
       {/* 2-Column Section: Login Details vs Logout Details */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Box A: Login Details */}
-        <div className="p-4 rounded-2xl bg-muted/20 border border-border space-y-3">
+        <div className="p-4 rounded-xl bg-muted/20 border border-border space-y-3">
           <div className="flex items-center justify-between border-b border-border/60 pb-2">
             <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
-              <LogIn className="h-4 w-4 text-[#228B4E]" />
+              <LogIn className="h-4 w-4 text-primary" />
               Login Details
             </span>
             {loginLoc && (
@@ -530,7 +530,7 @@ export function StaffDashboardAttendanceCard({
                 variant="outline"
                 size="sm"
                 onClick={() => handleOpenMap(loginLoc)}
-                className="h-7 px-2.5 rounded-full text-[11px] font-semibold border-border hover:bg-muted gap-1 shadow-2xs"
+                className="h-7 px-2.5 rounded-md text-[11px] font-semibold border-border hover:bg-muted gap-1"
               >
                 <MapPin className="h-3 w-3 text-primary" />
                 View Location
@@ -542,7 +542,7 @@ export function StaffDashboardAttendanceCard({
           <div className="space-y-1.5 text-xs">
             <div className="flex items-center justify-between">
               <span className="text-muted-foreground">Login Time:</span>
-              <span className="font-extrabold text-foreground">
+              <span className="font-bold text-foreground tabular-nums">
                 {currentSession?.loginTimestamp
                   ? formatCapturedTime(currentSession.loginTimestamp)
                   : 'Not logged in yet'}
@@ -557,7 +557,7 @@ export function StaffDashboardAttendanceCard({
                 status={currentSession?.loginLocationStatus}
               />
             ) : (
-              <div className="p-3 rounded-xl bg-card border border-dashed border-border text-[11px] text-muted-foreground text-center">
+              <div className="p-3 rounded-lg bg-card border border-dashed border-border text-[11px] text-muted-foreground text-center">
                 Click <strong>Login</strong> to capture your initial GPS coordinates and address.
               </div>
             )}
@@ -565,10 +565,10 @@ export function StaffDashboardAttendanceCard({
         </div>
 
         {/* Box B: Logout Details */}
-        <div className="p-4 rounded-2xl bg-muted/20 border border-border space-y-3">
+        <div className="p-4 rounded-xl bg-muted/20 border border-border space-y-3">
           <div className="flex items-center justify-between border-b border-border/60 pb-2">
             <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
-              <LogOut className="h-4 w-4 text-[#DC5252]" />
+              <LogOut className="h-4 w-4 text-destructive" />
               Logout Details
             </span>
             {logoutLoc && !isSystemClosed && (
@@ -577,9 +577,9 @@ export function StaffDashboardAttendanceCard({
                 variant="outline"
                 size="sm"
                 onClick={() => handleOpenMap(logoutLoc)}
-                className="h-7 px-2.5 rounded-full text-[11px] font-semibold border-border hover:bg-muted gap-1 shadow-2xs"
+                className="h-7 px-2.5 rounded-md text-[11px] font-semibold border-border hover:bg-muted gap-1"
               >
-                <MapPin className="h-3 w-3 text-rose-600" />
+                <MapPin className="h-3 w-3 text-destructive" />
                 View Location
                 <ExternalLink className="h-2.5 w-2.5 text-muted-foreground" />
               </Button>
@@ -589,7 +589,7 @@ export function StaffDashboardAttendanceCard({
           <div className="space-y-1.5 text-xs">
             <div className="flex items-center justify-between">
               <span className="text-muted-foreground">Logout Time:</span>
-              <span className="font-extrabold text-foreground">
+              <span className="font-bold text-foreground tabular-nums">
                 {isSystemClosed
                   ? '11:59:59 PM (System Closed)'
                   : currentSession?.logoutTimestamp
@@ -601,7 +601,7 @@ export function StaffDashboardAttendanceCard({
             </div>
 
             {isSystemClosed ? (
-              <div className="p-3 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 text-[11px] text-amber-800 dark:text-amber-300 space-y-1">
+              <div className="p-3 rounded-lg bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/60 text-[11px] text-amber-800 dark:text-amber-300 space-y-1">
                 <div className="font-bold flex items-center gap-1.5">
                   <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
                   System Closed at Midnight Boundary
@@ -618,12 +618,12 @@ export function StaffDashboardAttendanceCard({
                 status={currentSession?.logoutLocationStatus || undefined}
               />
             ) : isActive ? (
-              <div className="p-3 rounded-xl bg-card border border-border text-[11px] text-muted-foreground flex items-center justify-between">
+              <div className="p-3 rounded-lg bg-card border border-border text-[11px] text-muted-foreground flex items-center justify-between tabular-nums">
                 <span>Working in progress...</span>
                 <span className="text-primary font-bold">{activeElapsedMinutes}m elapsed</span>
               </div>
             ) : (
-              <div className="p-3 rounded-xl bg-card border border-dashed border-border text-[11px] text-muted-foreground text-center">
+              <div className="p-3 rounded-lg bg-card border border-dashed border-border text-[11px] text-muted-foreground text-center">
                 Logout details will be captured upon ending your attendance day.
               </div>
             )}
@@ -636,7 +636,7 @@ export function StaffDashboardAttendanceCard({
         <div className="text-xs text-muted-foreground">
           {isClosed ? (
             <span className="inline-flex items-center gap-1.5 text-foreground font-semibold">
-              <CheckCircle2 className="h-4 w-4 text-[#228B4E]" />
+              <CheckCircle2 className="h-4 w-4 text-primary" />
               Attendance for today ({currentSession?.date || getOperationalDateString()}) is completed. Both actions are locked.
             </span>
           ) : isActive ? (
@@ -657,7 +657,7 @@ export function StaffDashboardAttendanceCard({
               type="button"
               onClick={handleLogin}
               disabled={actionLoading || loading}
-              className="w-full sm:w-auto bg-[#228B4E] hover:bg-[#176638] text-white font-bold text-xs h-10 px-6 rounded-full flex items-center justify-center gap-2 shadow-xs transition-all"
+              className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs h-10 px-5 rounded-lg flex items-center justify-center gap-2"
             >
               <LogIn className={`h-4 w-4 ${actionLoading ? 'animate-spin' : ''}`} />
               <span>{actionLoading ? 'Capturing GPS & Logging In...' : 'Login (Start Attendance)'}</span>
@@ -668,7 +668,7 @@ export function StaffDashboardAttendanceCard({
               type="button"
               onClick={handleLogout}
               disabled={actionLoading || loading}
-              className="w-full sm:w-auto bg-[#DC5252] hover:bg-[#b93838] text-white font-bold text-xs h-10 px-6 rounded-full flex items-center justify-center gap-2 shadow-xs transition-all"
+              className="w-full sm:w-auto bg-destructive hover:bg-destructive/90 text-white font-semibold text-xs h-10 px-5 rounded-lg flex items-center justify-center gap-2"
             >
               <LogOut className={`h-4 w-4 ${actionLoading ? 'animate-spin' : ''}`} />
               <span>{actionLoading ? 'Capturing GPS & Logging Out...' : 'Logout (End Attendance)'}</span>
@@ -678,9 +678,9 @@ export function StaffDashboardAttendanceCard({
             <Button
               type="button"
               disabled
-              className="w-full sm:w-auto bg-muted text-muted-foreground font-semibold text-xs h-10 px-6 rounded-full flex items-center justify-center gap-2 cursor-not-allowed opacity-80"
+              className="w-full sm:w-auto bg-muted text-muted-foreground font-semibold text-xs h-10 px-5 rounded-lg flex items-center justify-center gap-2 cursor-not-allowed opacity-80"
             >
-              <CheckCircle2 className="h-4 w-4 text-[#228B4E]" />
+              <CheckCircle2 className="h-4 w-4 text-primary" />
               <span>Attendance Completed</span>
             </Button>
           )}

@@ -20,7 +20,7 @@ import {
   Play,
   Square,
 } from 'lucide-react';
-import { DailyReport, UserProfile, AttendanceSession } from '@/types';
+import { DailyReport, UserProfile, AttendanceSession, StaffWorkStats } from '@/types';
 import { VertixWelcomeHeader } from '@/components/dashboard/VertixWelcomeHeader';
 import { VertixBalanceCard } from '@/components/dashboard/VertixBalanceCard';
 import { VertixStatGrid } from '@/components/dashboard/VertixStatGrid';
@@ -38,22 +38,35 @@ export default function StaffDashboardPage() {
   const [todayLeave, setTodayLeave] = useState<any | null>(null);
   const [reports, setReports] = useState<DailyReport[]>([]);
   const [attendanceSession, setAttendanceSession] = useState<AttendanceSession | null>(null);
+  const [staffStats, setStaffStats] = useState<StaffWorkStats | null>(null);
+  const [statsLoading, setStatsLoading] = useState(true);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [selectedReport, setSelectedReport] = useState<DailyReport | null>(null);
 
   const todayStr = getTodayDateString();
 
   const loadStaffData = async () => {
     setLoading(true);
+    setStatsLoading(true);
+    setError(null);
     try {
-      // 1. Authenticated session user
-      const sessRes = await fetch('/api/auth/session');
-      const sessData = await sessRes.json();
+      const [sessRes, repRes, leavesRes, attRes, statsRes] = await Promise.all([
+        fetch('/api/auth/session'),
+        fetch('/api/reports'),
+        fetch('/api/leaves'),
+        fetch('/api/attendance/current').catch(() => null),
+        fetch('/api/staff/stats').catch(() => null),
+      ]);
+
+      const [sessData, repData, leavesData] = await Promise.all([
+        sessRes.json(),
+        repRes.json(),
+        leavesRes.json(),
+      ]);
+
       if (sessData.authenticated) setUser(sessData.user);
 
-      // 2. Fetch reports for this authenticated staff user only
-      const repRes = await fetch('/api/reports');
-      const repData = await repRes.json();
       if (repData.reports) {
         setReports(repData.reports);
         const foundToday = repData.reports.find(
@@ -62,9 +75,6 @@ export default function StaffDashboardPage() {
         if (foundToday) setTodayReport(foundToday);
       }
 
-      // 3. Fetch leaves to see if staff is on approved leave today
-      const leavesRes = await fetch('/api/leaves');
-      const leavesData = await leavesRes.json();
       if (leavesData.leaves) {
         const activeLeave = leavesData.leaves.find(
           (l: any) =>
@@ -75,20 +85,25 @@ export default function StaffDashboardPage() {
         if (activeLeave) setTodayLeave(activeLeave);
       }
 
-      // 4. Fetch today's attendance session
-      try {
-        const attRes = await fetch('/api/attendance/current');
-        const attData = await attRes.json();
-        if (attRes.ok && attData.success) {
+      if (attRes && attRes.ok) {
+        const attData = await attRes.json().catch(() => null);
+        if (attData?.success) {
           setAttendanceSession(attData.session);
         }
-      } catch (attErr) {
-        console.warn('Failed to load current attendance session:', attErr);
+      }
+
+      if (statsRes && statsRes.ok) {
+        const statsData = await statsRes.json().catch(() => null);
+        if (statsData?.success && statsData.stats) {
+          setStaffStats(statsData.stats);
+        }
       }
     } catch (err) {
       console.error('Failed to load staff dashboard data:', err);
+      setError('Unable to load latest dashboard records. Please try refreshing.');
     } finally {
       setLoading(false);
+      setStatsLoading(false);
     }
   };
 
@@ -163,27 +178,27 @@ export default function StaffDashboardPage() {
     const activitiesList = Array.isArray((todayReport as any)?.fieldActivities)
       ? (todayReport as any).fieldActivities
       : Array.isArray((todayReport as any)?.activities)
-      ? (todayReport as any).activities
-      : [];
+        ? (todayReport as any).activities
+        : [];
     const inProgressActivity = activitiesList.find((a: any) => isActivityInProgress(a));
     if (inProgressActivity) {
       return (
-        <div className="p-5 rounded-[22px] bg-emerald-50/90 dark:bg-[#132B1C] border border-emerald-300 dark:border-[#1E4A2E] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-2xs">
-          <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold border border-emerald-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-600 animate-ping" />
+        <div className="p-4 sm:p-5 rounded-xl bg-emerald-50/90 dark:bg-[#132B1C] border border-emerald-300 dark:border-[#1E4A2E] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-2xs">
+          <div className="space-y-1 min-w-0">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 text-xs font-semibold border border-emerald-300">
+              <span className="h-2 w-2 rounded-full bg-emerald-600" />
               Active Field Activity In Progress
             </span>
-            <h2 className="text-base font-extrabold text-foreground">
+            <h2 className="text-base font-bold text-foreground">
               Activity #{inProgressActivity.slotNumber}: {inProgressActivity.activityNameLabel || inProgressActivity.activityName?.replace(/_/g, ' ')}
             </h2>
             <p className="text-xs text-muted-foreground">
-              Started at {inProgressActivity.activityStartAt ? new Date(inProgressActivity.activityStartAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true }) : 'recently'}. Field activities operate independently of attendance and continue until completed.
+              Started at {inProgressActivity.activityStartAt ? new Date(inProgressActivity.activityStartAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true }) : 'recently'}. Field activities continue until completed.
             </p>
           </div>
-          <Link href={todayReport ? `/staff/daily-report?id=${todayReport.id}` : '/staff/daily-report'} className="w-full md:w-auto">
-            <Button className="w-full md:w-auto bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs h-10 px-5 rounded-full shadow-xs">
-              <Square className="h-4 w-4 mr-1.5 fill-white" /> Continue &amp; End Activity
+          <Link href={todayReport ? `/staff/daily-report?id=${todayReport.id}` : '/staff/daily-report'} className="w-full md:w-auto shrink-0">
+            <Button className="w-full md:w-auto bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs h-9 px-4 rounded-lg">
+              <Square className="h-3.5 w-3.5 fill-white" /> Continue &amp; End Activity
             </Button>
           </Link>
         </div>
@@ -193,22 +208,22 @@ export default function StaffDashboardPage() {
     if (!todayReport) {
       if (todayLeave) {
         return (
-          <div className="p-5 rounded-[22px] bg-[#EEF4FF] dark:bg-[#152338] border border-[#D4E4FC] dark:border-[#1D3C63] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-2xs">
+          <div className="p-4 sm:p-5 rounded-xl bg-[#EEF4FF] dark:bg-[#152338] border border-[#D4E4FC] dark:border-[#1D3C63] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-2xs">
             <div className="space-y-1">
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D4E4FC] dark:bg-[#1D60C9]/25 text-[#1D60C9] dark:text-[#60A5FA] text-xs font-bold mb-1">
+              <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#D4E4FC] dark:bg-[#1D60C9]/25 text-[#1D60C9] dark:text-[#60A5FA] text-xs font-semibold mb-1">
                 On Approved Leave Today
               </span>
-              <h2 className="text-base font-extrabold text-foreground">
-                You are on authorized {todayLeave.leaveType.toUpperCase()} leave ({todayStr})
+              <h2 className="text-base font-bold text-foreground">
+                Authorized {todayLeave.leaveType.toUpperCase()} leave ({todayStr})
               </h2>
               <p className="text-xs text-muted-foreground">
-                Leave duration: <span className="font-bold text-foreground">{todayLeave.daysCount} day(s)</span>. Exempt from submitting a daily report today.
+                Leave duration: <span className="font-semibold text-foreground tabular-nums">{todayLeave.daysCount} day(s)</span>. Exempt from submitting a daily report today.
               </p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <Link href="/staff/leaves">
-                <Button variant="outline" size="sm" className="font-semibold text-xs rounded-full border-border text-foreground bg-card hover:bg-muted">
-                  <CalendarOff className="h-4 w-4 mr-1.5" /> View My Leaves
+                <Button variant="outline" size="sm">
+                  <CalendarOff className="h-4 w-4" /> View My Leaves
                 </Button>
               </Link>
             </div>
@@ -217,22 +232,22 @@ export default function StaffDashboardPage() {
       }
 
       return (
-        <div className="p-5 sm:p-6 rounded-[22px] bg-card border border-border flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-2xs card-saas-hover">
+        <div className="p-4 sm:p-5 rounded-xl bg-card border border-border flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-2xs">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FEF7E8] dark:bg-[#D99A28]/20 text-[#D99A28] dark:text-[#FBBF24] text-xs font-bold">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#FEF7E8] dark:bg-[#D99A28]/20 text-[#D99A28] dark:text-[#FBBF24] text-xs font-semibold tabular-nums">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D99A28] dark:bg-[#FBBF24]" />
               Today&apos;s Report Pending ({todayStr})
             </span>
-            <h2 className="text-lg font-extrabold text-foreground">
-              Ready to submit today&apos;s field activity report?
+            <h2 className="text-base sm:text-lg font-bold text-foreground">
+              Submit today&apos;s field activity report
             </h2>
             <p className="text-xs text-muted-foreground">
-              Daily submission deadline is <span className="font-bold text-primary">07:00 PM IST</span>. Log visited farmers, activities, and photo evidence.
+              Daily submission deadline is <span className="font-semibold text-primary">07:00 PM IST</span>. Log visited farmers, activities, and photo evidence.
             </p>
           </div>
-          <Link href="/staff/daily-report" className="w-full md:w-auto">
-            <Button className="w-full md:w-auto bg-[#228B4E] hover:bg-[#176638] text-white font-bold text-xs h-10 px-5 rounded-full shadow-xs">
-              <PlusCircle className="h-4 w-4 mr-1.5" /> Submit Daily Report
+          <Link href="/staff/daily-report" className="w-full md:w-auto shrink-0">
+            <Button className="w-full md:w-auto" size="default">
+              <PlusCircle className="h-4 w-4" /> Submit Daily Report
             </Button>
           </Link>
         </div>
@@ -241,21 +256,21 @@ export default function StaffDashboardPage() {
 
     if (todayReport.status === 'draft') {
       return (
-        <div className="p-5 rounded-[22px] bg-[#FEF7E8] dark:bg-[#2A2315] border border-[#F6E6C4] dark:border-[#4E3D1F] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-2xs">
+        <div className="p-4 sm:p-5 rounded-xl bg-[#FEF7E8] dark:bg-[#2A2315] border border-[#F6E6C4] dark:border-[#4E3D1F] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-2xs">
           <div className="space-y-1">
-            <span className="inline-block px-2.5 py-0.5 rounded-full bg-card text-[#D99A28] dark:text-[#FBBF24] text-xs font-bold border border-border/40">
+            <span className="inline-block px-2.5 py-0.5 rounded-md bg-card text-[#D99A28] dark:text-[#FBBF24] text-xs font-semibold border border-border/40">
               Draft In Progress
             </span>
-            <h2 className="text-base font-extrabold text-foreground">
-              You have an unfinished draft for today ({todayStr})
+            <h2 className="text-base font-bold text-foreground">
+              Unfinished draft for today ({todayStr})
             </h2>
             <p className="text-xs text-muted-foreground">
-              Finish entering your field activities and submit before 07:00 PM.
+              Finish entering your field activities and submit before 07:00 PM IST.
             </p>
           </div>
-          <Link href={`/staff/daily-report?id=${todayReport.id}`} className="w-full md:w-auto">
-            <Button className="w-full md:w-auto bg-[#D99A28] hover:bg-[#b8801d] text-white font-bold text-xs h-10 px-5 rounded-full shadow-xs">
-              <FileEdit className="h-4 w-4 mr-1.5" /> Continue Draft
+          <Link href={`/staff/daily-report?id=${todayReport.id}`} className="w-full md:w-auto shrink-0">
+            <Button className="w-full md:w-auto bg-[#D99A28] hover:bg-[#b8801d] text-white font-semibold text-xs h-9 px-4 rounded-lg">
+              <FileEdit className="h-4 w-4" /> Continue Draft
             </Button>
           </Link>
         </div>
@@ -267,21 +282,21 @@ export default function StaffDashboardPage() {
       todayReport.status === 'edit_requested'
     ) {
       return (
-        <div className="p-5 rounded-[22px] bg-[#FDF1F1] dark:bg-[#2C1919] border border-[#F8D2D2] dark:border-[#4D2323] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-2xs">
+        <div className="p-4 sm:p-5 rounded-xl bg-[#FDF1F1] dark:bg-[#2C1919] border border-[#F8D2D2] dark:border-[#4D2323] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-2xs">
           <div className="space-y-1">
-            <span className="inline-block px-2.5 py-0.5 rounded-full bg-card text-[#DC5252] dark:text-[#F87171] text-xs font-bold border border-border/40">
+            <span className="inline-block px-2.5 py-0.5 rounded-md bg-card text-[#DC5252] dark:text-[#F87171] text-xs font-semibold border border-border/40">
               Action Required: Reviewer Requested Correction
             </span>
-            <h2 className="text-base font-extrabold text-foreground">
+            <h2 className="text-base font-bold text-foreground">
               Correction Requested on Today&apos;s Report
             </h2>
             <p className="text-xs text-muted-foreground">
               &quot;{todayReport.editRequest?.reason || todayReport.reviewComments || 'Please review and update field evidence.'}&quot;
             </p>
           </div>
-          <Link href={`/staff/daily-report?id=${todayReport.id}`} className="w-full md:w-auto">
-            <Button className="w-full md:w-auto bg-[#DC5252] hover:bg-[#b93838] text-white font-bold text-xs h-10 px-5 rounded-full shadow-xs">
-              <RotateCcw className="h-4 w-4 mr-1.5" /> Edit &amp; Resubmit
+          <Link href={`/staff/daily-report?id=${todayReport.id}`} className="w-full md:w-auto shrink-0">
+            <Button variant="destructive" className="w-full md:w-auto">
+              <RotateCcw className="h-4 w-4" /> Edit &amp; Resubmit
             </Button>
           </Link>
         </div>
@@ -290,23 +305,24 @@ export default function StaffDashboardPage() {
 
     // Report already submitted / approved
     return (
-      <div className="p-5 rounded-[22px] bg-[#E8F5EC] dark:bg-[#132B1C] border border-[#CDE7D4] dark:border-[#1E4A2E] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-2xs">
+      <div className="p-4 sm:p-5 rounded-xl bg-[#E8F5EC] dark:bg-[#132B1C] border border-[#CDE7D4] dark:border-[#1E4A2E] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-2xs">
         <div className="space-y-1">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-card text-[#228B4E] dark:text-[#34D399] text-xs font-bold border border-border/40">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-card text-[#228B4E] dark:text-[#34D399] text-xs font-semibold border border-border/40">
             <CheckCircle2 className="h-3.5 w-3.5" />
-            Report {todayReport.status === 'approved' ? 'Approved & Verified' : 'Submitted Successfully'}
+            Report {todayReport.status === 'approved' ? 'Approved & Verified' : 'Submitted'}
           </span>
-          <h2 className="text-base font-extrabold text-foreground">
-            Today&apos;s report ({todayStr}) is on file!
+          <h2 className="text-base font-bold text-foreground">
+            Today&apos;s report ({todayStr}) is on file
           </h2>
           <p className="text-xs text-muted-foreground">
-            {todayReport.farmersVisited || 0} farmers visited • {todayReport.activities?.substring(0, 60)}...
+            {todayReport.farmersVisited || 0} farmers visited • {(todayReport.activities || '').substring(0, 70)}
           </p>
         </div>
         <Button
           onClick={() => setSelectedReport(todayReport)}
           variant="outline"
-          className="bg-card hover:bg-muted border-[#CDE7D4] dark:border-[#1E4A2E] text-primary font-bold text-xs h-9 px-4 rounded-full"
+          size="sm"
+          className="border-[#CDE7D4] dark:border-[#1E4A2E] text-primary shrink-0"
         >
           View Report
         </Button>
@@ -315,8 +331,8 @@ export default function StaffDashboardPage() {
   };
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-300">
-      {/* 1. Welcome Section: Name, Employee ID, Department, Center, Submission Deadline */}
+    <div className="space-y-5 sm:space-y-6">
+      {/* 1. Welcome Section */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <VertixWelcomeHeader
           user={user}
@@ -327,23 +343,29 @@ export default function StaffDashboardPage() {
           submissionDeadline="07:00 PM IST"
         />
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <Link href="/staff/daily-report">
-            <Button className="bg-[#228B4E] hover:bg-[#176638] text-white font-semibold text-xs h-9 px-4 rounded-full shadow-xs">
-              <PlusCircle className="h-3.5 w-3.5 mr-1.5" /> New Report
+            <Button size="sm">
+              <PlusCircle className="h-3.5 w-3.5" /> New Report
             </Button>
           </Link>
           <Button
             onClick={loadStaffData}
             variant="outline"
             size="sm"
-            className="bg-card hover:bg-muted border-border text-foreground font-semibold text-xs h-9 px-3.5 rounded-full shadow-2xs"
+            disabled={loading}
           >
-            <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
           </Button>
         </div>
       </div>
+
+      {error && (
+        <div className="p-3 rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/30 text-xs font-medium text-rose-800 dark:text-rose-200">
+          {error}
+        </div>
+      )}
 
       {/* 2. Today's Overview & Action Banner */}
       {renderTodayActionBanner()}
@@ -369,6 +391,8 @@ export default function StaffDashboardPage() {
             todayReport={todayReport}
             todayLeave={todayLeave}
             attendanceSession={attendanceSession}
+            staffStats={staffStats}
+            statsLoading={statsLoading}
             onAttendanceClick={() => {
               const el = document.getElementById('attendance-card');
               if (el) {
@@ -410,101 +434,80 @@ export default function StaffDashboardPage() {
         onSelectReport={(report) => setSelectedReport(report)}
       />
 
-      {/* 5. Existing Action Buttons / Shortcuts: Reusing existing card positions and dimensions */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
-        {/* Action 1: Submit Daily Report */}
-        <Link href="/staff/daily-report">
-          <div className="p-4 bg-card rounded-[20px] border border-border hover:border-primary/40 transition-all flex items-center justify-between shadow-2xs group card-saas-hover">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-full bg-[#E8F5EC] dark:bg-[#173822] text-[#228B4E] dark:text-[#34D399] flex items-center justify-center group-hover:bg-[#d2ecd9] dark:group-hover:bg-[#1E4A2E] transition-colors">
-                <FileEdit className="h-4 w-4" />
-              </div>
-              <div>
-                <span className="text-xs font-bold text-card-foreground block leading-tight">Submit Report</span>
-                <span className="text-[11px] text-muted-foreground font-medium">Daily Log</span>
-              </div>
-            </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
-          </div>
-        </Link>
-
-        {/* Action 2: My Reports */}
-        <Link href="/staff/report-history">
-          <div className="p-4 bg-card rounded-[20px] border border-border hover:border-primary/40 transition-all flex items-center justify-between shadow-2xs group card-saas-hover">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-full bg-[#EEF4FF] dark:bg-[#17253D] text-[#1D60C9] dark:text-[#60A5FA] flex items-center justify-center group-hover:bg-[#dce9fc] dark:group-hover:bg-[#1E355B] transition-colors">
+      {/* 5. Staff Quick Shortcuts */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <Link href="/staff/report-history" className="block">
+          <div className="p-3.5 bg-card rounded-xl border border-border hover:border-primary/40 transition-colors flex items-center justify-between gap-2 shadow-2xs group">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="h-8 w-8 rounded-lg bg-[#EEF4FF] dark:bg-[#17253D] text-[#1D60C9] dark:text-[#60A5FA] flex items-center justify-center shrink-0">
                 <FileText className="h-4 w-4" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-card-foreground block leading-tight">My Reports</span>
-                <span className="text-[11px] text-muted-foreground font-medium">{reports.length} total</span>
+              <div className="min-w-0">
+                <span className="text-xs font-semibold text-card-foreground block truncate">My Reports</span>
+                <span className="text-[11px] text-muted-foreground tabular-nums">{reports.length} total</span>
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+            <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary shrink-0" />
           </div>
         </Link>
 
-        {/* Action 3: My Leaves */}
-        <Link href="/staff/leaves">
-          <div className="p-4 bg-card rounded-[20px] border border-border hover:border-primary/40 transition-all flex items-center justify-between shadow-2xs group card-saas-hover">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-full bg-[#F5F0FF] dark:bg-[#251838] text-[#6B21A8] dark:text-[#C084FC] flex items-center justify-center group-hover:bg-[#ece2fc] dark:group-hover:bg-[#341F52] transition-colors">
+        <Link href="/staff/leaves" className="block">
+          <div className="p-3.5 bg-card rounded-xl border border-border hover:border-primary/40 transition-colors flex items-center justify-between gap-2 shadow-2xs group">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="h-8 w-8 rounded-lg bg-muted text-foreground flex items-center justify-center shrink-0">
                 <CalendarOff className="h-4 w-4" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-card-foreground block leading-tight">My Leaves</span>
-                <span className="text-[11px] text-muted-foreground font-medium">Requests</span>
+              <div className="min-w-0">
+                <span className="text-xs font-semibold text-card-foreground block truncate">My Leaves</span>
+                <span className="text-[11px] text-muted-foreground">Requests</span>
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+            <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary shrink-0" />
           </div>
         </Link>
 
-        {/* Action 4: Monthly Report */}
-        <Link href="/staff/reports/monthly">
-          <div className="p-4 bg-card rounded-[20px] border border-border hover:border-primary/40 transition-all flex items-center justify-between shadow-2xs group card-saas-hover">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-full bg-[#E8F5EC] dark:bg-[#173822] text-[#228B4E] dark:text-[#34D399] flex items-center justify-center group-hover:bg-[#d2ecd9] dark:group-hover:bg-[#1E4A2E] transition-colors">
+        <Link href="/staff/reports/monthly" className="block">
+          <div className="p-3.5 bg-card rounded-xl border border-border hover:border-primary/40 transition-colors flex items-center justify-between gap-2 shadow-2xs group">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="h-8 w-8 rounded-lg bg-primary-light text-primary flex items-center justify-center shrink-0">
                 <BarChart3 className="h-4 w-4" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-card-foreground block leading-tight">Monthly Report</span>
-                <span className="text-[11px] text-muted-foreground font-medium">Summary</span>
+              <div className="min-w-0">
+                <span className="text-xs font-semibold text-card-foreground block truncate">Monthly Report</span>
+                <span className="text-[11px] text-muted-foreground">Summary</span>
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+            <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary shrink-0" />
           </div>
         </Link>
 
-        {/* Action 5: Corrections */}
-        <Link href="/staff/corrections">
-          <div className="p-4 bg-card rounded-[20px] border border-border hover:border-primary/40 transition-all flex items-center justify-between shadow-2xs group card-saas-hover">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-full bg-[#FEF7E8] dark:bg-[#2F2415] text-[#D99A28] dark:text-[#FBBF24] flex items-center justify-center group-hover:bg-[#faeccb] dark:group-hover:bg-[#43321C] transition-colors">
+        <Link href="/staff/corrections" className="block">
+          <div className="p-3.5 bg-card rounded-xl border border-border hover:border-primary/40 transition-colors flex items-center justify-between gap-2 shadow-2xs group">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="h-8 w-8 rounded-lg bg-[#FEF7E8] dark:bg-[#2F2415] text-[#D99A28] dark:text-[#FBBF24] flex items-center justify-center shrink-0">
                 <AlertTriangle className="h-4 w-4" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-card-foreground block leading-tight">Corrections</span>
-                <span className="text-[11px] text-muted-foreground font-medium">{correctionsRequired.length} pending</span>
+              <div className="min-w-0">
+                <span className="text-xs font-semibold text-card-foreground block truncate">Corrections</span>
+                <span className="text-[11px] text-muted-foreground tabular-nums">{correctionsRequired.length} pending</span>
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+            <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary shrink-0" />
           </div>
         </Link>
 
-        {/* Action 6: My Profile */}
-        <Link href="/staff/profile">
-          <div className="p-4 bg-card rounded-[20px] border border-border hover:border-primary/40 transition-all flex items-center justify-between shadow-2xs group card-saas-hover">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-full bg-muted text-muted-foreground flex items-center justify-center group-hover:bg-[#E8F5EC] dark:group-hover:bg-[#173822] group-hover:text-primary transition-colors">
+        <Link href="/staff/profile" className="block">
+          <div className="p-3.5 bg-card rounded-xl border border-border hover:border-primary/40 transition-colors flex items-center justify-between gap-2 shadow-2xs group">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="h-8 w-8 rounded-lg bg-muted text-muted-foreground flex items-center justify-center shrink-0">
                 <User className="h-4 w-4" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-card-foreground block leading-tight">My Profile</span>
-                <span className="text-[11px] text-muted-foreground font-medium">{user?.employeeId || 'Settings'}</span>
+              <div className="min-w-0">
+                <span className="text-xs font-semibold text-card-foreground block truncate">My Profile</span>
+                <span className="text-[11px] text-muted-foreground truncate">Account</span>
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+            <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary shrink-0" />
           </div>
         </Link>
       </div>

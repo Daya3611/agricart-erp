@@ -152,10 +152,10 @@ export function LeaveModal({
 
         {/* 1. Employee Selection */}
         <div>
-          <label className="font-bold text-slate-700 block mb-1">Select Employee *</label>
+          <label className="font-semibold text-foreground block mb-1">Select Employee *</label>
           {isStaffOnly ? (
-            <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl flex items-center gap-2 font-bold text-slate-800">
-              <User className="h-4 w-4 text-emerald-600" />
+            <div className="p-3 bg-muted/40 border border-border rounded-lg flex items-center gap-2 font-semibold text-foreground">
+              <User className="h-4 w-4 text-primary" />
               <span>
                 {currentUser.fullName} ({currentUser.employeeId})
               </span>
@@ -164,7 +164,6 @@ export function LeaveModal({
             <Select
               value={selectedStaffUid}
               onChange={(e) => setSelectedStaffUid(e.target.value)}
-              className="rounded-xl"
               required
             >
               <option value="">-- Choose Employee --</option>
@@ -179,19 +178,19 @@ export function LeaveModal({
 
         {/* Department and Center Auto-populated display */}
         {selectedEmp && (
-          <div className="grid grid-cols-2 gap-3 p-3 bg-emerald-50/50 rounded-xl border border-emerald-100/80">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-primary/5 rounded-xl border border-primary/15">
             <div className="flex items-center gap-2">
-              <Building2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+              <Building2 className="h-3.5 w-3.5 text-primary shrink-0" />
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold block">Department</span>
-                <span className="text-xs font-bold text-slate-900">{selectedEmp.departmentName || 'Field Operations'}</span>
+                <span className="text-[10px] text-muted-foreground font-semibold block">Department</span>
+                <span className="text-xs font-bold text-foreground">{selectedEmp.departmentName || 'Field Operations'}</span>
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <MapPin className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+              <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold block">Assigned Center</span>
-                <span className="text-xs font-bold text-slate-900">
+                <span className="text-[10px] text-muted-foreground font-semibold block">Assigned Center</span>
+                <span className="text-xs font-bold text-foreground">
                   {selectedEmp.assignedCenterNames?.[0] || 'Nashik Center'}
                 </span>
               </div>
@@ -201,11 +200,10 @@ export function LeaveModal({
 
         {/* 2. Leave Type */}
         <div>
-          <label className="font-bold text-slate-700 block mb-1">Leave Type *</label>
+          <label className="font-semibold text-foreground block mb-1">Leave Type *</label>
           <Select
             value={leaveType}
             onChange={(e) => setLeaveType(e.target.value as LeaveType)}
-            className="rounded-xl"
             required
           >
             <option value="casual">Casual Leave (CL)</option>
@@ -221,13 +219,13 @@ export function LeaveModal({
         </div>
 
         {/* Half day toggle */}
-        <div className="flex items-center justify-between p-3 bg-slate-50 border border-slate-200/80 rounded-xl">
-          <label className="flex items-center gap-2 cursor-pointer font-bold text-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-muted/40 border border-border rounded-lg">
+          <label className="flex items-center gap-2 cursor-pointer font-semibold text-foreground">
             <input
               type="checkbox"
               checked={isHalfDay}
               onChange={(e) => setIsHalfDay(e.target.checked)}
-              className="rounded text-emerald-600 focus:ring-emerald-500 h-4 w-4"
+              className="rounded text-primary focus:ring-ring h-4 w-4"
             />
             <span>Apply as Half-Day Leave (0.5 Day)</span>
           </label>
@@ -236,7 +234,7 @@ export function LeaveModal({
             <select
               value={halfDayType}
               onChange={(e) => setHalfDayType(e.target.value as any)}
-              className="text-xs rounded-lg border border-slate-200 bg-white px-2 py-1 font-semibold text-slate-800"
+              className="text-xs rounded-lg border border-input bg-background px-2.5 py-1 font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="first_half">First Half (Morning)</option>
               <option value="second_half">Second Half (Afternoon)</option>
@@ -245,9 +243,9 @@ export function LeaveModal({
         </div>
 
         {/* 3. Dates & Duration Calculation */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="font-bold text-slate-700 block mb-1">Start Date *</label>
+            <label className="font-semibold text-foreground block mb-1">Start Date *</label>
             <Input
               type="date"
               value={startDate}
@@ -257,7 +255,7 @@ export function LeaveModal({
           </div>
 
           <div>
-            <label className="font-bold text-slate-700 block mb-1">End Date *</label>
+            <label className="font-semibold text-foreground block mb-1">End Date *</label>
             <Input
               type="date"
               value={endDate}
@@ -270,9 +268,9 @@ export function LeaveModal({
 
         {/* Duration badge */}
         {daysCount > 0 && (
-          <div className="p-2.5 bg-emerald-100/70 border border-emerald-200 rounded-xl flex items-center justify-between text-xs font-bold text-emerald-950">
+          <div className="p-2.5 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 rounded-lg flex items-center justify-between text-xs font-semibold text-emerald-900 dark:text-emerald-200 tabular-nums">
             <span>Calculated Duration:</span>
-            <span className="text-sm font-black text-emerald-800">
+            <span className="text-sm font-bold text-emerald-800 dark:text-emerald-300">
               {daysCount} {daysCount === 1 ? 'Day' : 'Days'}
             </span>
           </div>
@@ -280,20 +278,20 @@ export function LeaveModal({
 
         {/* 4. Reason */}
         <div>
-          <label className="font-bold text-slate-700 block mb-1">Reason / Remarks *</label>
+          <label className="font-semibold text-foreground block mb-1">Reason / Remarks *</label>
           <textarea
             rows={3}
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             placeholder="Explain the purpose or medical/personal reason for this leave..."
-            className="w-full rounded-xl border border-slate-200 p-3 text-xs text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+            className="w-full rounded-lg border border-input bg-background p-3 text-xs text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
             required
           />
         </div>
 
         {/* 5. Supporting Document */}
         <div className="space-y-2.5">
-          <label className="font-bold text-slate-700 block">Supporting Document (Optional)</label>
+          <label className="font-semibold text-foreground block">Supporting Document (Optional)</label>
           <MediaUpload
             entityType="leave"
             entityId={selectedStaffUid || currentUser.uid}
@@ -314,7 +312,7 @@ export function LeaveModal({
         </div>
 
         {/* Actions */}
-        <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+        <div className="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-border">
           <Button
             type="button"
             variant="outline"
@@ -326,7 +324,7 @@ export function LeaveModal({
           <Button
             type="submit"
             disabled={submitting}
-            className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
           >
             {submitting ? 'Saving...' : 'Submit Leave for Approval'}
           </Button>

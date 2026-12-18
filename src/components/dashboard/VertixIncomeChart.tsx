@@ -73,53 +73,53 @@ export function VertixIncomeChart({
   };
 
   return (
-    <Card className="p-6 rounded-[22px] h-full flex flex-col justify-between">
-      {/* Header matching original layout */}
+    <Card className="p-5 sm:p-6 rounded-xl h-full flex flex-col justify-between">
+      {/* Header */}
       <div className="space-y-1 mb-4">
-        <h3 className="text-base font-extrabold text-foreground tracking-tight">
+        <h3 className="text-sm sm:text-base font-bold text-foreground tracking-tight">
           {title}
         </h3>
-        <p className="text-xs text-muted-foreground font-medium">{subtitle}</p>
+        <p className="text-xs text-muted-foreground">{subtitle}</p>
 
         {/* Legend row */}
-        <div className="flex items-center justify-between pt-3">
-          <span className="text-xs font-bold text-foreground">Activity Breakdown</span>
-          <div className="flex items-center gap-3 text-[11px] font-semibold text-muted-foreground">
+        <div className="flex items-center justify-between pt-2.5 gap-2 flex-wrap">
+          <span className="text-[11px] font-semibold text-muted-foreground">Activity Breakdown</span>
+          <div className="flex items-center gap-3 text-[11px] font-medium text-muted-foreground">
             <div className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-primary" />
+              <span className="h-2 w-2 rounded-xs bg-primary" />
               <span>{legendSeries1}</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[#252923] dark:bg-muted-foreground" />
+              <span className="h-2 w-2 rounded-xs bg-[#252923] dark:bg-muted-foreground" />
               <span>{legendSeries2}</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bar Chart Container / Clean Honest Empty State */}
-      <div className="h-48 sm:h-56 w-full -ml-3">
+      {/* Bar Chart Container / Clean Empty State */}
+      <div className="h-48 sm:h-52 w-full">
         {loading ? (
           <div className="h-full flex items-center justify-center text-xs text-muted-foreground">
             Loading reporting activity...
           </div>
         ) : !hasData ? (
-          <div className="h-full flex flex-col items-center justify-center text-center px-4 ml-3">
-            <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center text-muted-foreground mb-2">
-              <BarChart3 className="h-5 w-5" />
+          <div className="h-full flex flex-col items-center justify-center text-center px-4">
+            <div className="h-9 w-9 rounded-lg bg-muted flex items-center justify-center text-muted-foreground mb-2">
+              <BarChart3 className="h-4 w-4" />
             </div>
-            <p className="text-xs font-bold text-foreground">
+            <p className="text-xs font-semibold text-foreground">
               No reporting data available
             </p>
             <p className="text-[11px] text-muted-foreground max-w-[220px] mt-0.5">
-              Activity history will appear as daily reports are submitted and verified.
+              Activity history appears as daily reports are submitted and verified.
             </p>
           </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={data}
-              margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
+              margin={{ top: 8, right: 8, left: -18, bottom: 0 }}
               barGap={3}
             >
               <CartesianGrid

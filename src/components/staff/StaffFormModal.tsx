@@ -50,6 +50,27 @@ export function StaffFormModal({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Sync form fields whenever modal opens or target employee changes
+  useEffect(() => {
+    if (!open) return;
+    setFullName(staffToEdit?.fullName || '');
+    setEmployeeId(staffToEdit?.employeeId || '');
+    setEmail(staffToEdit?.email || '');
+    setPhone(staffToEdit?.phone || '');
+    setDesignation(staffToEdit?.designation || 'Field Officer');
+    setRole(staffToEdit?.role || 'staff');
+    setDepartmentId(staffToEdit?.departmentId || departments[0]?.id || '');
+    setSelectedCenterId(staffToEdit?.assignedCenterIds?.[0] || centers[0]?.id || '');
+    setReportingManagerUid(staffToEdit?.reportingManagerUid || '');
+    setWorkScheduleId((staffToEdit as any)?.workScheduleId || 'sched_standard');
+    setJoiningDate((staffToEdit as any)?.joiningDate || new Date().toISOString().split('T')[0]);
+    setAccountStatus(staffToEdit?.accountStatus || 'active');
+    setAvatarUrl(staffToEdit?.avatarUrl || '');
+    setAvatarMediaId(staffToEdit?.avatarMediaId || '');
+    setAvatarObjectKey(staffToEdit?.avatarObjectKey || '');
+    setError(null);
+  }, [open, staffToEdit, departments, centers]);
+
   useEffect(() => {
     async function loadSchedules() {
       try {
@@ -134,14 +155,14 @@ export function StaffFormModal({
     >
       <form onSubmit={handleSubmit} className="space-y-4 text-xs">
         {error && (
-          <div className="p-3 bg-rose-100 border border-rose-300 text-rose-900 rounded-xl font-bold">
+          <div className="p-3 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 text-rose-800 dark:text-rose-200 rounded-lg font-semibold">
             {error}
           </div>
         )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="font-bold text-slate-700 block mb-1">Full Name *</label>
+            <label className="font-semibold text-foreground block mb-1">Full Name *</label>
             <Input
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
@@ -152,14 +173,14 @@ export function StaffFormModal({
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="font-bold text-slate-700">
+              <label className="font-semibold text-foreground">
                 Employee ID {isEditing ? '(Locked)' : '(Auto or Custom)'}
               </label>
               {!isEditing && (
                 <button
                   type="button"
                   onClick={handleGenerateId}
-                  className="text-[10px] text-emerald-600 hover:text-emerald-700 font-bold flex items-center gap-0.5"
+                  className="text-[11px] text-primary hover:underline font-semibold flex items-center gap-0.5 cursor-pointer"
                 >
                   <Sparkles className="h-3 w-3" /> Auto-Suggest
                 </button>
@@ -170,25 +191,25 @@ export function StaffFormModal({
               onChange={(e) => setEmployeeId(e.target.value.toUpperCase())}
               placeholder={isEditing ? employeeId : 'Leave blank for auto AGRI-EMP-XXXX'}
               disabled={isEditing}
-              className={isEditing ? 'bg-slate-100 text-slate-500 font-mono' : 'font-mono'}
+              className={isEditing ? 'bg-muted text-muted-foreground font-mono' : 'font-mono'}
             />
           </div>
 
           <div>
-            <label className="font-bold text-slate-700 block mb-1">Official Email Address *</label>
+            <label className="font-semibold text-foreground block mb-1">Official Email Address *</label>
             <Input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="employee@agricartfpc.org"
               disabled={isEditing}
-              className={isEditing ? 'bg-slate-100 text-slate-500' : ''}
+              className={isEditing ? 'bg-muted text-muted-foreground' : ''}
               required
             />
           </div>
 
           <div>
-            <label className="font-bold text-slate-700 block mb-1">Mobile Phone Number</label>
+            <label className="font-semibold text-foreground block mb-1">Mobile Phone Number</label>
             <Input
               type="tel"
               inputMode="tel"
@@ -199,7 +220,7 @@ export function StaffFormModal({
           </div>
 
           <div>
-            <label className="font-bold text-slate-700 block mb-1">Designation</label>
+            <label className="font-semibold text-foreground block mb-1">Designation</label>
             <Input
               value={designation}
               onChange={(e) => setDesignation(e.target.value)}
@@ -208,7 +229,7 @@ export function StaffFormModal({
           </div>
 
           <div>
-            <label className="font-bold text-slate-700 block mb-1">ERP Role</label>
+            <label className="font-semibold text-foreground block mb-1">ERP Role</label>
             <Select value={role} onChange={(e) => setRole(e.target.value as UserRole)}>
               <option value="staff">Staff</option>
               <option value="manager">Department Head / Manager</option>
@@ -218,7 +239,7 @@ export function StaffFormModal({
           </div>
 
           <div>
-            <label className="font-bold text-slate-700 block mb-1">Assigned Department</label>
+            <label className="font-semibold text-foreground block mb-1">Assigned Department</label>
             <Select value={departmentId} onChange={(e) => setDepartmentId(e.target.value)}>
               {departments.map((d) => (
                 <option key={d.id} value={d.id}>
@@ -229,7 +250,7 @@ export function StaffFormModal({
           </div>
 
           <div>
-            <label className="font-bold text-slate-700 block mb-1">Assigned Center / Hub</label>
+            <label className="font-semibold text-foreground block mb-1">Assigned Center / Hub</label>
             <Select value={selectedCenterId} onChange={(e) => setSelectedCenterId(e.target.value)}>
               {centers.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -240,7 +261,7 @@ export function StaffFormModal({
           </div>
 
           <div>
-            <label className="font-bold text-slate-700 block mb-1">Reporting Manager</label>
+            <label className="font-semibold text-foreground block mb-1">Reporting Manager</label>
             <Select value={reportingManagerUid} onChange={(e) => setReportingManagerUid(e.target.value)}>
               <option value="">None / Self Managed</option>
               {managers
@@ -254,7 +275,7 @@ export function StaffFormModal({
           </div>
 
           <div>
-            <label className="font-bold text-slate-700 block mb-1">Work Schedule </label>
+            <label className="font-semibold text-foreground block mb-1">Work Schedule</label>
             <Select value={workScheduleId} onChange={(e) => setWorkScheduleId(e.target.value)}>
               <option value="sched_standard">Standard Operations (Mon-Sat, 7:00 PM Cutoff)</option>
               {workSchedules
@@ -267,18 +288,9 @@ export function StaffFormModal({
             </Select>
           </div>
 
-          {/* <div>
-            <label className="font-bold text-slate-700 block mb-1">Joining Date</label>
-            <Input
-              type="date"
-              value={joiningDate}
-              onChange={(e) => setJoiningDate(e.target.value)}
-            />
-          </div> */}
-
           {isEditing && (
             <div>
-              <label className="font-bold text-slate-700 block mb-1">Account Status</label>
+              <label className="font-semibold text-foreground block mb-1">Account Status</label>
               <Select value={accountStatus} onChange={(e) => setAccountStatus(e.target.value as any)}>
                 <option value="active">Active (Access Allowed)</option>
                 <option value="deactivated">Deactivated (Access Blocked)</option>
@@ -308,11 +320,11 @@ export function StaffFormModal({
           </div>
         )}
 
-        <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+        <div className="pt-4 border-t border-border flex items-center justify-end gap-2.5">
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
-          <Button type="submit" disabled={loading} className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold">
+          <Button type="submit" disabled={loading}>
             {loading ? 'Processing...' : isEditing ? 'Save Changes' : 'Create Employee & Send Invite'}
           </Button>
         </div>

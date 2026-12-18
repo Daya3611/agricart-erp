@@ -17,28 +17,77 @@ export function QuickSearchModal({ open, onOpenChange, role }: QuickSearchModalP
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<Array<{ title: string; category: string; href: string; icon: any }>>([]);
 
-  const searchIndex = [
-    { title: 'Dashboard Overview', category: 'Pages', href: role === 'super_admin' || role === 'admin' ? '/admin/dashboard' : role === 'manager' ? '/manager/dashboard' : '/staff/dashboard', icon: FileText },
-    { title: 'Daily Reports Directory', category: 'Reports', href: role === 'staff' ? '/staff/report-history' : role === 'manager' ? '/manager/reports' : '/admin/reports', icon: FileText },
-    { title: 'Monthly Cumulative Report', category: 'Reports', href: role === 'staff' ? '/staff/reports/monthly' : '/admin/reports/monthly', icon: Calendar },
-    { title: 'Staff Directory', category: 'Organization', href: role === 'manager' ? '/manager/staff' : '/admin/staff', icon: Users },
-    { title: 'Departments & Hierarchy', category: 'Organization', href: '/admin/departments', icon: Building2 },
-    { title: 'Procurement Centers', category: 'Organization', href: '/admin/centers', icon: MapPin },
-    { title: 'Leave Management', category: 'Leaves', href: role === 'staff' ? '/staff/leaves' : role === 'manager' ? '/manager/leaves' : '/admin/leaves', icon: Calendar },
-    { title: 'Pending Reviews Queue', category: 'Reviews', href: '/admin/pending-reviews', icon: FileText },
-    { title: 'Missing Reports Overdue', category: 'Compliance', href: '/admin/missing-reports', icon: FileText },
-    { title: 'Analytics & Trends', category: 'Analytics', href: role === 'manager' ? '/manager/analytics' : '/admin/analytics', icon: FileText },
-    { title: 'System Settings', category: 'Administration', href: '/admin/settings', icon: Building2 },
-  ];
+  const isAdmin = role === 'super_admin' || role === 'admin';
+  const isManager = role === 'manager';
+
+  const searchIndex = React.useMemo(() => {
+    const items = [
+      {
+        title: 'Dashboard Overview',
+        category: 'Overview',
+        href: isAdmin ? '/admin/dashboard' : isManager ? '/manager/dashboard' : '/staff/dashboard',
+        icon: FileText,
+      },
+      {
+        title: isAdmin || isManager ? 'Daily Reports Directory' : 'My Activity History',
+        category: 'Reports',
+        href: role === 'staff' ? '/staff/report-history' : isManager ? '/manager/reports' : '/admin/reports',
+        icon: FileText,
+      },
+      {
+        title: 'Monthly Cumulative Report',
+        category: 'Reports',
+        href: role === 'staff' ? '/staff/reports/monthly' : '/admin/reports/monthly',
+        icon: Calendar,
+      },
+      {
+        title: 'Leave Management',
+        category: 'Leaves',
+        href: role === 'staff' ? '/staff/leaves' : isManager ? '/manager/leaves' : '/admin/leaves',
+        icon: Calendar,
+      },
+    ];
+
+    if (role === 'staff') {
+      items.push(
+        { title: 'Submit Field Activity Report', category: 'Field Activity', href: '/staff/daily-report', icon: FileText },
+        { title: 'Corrections Required', category: 'Reports', href: '/staff/corrections', icon: FileText },
+        { title: 'My Profile', category: 'Account', href: '/staff/profile', icon: Users }
+      );
+    }
+
+    if (isAdmin || isManager) {
+      items.push(
+        { title: 'Staff Directory', category: 'Organization', href: isManager ? '/manager/staff' : '/admin/staff', icon: Users },
+        { title: 'Analytics & Trends', category: 'Analytics', href: isManager ? '/manager/analytics' : '/admin/analytics', icon: FileText }
+      );
+    }
+
+    if (isAdmin) {
+      items.push(
+        { title: 'Departments & Hierarchy', category: 'Organization', href: '/admin/departments', icon: Building2 },
+        { title: 'Procurement Centers', category: 'Organization', href: '/admin/centers', icon: MapPin },
+        { title: 'Pending Reviews Queue', category: 'Reviews', href: '/admin/pending-reviews', icon: FileText },
+        { title: 'Missing Reports Overdue', category: 'Compliance', href: '/admin/missing-reports', icon: FileText },
+        { title: 'Audit & Email Logs', category: 'Administration', href: '/admin/audit-logs', icon: FileText }
+      );
+    }
+
+    if (role === 'super_admin') {
+      items.push({ title: 'System Settings', category: 'Administration', href: '/admin/settings', icon: Building2 });
+    }
+
+    return items;
+  }, [role, isAdmin, isManager]);
 
   useEffect(() => {
     if (!query.trim()) {
-      setResults(searchIndex.slice(0, 5));
+      setResults(searchIndex.slice(0, 6));
     } else {
       const q = query.toLowerCase();
       setResults(searchIndex.filter((item) => item.title.toLowerCase().includes(q) || item.category.toLowerCase().includes(q)));
     }
-  }, [query]);
+  }, [query, searchIndex]);
 
   const handleSelect = (href: string) => {
     onOpenChange(false);
@@ -54,8 +103,8 @@ export function QuickSearchModal({ open, onOpenChange, role }: QuickSearchModalP
       maxWidth="max-w-md"
     >
       <div className="space-y-3 pt-1">
-        <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-full border border-[#E7EAE5] bg-[#F4F5F2]/50 focus-within:border-[#CDE7D4] focus-within:ring-1 focus-within:ring-[#228B4E] transition-all">
-          <Search className="h-4 w-4 text-[#858B83] shrink-0" />
+        <div className="flex items-center gap-2.5 px-3 py-2 rounded-lg border border-border bg-muted/40 focus-within:border-primary focus-within:ring-2 focus-within:ring-ring transition-colors">
+          <Search className="h-4 w-4 text-muted-foreground shrink-0" />
           <input
             type="text"
             value={query}

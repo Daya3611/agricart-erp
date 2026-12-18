@@ -97,62 +97,62 @@ export default function AdminLeavesPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <Calendar className="h-6 w-6 text-emerald-600" /> Employee Leave & Absence Management
+          <h1 className="text-xl font-bold text-foreground flex items-center gap-2">
+            <Calendar className="h-5 w-5 text-primary shrink-0" /> Employee Leave &amp; Absence Management
           </h1>
-          <p className="text-xs text-slate-500 font-medium">
-            Manage employee leaves, review pending absence requests, and synchronize approved time-off with monthly activity logs.
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Manage employee leaves, review pending absence requests, and synchronize approved time-off with monthly logs.
           </p>
         </div>
 
         <Button
           onClick={() => setIsAddModalOpen(true)}
-          className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold"
+          className="w-full sm:w-auto"
         >
-          <Plus className="h-4 w-4 mr-1.5" /> Record / Apply Leave
+          <Plus className="h-4 w-4" /> Record / Apply Leave
         </Button>
       </div>
 
       {/* KPI Stats Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <Card className="border-slate-200">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 tabular-nums">
+        <Card>
           <CardContent className="p-4">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Total Leaves</span>
+            <span className="text-[11px] font-semibold text-muted-foreground block">Total Leaves</span>
             <div className="mt-2 flex items-baseline justify-between">
-              <span className="text-2xl font-black text-slate-900">{leaves.length}</span>
-              <span className="text-xs text-slate-500 font-medium">Recorded</span>
+              <span className="text-2xl font-bold text-foreground">{leaves.length}</span>
+              <span className="text-xs text-muted-foreground">Recorded</span>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-amber-200 bg-amber-50/40">
+        <Card>
           <CardContent className="p-4">
-            <span className="text-[11px] font-bold text-amber-700 uppercase tracking-wider block">Pending Approval</span>
+            <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 block">Pending Approval</span>
             <div className="mt-2 flex items-baseline justify-between">
-              <span className="text-2xl font-black text-amber-800">{pendingCount}</span>
-              <span className="text-xs text-amber-700 font-bold">Action Needed</span>
+              <span className="text-2xl font-bold text-foreground">{pendingCount}</span>
+              <span className="text-xs text-amber-600 dark:text-amber-400 font-medium">Action Needed</span>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-emerald-200 bg-emerald-50/40">
+        <Card>
           <CardContent className="p-4">
-            <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider block">Approved Leaves</span>
+            <span className="text-[11px] font-semibold text-primary block">Approved Leaves</span>
             <div className="mt-2 flex items-baseline justify-between">
-              <span className="text-2xl font-black text-emerald-800">{approvedCount}</span>
-              <span className="text-xs text-emerald-700 font-bold">Active</span>
+              <span className="text-2xl font-bold text-foreground">{approvedCount}</span>
+              <span className="text-xs text-primary font-medium">Active</span>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-rose-200 bg-rose-50/40">
+        <Card>
           <CardContent className="p-4">
-            <span className="text-[11px] font-bold text-rose-700 uppercase tracking-wider block">Rejected</span>
+            <span className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 block">Rejected</span>
             <div className="mt-2 flex items-baseline justify-between">
-              <span className="text-2xl font-black text-rose-800">{rejectedCount}</span>
-              <span className="text-xs text-rose-600 font-medium">Denied</span>
+              <span className="text-2xl font-bold text-foreground">{rejectedCount}</span>
+              <span className="text-xs text-muted-foreground">Denied</span>
             </div>
           </CardContent>
         </Card>
@@ -161,7 +161,7 @@ export default function AdminLeavesPage() {
       {/* Filter and Tab Controls */}
       <Card>
         <CardContent className="p-4 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             {/* Status Tabs */}
             <Tabs value={statusTab} onValueChange={setStatusTab}>
               <TabsList>
@@ -173,11 +173,10 @@ export default function AdminLeavesPage() {
             </Tabs>
 
             {/* Quick Search */}
-            <div className="w-full sm:w-64">
+            <div className="w-full lg:w-64">
               <Input
                 type="search"
-                pill
-                placeholder="Search employee or reason..."
+                placeholder="Search employee or reason"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="text-xs"
@@ -185,11 +184,10 @@ export default function AdminLeavesPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100">
+          <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-border">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-600">Leave Type:</span>
+              <span className="text-xs font-semibold text-muted-foreground">Leave Type:</span>
               <Select
-                pill
                 value={leaveTypeFilter}
                 onChange={(e) => setLeaveTypeFilter(e.target.value)}
                 className="w-40 text-xs"
@@ -206,9 +204,8 @@ export default function AdminLeavesPage() {
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-600">Department:</span>
+              <span className="text-xs font-semibold text-muted-foreground">Department:</span>
               <Select
-                pill
                 value={deptFilter}
                 onChange={(e) => setDeptFilter(e.target.value)}
                 className="w-44 text-xs"
@@ -231,7 +228,6 @@ export default function AdminLeavesPage() {
                   setDeptFilter('all');
                   setSearchQuery('');
                 }}
-                className="text-xs font-bold text-slate-500"
               >
                 Clear Filters
               </Button>
@@ -243,7 +239,7 @@ export default function AdminLeavesPage() {
       {/* Leave Records Table */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base font-bold text-slate-900">
+          <CardTitle className="text-base font-bold text-foreground">
             Leave Applications ({filteredLeaves.length})
           </CardTitle>
           <CardDescription>
@@ -252,9 +248,9 @@ export default function AdminLeavesPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="p-8 text-center text-xs text-slate-500">Loading leave records...</div>
+            <div className="p-8 text-center text-xs text-muted-foreground">Loading leave records...</div>
           ) : filteredLeaves.length === 0 ? (
-            <div className="p-8 text-center bg-slate-50/60 rounded-2xl border border-slate-100 text-xs text-slate-500">
+            <div className="p-8 text-center bg-muted/40 rounded-xl border border-border text-xs text-muted-foreground">
               No leave applications found matching selected criteria.
             </div>
           ) : (
@@ -278,23 +274,23 @@ export default function AdminLeavesPage() {
                       <TableRow key={l.id}>
                         <TableCell>
                           <div>
-                            <p className="font-bold text-slate-900">{l.staffName}</p>
-                            <p className="text-[11px] text-slate-500 font-semibold">{l.employeeId}</p>
+                            <p className="font-semibold text-foreground">{l.staffName}</p>
+                            <p className="text-[11px] text-muted-foreground font-mono">{l.employeeId}</p>
                           </div>
                         </TableCell>
                         <TableCell>
-                          <p className="text-xs font-medium text-slate-800">{l.departmentName || 'Field Operations'}</p>
-                          <p className="text-[11px] text-slate-500">{l.centerName || 'Main Center'}</p>
+                          <p className="text-xs font-medium text-foreground">{l.departmentName || 'Field Operations'}</p>
+                          <p className="text-[11px] text-muted-foreground">{l.centerName || 'Main Center'}</p>
                         </TableCell>
                         <TableCell>
-                          <Badge variant="purple" className="capitalize text-[10px]">
+                          <Badge variant="secondary" className="capitalize text-[10px]">
                             {l.leaveType.replace('_', ' ')}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-xs font-semibold text-slate-800 whitespace-nowrap">
+                        <TableCell className="text-xs font-medium text-foreground whitespace-nowrap tabular-nums">
                           {l.startDate} {l.startDate !== l.endDate ? `to ${l.endDate}` : ''}
                         </TableCell>
-                        <TableCell className="text-xs font-bold text-emerald-800">
+                        <TableCell className="text-xs font-semibold text-primary tabular-nums">
                           {l.daysCount} {l.daysCount === 1 ? 'day' : 'days'}
                           {l.isHalfDay && ' (Half)'}
                         </TableCell>
@@ -377,7 +373,7 @@ export default function AdminLeavesPage() {
                         <RecordCardRow label="Center" value={l.centerName} />
                       )}
                       {l.reason && (
-                        <div className="p-2.5 bg-slate-50 rounded-lg text-slate-600 italic text-[11px] mt-1 border border-slate-100">
+                        <div className="p-2.5 bg-muted/50 rounded-lg text-muted-foreground italic text-[11px] mt-1 border border-border">
                           &ldquo;{l.reason}&rdquo;
                         </div>
                       )}

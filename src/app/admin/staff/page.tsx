@@ -102,10 +102,6 @@ export default function AdminStaffManagementPage() {
   const fetchStaffData = async () => {
     setLoading(true);
     try {
-      const sessRes = await fetch('/api/auth/session');
-      const sessData = await sessRes.json();
-      if (sessData.authenticated) setCurrentUser(sessData.user);
-
       const params = new URLSearchParams({
         search: searchQuery,
         role: selectedRoleFilter,
@@ -118,7 +114,18 @@ export default function AdminStaffManagementPage() {
         limit: '15',
       });
 
-      const res = await fetch(`/api/staff?${params.toString()}`);
+      const [sessRes, res, deptRes, centerRes] = await Promise.all([
+        currentUser ? Promise.resolve(null) : fetch('/api/auth/session'),
+        fetch(`/api/staff?${params.toString()}`),
+        departments.length === 0 ? fetch('/api/departments') : Promise.resolve(null),
+        centers.length === 0 ? fetch('/api/centers') : Promise.resolve(null),
+      ]);
+
+      if (sessRes) {
+        const sessData = await sessRes.json();
+        if (sessData.authenticated) setCurrentUser(sessData.user);
+      }
+
       const data = await res.json();
       if (data.users) {
         setStaffList(data.users);
@@ -126,14 +133,12 @@ export default function AdminStaffManagementPage() {
         setTotalCount(data.total || 0);
       }
 
-      if (departments.length === 0) {
-        const deptRes = await fetch('/api/departments');
+      if (deptRes) {
         const deptData = await deptRes.json();
         if (deptData.departments) setDepartments(deptData.departments);
       }
 
-      if (centers.length === 0) {
-        const centerRes = await fetch('/api/centers');
+      if (centerRes) {
         const centerData = await centerRes.json();
         if (centerData.centers) setCenters(centerData.centers);
       }
@@ -367,33 +372,33 @@ export default function AdminStaffManagementPage() {
   return (
     <div className="space-y-6">
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <Users className="h-6 w-6 text-emerald-600" /> Employee & Staff Management
+          <h1 className="text-xl font-bold text-foreground flex items-center gap-2">
+            <Users className="h-5 w-5 text-primary shrink-0" /> Employee &amp; Staff Management
           </h1>
-          <p className="text-xs text-slate-500 font-medium">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Manage authenticated employee profiles, organizational assignments, reporting schedules, and compliance.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <Button
             onClick={() => fetchStaffData()}
             variant="outline"
             size="sm"
-            className="text-xs font-semibold"
+            disabled={loading}
           >
-            <RefreshCw className="h-3.5 w-3.5 mr-1" /> Refresh
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
           </Button>
           <Button
             onClick={() => {
               setStaffToEdit(null);
               setModalOpen(true);
             }}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+            size="sm"
           >
-            <Plus className="h-4 w-4 mr-1.5" /> Add New Employee
+            <Plus className="h-4 w-4" /> Add Employee
           </Button>
         </div>
       </div>
@@ -401,13 +406,12 @@ export default function AdminStaffManagementPage() {
       {/* Filter and Search Bar */}
       <Card>
         <CardContent className="p-4 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="relative w-full sm:w-72">
-              <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="relative w-full lg:w-72">
+              <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
                 type="text"
-                pill
-                placeholder="Search by name, ID, or email..."
+                placeholder="Search by name, ID, or email"
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
@@ -417,14 +421,15 @@ export default function AdminStaffManagementPage() {
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
               <select
                 value={selectedRoleFilter}
                 onChange={(e) => {
                   setSelectedRoleFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="h-9 rounded-full border border-slate-200/90 bg-white px-3.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                aria-label="Filter by role"
+                className="h-9 rounded-lg border border-border bg-card px-2.5 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
               >
                 <option value="all">All Roles</option>
                 <option value="super_admin">Super Admin</option>
@@ -439,7 +444,8 @@ export default function AdminStaffManagementPage() {
                   setSelectedDeptFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="h-9 rounded-full border border-slate-200/90 bg-white px-3.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                aria-label="Filter by department"
+                className="h-9 rounded-lg border border-border bg-card px-2.5 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
               >
                 <option value="all">All Departments</option>
                 {departments.map((d) => (
@@ -455,7 +461,8 @@ export default function AdminStaffManagementPage() {
                   setSelectedCenterFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="h-9 rounded-full border border-slate-200/90 bg-white px-3.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                aria-label="Filter by center"
+                className="h-9 rounded-lg border border-border bg-card px-2.5 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
               >
                 <option value="all">All Centers</option>
                 {centers.map((c) => (
@@ -471,7 +478,8 @@ export default function AdminStaffManagementPage() {
                   setSelectedStatusFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="h-9 rounded-full border border-slate-200/90 bg-white px-3.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                aria-label="Filter by account status"
+                className="h-9 rounded-lg border border-border bg-card px-2.5 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
               >
                 <option value="all">All Statuses</option>
                 <option value="active">Active Only</option>
@@ -485,25 +493,25 @@ export default function AdminStaffManagementPage() {
       {/* Staff Table */}
       <Card>
         <CardHeader className="py-4">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
             <div>
-              <CardTitle className="text-base font-bold text-slate-900">
+              <CardTitle className="text-base font-bold text-foreground">
                 Employee Directory ({totalCount})
               </CardTitle>
               <CardDescription className="text-xs">
                 {loading ? 'Loading employee records...' : `Showing ${staffList.length} of ${totalCount} employees.`}
               </CardDescription>
             </div>
-            <div className="text-xs text-slate-500 font-medium">
+            <div className="text-xs text-muted-foreground font-medium tabular-nums">
               Page {currentPage} of {totalPages}
             </div>
           </div>
         </CardHeader>
         <CardContent className="p-0">
           {loading ? (
-            <div className="p-8 text-center text-xs text-slate-500">Loading employee records from Firestore...</div>
+            <div className="p-8 text-center text-xs text-muted-foreground">Loading employee records...</div>
           ) : staffList.length === 0 ? (
-            <div className="p-8 text-center text-xs text-slate-500">No employees match the specified filters.</div>
+            <div className="p-8 text-center text-xs text-muted-foreground">No employees match the specified filters.</div>
           ) : (
             <>
               {/* Desktop Table View */}
@@ -531,7 +539,7 @@ export default function AdminStaffManagementPage() {
                       } = getStaffRowMeta(staff);
 
                       return (
-                        <TableRow key={staff.uid} className={isDeactivated ? 'bg-slate-50 opacity-75' : ''}>
+                        <TableRow key={staff.uid} className={isDeactivated ? 'bg-muted/40 opacity-75' : ''}>
                           <TableCell>
                             <div className="flex items-center gap-2.5">
                               <MediaPreview
@@ -543,7 +551,7 @@ export default function AdminStaffManagementPage() {
                                 className="h-8 w-8 shrink-0"
                               />
                               <div>
-                                <div className="font-bold text-slate-900 leading-tight flex items-center gap-1.5">
+                                <div className="font-bold text-foreground leading-tight flex items-center gap-1.5">
                                   {staff.fullName}
                                   {isDeactivated && (
                                     <Badge variant="destructive" className="text-[10px] py-0 px-1.5">
@@ -551,8 +559,8 @@ export default function AdminStaffManagementPage() {
                                     </Badge>
                                   )}
                                 </div>
-                                <p className="text-[11px] text-slate-500 font-mono font-medium">
-                                  <span className="text-emerald-700 font-bold">{staff.employeeId}</span> • {staff.email}
+                                <p className="text-[11px] text-muted-foreground font-mono font-medium">
+                                  <span className="text-primary font-bold">{staff.employeeId}</span> • {staff.email}
                                 </p>
                               </div>
                             </div>
@@ -562,10 +570,10 @@ export default function AdminStaffManagementPage() {
                               {roleBadges[staff.role]?.label || staff.role}
                             </Badge>
                           </TableCell>
-                          <TableCell className="text-xs font-medium text-slate-700">
+                          <TableCell className="text-xs font-medium text-muted-foreground">
                             {staff.departmentName || 'Field Operations'}
                           </TableCell>
-                          <TableCell className="text-xs font-medium text-slate-700">
+                          <TableCell className="text-xs font-medium text-muted-foreground">
                             {staff.assignedCenterNames?.[0] || 'Nashik Main Hub'}
                           </TableCell>
                           <TableCell>
@@ -595,7 +603,7 @@ export default function AdminStaffManagementPage() {
                                 variant="outline"
                                 title="View Employee Information"
                                 onClick={() => handleOpenInfo(staff)}
-                                className="h-8 w-8 p-0 text-slate-600 hover:text-emerald-600 hover:bg-emerald-50"
+                                className="h-8 w-8 p-0 text-muted-foreground hover:text-primary hover:bg-accent"
                               >
                                 <FileText className="h-3.5 w-3.5" />
                               </Button>
@@ -606,7 +614,7 @@ export default function AdminStaffManagementPage() {
                                 variant="outline"
                                 title="View Reports & Compliance"
                                 onClick={() => handleOpenCompliance(staff)}
-                                className="h-8 w-8 p-0 text-slate-600 hover:text-blue-600 hover:bg-blue-50"
+                                className="h-8 w-8 p-0 text-muted-foreground hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/30"
                               >
                                 <BarChart3 className="h-3.5 w-3.5" />
                               </Button>
@@ -618,7 +626,7 @@ export default function AdminStaffManagementPage() {
                                   variant="outline"
                                   title="Resend Setup Invitation"
                                   onClick={() => handleResendInvite(staff)}
-                                  className="h-8 w-8 p-0 text-slate-600 hover:text-blue-600 hover:bg-blue-50"
+                                  className="h-8 w-8 p-0 text-muted-foreground hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/30"
                                 >
                                   <Send className="h-3.5 w-3.5" />
                                 </Button>
@@ -631,7 +639,7 @@ export default function AdminStaffManagementPage() {
                                   variant="outline"
                                   title="Send Password Reset Link"
                                   onClick={() => handleResetPassword(staff)}
-                                  className="h-8 w-8 p-0 text-slate-600 hover:text-amber-600 hover:bg-amber-50"
+                                  className="h-8 w-8 p-0 text-muted-foreground hover:text-amber-600 dark:hover:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/30"
                                 >
                                   <KeyRound className="h-3.5 w-3.5" />
                                 </Button>
@@ -648,7 +656,7 @@ export default function AdminStaffManagementPage() {
                                       setStaffToEdit(staff);
                                       setModalOpen(true);
                                     }}
-                                    className="h-8 w-8 p-0 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50"
+                                    className="h-8 w-8 p-0 text-muted-foreground hover:text-primary hover:bg-accent"
                                   >
                                     <Edit className="h-3.5 w-3.5" />
                                   </Button>
@@ -660,7 +668,7 @@ export default function AdminStaffManagementPage() {
                                       variant="outline"
                                       title="Reactivate Account"
                                       onClick={() => handleReactivate(staff)}
-                                      className="h-8 w-8 p-0 text-emerald-600 hover:bg-emerald-50"
+                                      className="h-8 w-8 p-0 text-primary hover:bg-accent"
                                     >
                                       <UserCheck className="h-3.5 w-3.5" />
                                     </Button>
@@ -670,14 +678,14 @@ export default function AdminStaffManagementPage() {
                                       variant="outline"
                                       title="Deactivate Account"
                                       onClick={() => handleDeactivate(staff)}
-                                      className="h-8 w-8 p-0 text-rose-600 hover:bg-rose-50"
+                                      className="h-8 w-8 p-0 text-destructive hover:bg-destructive/10"
                                     >
                                       <UserX className="h-3.5 w-3.5" />
                                     </Button>
                                   )}
                                 </>
                               ) : (
-                                <span className="text-[10px] text-slate-400 italic px-2">Super Admin</span>
+                                <span className="text-[10px] text-muted-foreground italic px-2">Super Admin</span>
                               )}
 
                               {/* Delete User Button */}
@@ -688,7 +696,7 @@ export default function AdminStaffManagementPage() {
                                   title="Delete User"
                                   aria-label={`Delete ${staff.fullName}`}
                                   onClick={() => handleOpenDeleteDialog(staff)}
-                                  className="h-8 w-8 p-0 text-rose-600 border-rose-200/80 hover:text-rose-700 hover:bg-rose-50 hover:border-rose-300"
+                                  className="h-8 w-8 p-0 text-destructive border-destructive/30 hover:bg-destructive/10"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
                                 </Button>
@@ -699,7 +707,7 @@ export default function AdminStaffManagementPage() {
                                     variant="outline"
                                     disabled
                                     aria-label={deleteDisabledReason}
-                                    className="h-8 w-8 p-0 text-rose-300 border-slate-200 cursor-not-allowed"
+                                    className="h-8 w-8 p-0 text-muted-foreground/40 border-border cursor-not-allowed"
                                   >
                                     <Trash2 className="h-3.5 w-3.5" />
                                   </Button>
@@ -726,7 +734,7 @@ export default function AdminStaffManagementPage() {
                   } = getStaffRowMeta(staff);
 
                   return (
-                    <RecordCard key={staff.uid} className={isDeactivated ? 'opacity-80 bg-slate-50/70' : ''}>
+                    <RecordCard key={staff.uid} className={isDeactivated ? 'opacity-80 bg-muted/40' : ''}>
                       <RecordCardHeader>
                         <div className="flex items-center gap-2.5 min-w-0 flex-1">
                           <MediaPreview
@@ -747,7 +755,7 @@ export default function AdminStaffManagementPage() {
                               )}
                             </RecordCardTitle>
                             <RecordCardSubtitle>
-                              <span className="text-emerald-700 font-bold">{staff.employeeId}</span> • {staff.email}
+                              <span className="text-primary font-bold">{staff.employeeId}</span> • {staff.email}
                             </RecordCardSubtitle>
                           </div>
                         </div>
@@ -797,9 +805,9 @@ export default function AdminStaffManagementPage() {
                           size="sm"
                           variant="outline"
                           onClick={() => handleOpenInfo(staff)}
-                          className="flex-1 h-10 text-xs font-semibold text-slate-700"
+                          className="flex-1 h-10 text-xs font-semibold text-foreground"
                         >
-                          <FileText className="h-4 w-4 mr-1 text-emerald-600" /> Details
+                          <FileText className="h-4 w-4 mr-1 text-primary" /> Details
                         </Button>
 
                         {canEditThisStaff && (
@@ -810,9 +818,9 @@ export default function AdminStaffManagementPage() {
                               setStaffToEdit(staff);
                               setModalOpen(true);
                             }}
-                            className="flex-1 h-10 text-xs font-semibold text-slate-700"
+                            className="flex-1 h-10 text-xs font-semibold text-foreground"
                           >
-                            <Edit className="h-4 w-4 mr-1 text-indigo-600" /> Edit
+                            <Edit className="h-4 w-4 mr-1 text-primary" /> Edit
                           </Button>
                         )}
 
@@ -821,7 +829,7 @@ export default function AdminStaffManagementPage() {
                             <Button
                               size="sm"
                               variant="outline"
-                              className="h-10 w-10 p-0 text-slate-600 shrink-0"
+                              className="h-10 w-10 p-0 text-muted-foreground shrink-0"
                               aria-label="More options"
                             >
                               <MoreVertical className="h-4 w-4" />
@@ -829,27 +837,27 @@ export default function AdminStaffManagementPage() {
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="w-52">
                             <DropdownMenuItem onClick={() => handleOpenCompliance(staff)}>
-                              <BarChart3 className="h-4 w-4 mr-2 text-emerald-600" /> Reports & Compliance
+                              <BarChart3 className="h-4 w-4 mr-2 text-primary" /> Reports & Compliance
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             {!isDeactivated && (
                               <>
                                 <DropdownMenuItem onClick={() => handleResendInvite(staff)}>
-                                  <Send className="h-4 w-4 mr-2 text-blue-600" /> Resend Invite
+                                  <Send className="h-4 w-4 mr-2 text-sky-600 dark:text-sky-400" /> Resend Invite
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => handleResetPassword(staff)}>
-                                  <KeyRound className="h-4 w-4 mr-2 text-amber-600" /> Reset Password
+                                  <KeyRound className="h-4 w-4 mr-2 text-amber-600 dark:text-amber-400" /> Reset Password
                                 </DropdownMenuItem>
                                 <DropdownMenuSeparator />
                               </>
                             )}
                             {canEditThisStaff && (
                               isDeactivated ? (
-                                <DropdownMenuItem onClick={() => handleReactivate(staff)} className="text-emerald-700">
+                                <DropdownMenuItem onClick={() => handleReactivate(staff)} className="text-primary">
                                   <UserCheck className="h-4 w-4 mr-2" /> Reactivate Account
                                 </DropdownMenuItem>
                               ) : (
-                                <DropdownMenuItem onClick={() => handleDeactivate(staff)} className="text-rose-700">
+                                <DropdownMenuItem onClick={() => handleDeactivate(staff)} className="text-destructive">
                                   <UserX className="h-4 w-4 mr-2" /> Deactivate Account
                                 </DropdownMenuItem>
                               )
@@ -858,12 +866,12 @@ export default function AdminStaffManagementPage() {
                             {canDeleteThisStaff ? (
                               <DropdownMenuItem
                                 onClick={() => handleOpenDeleteDialog(staff)}
-                                className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                                className="text-destructive focus:bg-destructive/10 focus:text-destructive"
                               >
                                 <Trash2 className="h-4 w-4 mr-2" /> Delete User
                               </DropdownMenuItem>
                             ) : (
-                              <DropdownMenuItem disabled className="text-slate-400">
+                              <DropdownMenuItem disabled className="text-muted-foreground">
                                 <Trash2 className="h-4 w-4 mr-2" /> {deleteDisabledReason}
                               </DropdownMenuItem>
                             )}
@@ -879,7 +887,7 @@ export default function AdminStaffManagementPage() {
 
           {/* Pagination Controls */}
           {totalPages > 1 && (
-            <div className="flex items-center justify-between p-4 border-t border-slate-100 text-xs text-slate-500">
+            <div className="flex flex-wrap items-center justify-between gap-2 p-4 border-t border-border text-xs text-muted-foreground tabular-nums">
               <div>
                 Showing page {currentPage} of {totalPages} ({totalCount} employees)
               </div>
@@ -951,39 +959,39 @@ export default function AdminStaffManagementPage() {
           maxWidth="max-w-4xl"
         >
           {complianceLoading ? (
-            <div className="p-8 text-center text-xs text-slate-500">
-              Loading compliance data from Database
+            <div className="p-8 text-center text-xs text-muted-foreground">
+              Loading compliance data...
             </div>
           ) : !complianceData ? (
-            <div className="p-8 text-center text-xs text-slate-500">No report records found.</div>
+            <div className="p-8 text-center text-xs text-muted-foreground">No report records found.</div>
           ) : (
             <div className="space-y-4 text-xs">
               {/* Compliance Stat Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Total Submitted</div>
-                  <div className="text-xl font-bold text-slate-900 mt-0.5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
+                <div className="p-3 bg-muted/40 rounded-xl border border-border">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Total Submitted</div>
+                  <div className="text-xl font-bold text-foreground mt-0.5">
                     {complianceData.compliance.submittedCount}
                   </div>
                 </div>
 
-                <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">On-Time Rate</div>
-                  <div className="text-xl font-bold text-emerald-800 mt-0.5">
+                <div className="p-3 bg-emerald-50/70 dark:bg-emerald-950/30 rounded-xl border border-emerald-200 dark:border-emerald-900/60">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">On-Time Rate</div>
+                  <div className="text-xl font-bold text-emerald-800 dark:text-emerald-200 mt-0.5">
                     {complianceData.compliance.complianceRate}%
                   </div>
                 </div>
 
-                <div className="p-3 bg-amber-50 rounded-xl border border-amber-200">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-amber-700">Late Submissions</div>
-                  <div className="text-xl font-bold text-amber-800 mt-0.5">
+                <div className="p-3 bg-amber-50/70 dark:bg-amber-950/30 rounded-xl border border-amber-200 dark:border-amber-900/60">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Late Submissions</div>
+                  <div className="text-xl font-bold text-amber-800 dark:text-amber-200 mt-0.5">
                     {complianceData.compliance.lateCount}
                   </div>
                 </div>
 
-                <div className="p-3 bg-blue-50 rounded-xl border border-blue-200">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-blue-700">Approved Reports</div>
-                  <div className="text-xl font-bold text-blue-800 mt-0.5">
+                <div className="p-3 bg-sky-50/70 dark:bg-sky-950/30 rounded-xl border border-sky-200 dark:border-sky-900/60">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">Approved Reports</div>
+                  <div className="text-xl font-bold text-sky-800 dark:text-sky-200 mt-0.5">
                     {complianceData.compliance.approvedCount}
                   </div>
                 </div>
@@ -991,15 +999,15 @@ export default function AdminStaffManagementPage() {
 
               {/* Reports History Table */}
               <div>
-                <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-1.5">
-                  <Clock className="h-4 w-4 text-slate-500" /> Recent Report History 
+                <h4 className="font-bold text-foreground mb-2 flex items-center gap-1.5">
+                  <Clock className="h-4 w-4 text-muted-foreground" /> Recent Report History 
                 </h4>
                 {complianceData.reports.length === 0 ? (
-                  <div className="p-6 text-center text-slate-400 bg-slate-50 rounded-xl border border-slate-100">
+                  <div className="p-6 text-center text-muted-foreground bg-muted/40 rounded-xl border border-border">
                     No reports submitted yet by this employee.
                   </div>
                 ) : (
-                  <div className="border border-slate-200 rounded-xl overflow-hidden max-h-80 overflow-y-auto">
+                  <div className="border border-border rounded-xl overflow-hidden max-h-80 overflow-y-auto">
                     <Table>
                       <TableHeader>
                         <TableRow>
@@ -1013,9 +1021,9 @@ export default function AdminStaffManagementPage() {
                       <TableBody>
                         {complianceData.reports.map((r: any) => (
                           <TableRow key={r.id}>
-                            <TableCell className="font-bold text-slate-900">{r.reportDate}</TableCell>
-                            <TableCell className="text-slate-600">{r.workLocation || 'Field'}</TableCell>
-                            <TableCell className="text-slate-600">{r.farmersVisited || 0}</TableCell>
+                            <TableCell className="font-bold text-foreground">{r.reportDate}</TableCell>
+                            <TableCell className="text-muted-foreground">{r.workLocation || 'Field'}</TableCell>
+                            <TableCell className="text-muted-foreground">{r.farmersVisited || 0}</TableCell>
                             <TableCell>
                               <Badge
                                 variant={
@@ -1077,31 +1085,31 @@ export default function AdminStaffManagementPage() {
       >
         {staffToDelete && (
           <div className="space-y-4 text-xs">
-            <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl space-y-2.5">
-              <div className="font-bold text-rose-900 flex items-center gap-2 text-sm">
-                <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0" />
+            <div className="p-4 bg-destructive/10 border border-destructive/25 rounded-xl space-y-2.5">
+              <div className="font-bold text-destructive flex items-center gap-2 text-sm">
+                <AlertTriangle className="h-4 w-4 shrink-0" />
                 <span>Confirm Permanent Deletion</span>
               </div>
-              <p className="text-rose-800 leading-relaxed">
+              <p className="text-foreground/90 leading-relaxed">
                 This action is permanent and cannot be undone. It will delete both the{' '}
                 <span className="font-semibold">Firebase Authentication</span> account and the{' '}
                 <span className="font-semibold">Firestore employee record</span> for this user.
               </p>
-              <div className="p-3 bg-white/90 rounded-xl border border-rose-200/80 space-y-1.5">
+              <div className="p-3 bg-card rounded-lg border border-border space-y-1.5">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-slate-500 font-medium">Employee Name</span>
-                  <span className="font-bold text-slate-900 text-right">{staffToDelete.fullName}</span>
+                  <span className="text-muted-foreground font-medium">Employee Name</span>
+                  <span className="font-bold text-foreground text-right">{staffToDelete.fullName}</span>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-slate-500 font-medium">Employee ID</span>
-                  <span className="font-mono font-bold text-emerald-700">{staffToDelete.employeeId}</span>
+                  <span className="text-muted-foreground font-medium">Employee ID</span>
+                  <span className="font-mono font-bold text-primary">{staffToDelete.employeeId}</span>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-slate-500 font-medium">Email</span>
-                  <span className="font-medium text-slate-700 truncate">{staffToDelete.email}</span>
+                  <span className="text-muted-foreground font-medium">Email</span>
+                  <span className="font-medium text-foreground/80 truncate">{staffToDelete.email}</span>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-slate-500 font-medium">Role</span>
+                  <span className="text-muted-foreground font-medium">Role</span>
                   <Badge variant={roleBadges[staffToDelete.role]?.variant || 'secondary'} className="text-[10px]">
                     {roleBadges[staffToDelete.role]?.label || staffToDelete.role}
                   </Badge>
@@ -1109,29 +1117,29 @@ export default function AdminStaffManagementPage() {
               </div>
             </div>
 
-            <label className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/80 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+            <label className="flex items-start gap-2.5 p-3 rounded-lg border border-border bg-muted/40 cursor-pointer select-none hover:bg-muted/70 transition-colors">
               <input
                 type="checkbox"
                 checked={deleteConfirmed}
                 onChange={(e) => setDeleteConfirmed(e.target.checked)}
                 disabled={deleting}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500"
+                className="mt-0.5 h-4 w-4 rounded border-border text-destructive focus:ring-destructive"
               />
-              <span className="text-slate-700 font-medium leading-snug">
+              <span className="text-foreground/90 font-medium leading-snug">
                 I explicitly confirm permanent deletion of{' '}
-                <span className="font-bold text-slate-900">{staffToDelete.fullName}</span>{' '}
-                (<span className="font-mono font-bold text-emerald-700">{staffToDelete.employeeId}</span>).
+                <span className="font-bold text-foreground">{staffToDelete.fullName}</span>{' '}
+                (<span className="font-mono font-bold text-primary">{staffToDelete.employeeId}</span>).
               </span>
             </label>
 
             {deleteError && (
-              <div className="p-3 bg-rose-100 border border-rose-300 text-rose-900 rounded-xl font-semibold flex items-start gap-2">
-                <XCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
+              <div className="p-3 bg-destructive/15 border border-destructive/30 text-destructive rounded-lg font-semibold flex items-start gap-2">
+                <XCircle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{deleteError}</span>
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-slate-100">
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-border">
               <Button
                 type="button"
                 variant="outline"

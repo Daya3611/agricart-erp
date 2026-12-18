@@ -457,25 +457,25 @@ export function FieldActivitySlotCard({
       >
         <div className="flex items-center gap-2.5">
           <span
-            className={`h-7 w-7 rounded-lg font-black text-xs flex items-center justify-center shrink-0 ${
+            className={`h-7 w-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 tabular-nums ${
               status === 'in_progress'
-                ? 'bg-emerald-600 text-white animate-pulse'
+                ? 'bg-primary text-primary-foreground'
                 : status === 'completed'
                 ? 'bg-emerald-800 text-white'
-                : 'bg-slate-700 text-white'
+                : 'bg-muted-foreground/80 text-white'
             }`}
           >
             {slot.slotNumber}
           </span>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <h4 className="text-xs font-bold text-foreground">
                 Activity #{slot.slotNumber}: {slot.activityNameLabel || slot.activityName?.replace(/_/g, ' ') || 'Select Activity'}
               </h4>
 
               {status === 'in_progress' && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 border border-emerald-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-ping" />
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
                   IN PROGRESS
                 </span>
               )}
@@ -523,7 +523,7 @@ export function FieldActivitySlotCard({
 
         <div className="flex items-center gap-1.5">
           {isDeskJob && (
-            <Badge variant="secondary" className="text-[10px] bg-slate-100 text-slate-800">
+            <Badge variant="secondary" className="text-[10px]">
               Desk Work
             </Badge>
           )}
@@ -637,11 +637,8 @@ export function FieldActivitySlotCard({
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className="relative flex h-3 w-3">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-600"></span>
-                    </span>
-                    <span className="font-black text-sm text-emerald-900 dark:text-emerald-300">
+                    <span className="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-600 shrink-0" />
+                    <span className="font-bold text-sm text-emerald-900 dark:text-emerald-300">
                       Activity #{slot.slotNumber} is currently IN PROGRESS
                     </span>
                   </div>
@@ -1147,7 +1144,7 @@ export function FieldActivitySlotCard({
                           disabled={isFieldLocked || uploadingPhoto}
                           className="w-full h-10 rounded-xl border-dashed border-emerald-600/40 bg-emerald-50/30 hover:bg-emerald-50/70 text-emerald-800 dark:bg-emerald-950/20 dark:hover:bg-emerald-950/40 dark:text-emerald-300 font-bold text-xs justify-center gap-2"
                         >
-                          <Upload className={`h-3.5 w-3.5 ${uploadingPhoto ? 'animate-pulse' : ''}`} />
+                          <Upload className="h-3.5 w-3.5" />
                           {uploadingPhoto ? photoUploadStatus || 'Uploading Photo...' : 'Upload Photo(s)'}
                         </Button>
                       ) : (
@@ -1172,7 +1169,7 @@ export function FieldActivitySlotCard({
                                     type="button"
                                     title={`Remove Photo #${photoIdx + 1}`}
                                     onClick={() => removePhotoAt(url)}
-                                    className="absolute top-1.5 right-1.5 inline-flex h-6 w-6 items-center justify-center rounded-md bg-white/90 text-rose-600 shadow-xs hover:bg-rose-50 hover:text-rose-700"
+                                    className="absolute top-1.5 right-1.5 inline-flex h-6 w-6 items-center justify-center rounded-md bg-background/90 text-destructive border border-border shadow-xs hover:bg-destructive/10"
                                   >
                                     <Trash2 className="h-3.5 w-3.5" />
                                   </button>
@@ -1187,12 +1184,12 @@ export function FieldActivitySlotCard({
                               variant="outline"
                               onClick={() => photoInputRef.current?.click()}
                               disabled={uploadingPhoto}
-                              className="w-full h-8 rounded-xl border-dashed border-emerald-600/40 text-emerald-800 hover:bg-emerald-50/70 dark:text-emerald-300 dark:hover:bg-emerald-950/40 text-xs font-bold gap-1.5"
+                              className="w-full h-8 rounded-lg border-dashed border-primary/40 text-primary hover:bg-accent text-xs font-semibold gap-1.5"
                             >
                               {uploadingPhoto ? (
-                                <Upload className="h-3.5 w-3.5 animate-pulse text-emerald-700" />
+                                <Upload className="h-3.5 w-3.5 text-primary" />
                               ) : (
-                                <Plus className="h-3.5 w-3.5 text-emerald-700" />
+                                <Plus className="h-3.5 w-3.5 text-primary" />
                               )}
                               {uploadingPhoto ? photoUploadStatus || 'Uploading...' : 'Add More Photos'}
                             </Button>
@@ -1227,7 +1224,7 @@ export function FieldActivitySlotCard({
                     disabled={isFieldLocked || uploadingVideo}
                     className="w-full h-10 rounded-xl border-dashed border-emerald-600/40 bg-emerald-50/30 hover:bg-emerald-50/70 text-emerald-800 dark:bg-emerald-950/20 dark:hover:bg-emerald-950/40 dark:text-emerald-300 font-bold text-xs justify-center gap-2"
                   >
-                    <Upload className={`h-3.5 w-3.5 ${uploadingVideo ? 'animate-pulse' : ''}`} />
+                    <Upload className="h-3.5 w-3.5" />
                     {uploadingVideo ? 'Uploading Video...' : 'Upload Video'}
                   </Button>
                 ) : (
